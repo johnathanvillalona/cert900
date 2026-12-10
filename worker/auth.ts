@@ -36,6 +36,15 @@ export interface Env {
    */
   ADVERTISING_RUNTIME?: string
   /**
+   * Study assistant (worker/chat.ts). `AI` is the Workers AI binding; without
+   * it /api/chat answers 503 and the chat panel says the assistant is
+   * unavailable. `CHAT_MODEL` overrides the default open-weight model and
+   * `CHAT_DAILY_CAP` the global daily request budget.
+   */
+  AI?: Ai
+  CHAT_MODEL?: string
+  CHAT_DAILY_CAP?: string
+  /**
    * Transactional mail. `AUTH_EMAIL_FROM` plus ONE transport is what enables
    * email/password sign-in at all (see worker/mail.ts): without a working
    * reset, a forgotten password is a permanent lockout.

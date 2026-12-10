@@ -229,6 +229,17 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
           own cookies to credit Cert900 for the referral, under their own policies. Cert900 does not
           send them your account, progress, or email address, and earns a commission only if you buy.
         </p>
+        <p className="mt-2" data-testid="privacy-study-assistant">
+          The study assistant is optional. When you use it, your question and the conversation so far
+          are sent to{" "}
+          <a className="text-brand underline underline-offset-2" href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener noreferrer">Cloudflare Workers AI</a>
+          , which runs an open-source model (OpenAI gpt-oss-120b) to write the answer. Cloudflare
+          states that it does not use this content to train models or keep it after answering.
+          Cert900 does not store your questions or the answers; to limit use, it records only a
+          one-way hash of your IP address and the time of each request. The conversation stays in
+          this browser tab until you close it or start a new chat. Please do not include personal
+          information.
+        </p>
       </section>
 
       {advertising.section}
@@ -378,6 +389,10 @@ export function Terms() {
           damages arising from use of the service, including lost progress, lost time, or exam
           outcomes. The service may change or shut down at any time, though we will try to be
           decent about it.
+        </p>
+        <p className="mt-2">
+          Study assistant answers are written by an AI model and can be inaccurate or incomplete.
+          Check important details against the official exam objectives before relying on them.
         </p>
       </section>
 

@@ -33,6 +33,15 @@ describe("rendered legal pages", () => {
     expect(text).toContain("does not send them your account, progress, or email address")
   })
 
+  it("discloses what the study assistant sends, to whom, and what is kept", () => {
+    const privacy = visibleText(renderToStaticMarkup(<Privacy />))
+    expect(privacy).toContain("sent to Cloudflare Workers AI")
+    expect(privacy).toContain("open-source model (OpenAI gpt-oss-120b)")
+    expect(privacy).toContain("does not store your questions or the answers")
+    expect(privacy).toContain("one-way hash of your IP address")
+    expect(visibleText(renderToStaticMarkup(<Terms />))).toContain("Study assistant answers are written by an AI model")
+  })
+
   it("describes local progress, optional email authentication, and hosting without asserting a database region", () => {
     const text = visibleText(renderToStaticMarkup(<Privacy />))
     expect(text).toContain("your practice progress stays on your device")

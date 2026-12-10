@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 import "./index.css"
 import App from "./App.tsx"
 import { ErrorBoundary } from "./components/ErrorBoundary.tsx"
+import { mountAssistant } from "./assistant/launcher"
 
 // A tab left open across a deploy still references the old build's lazy chunks,
 // which no longer exist on the server. One reload picks up the new build; the
@@ -35,3 +36,7 @@ createRoot(document.getElementById("root")!).render(
     </ErrorBoundary>
   </StrictMode>,
 )
+
+// Floating study assistant (bottom-right). Outside the React tree on purpose:
+// the static guides mount the same widget from content-client.ts.
+mountAssistant()

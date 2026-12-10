@@ -124,7 +124,7 @@ require approval. See `docs/adsense-readiness.md`.
 React 19 + Vite 7 + TypeScript + Tailwind v4 + shadcn (radix-vega style), deployed
 as a **Cloudflare Worker with static assets**: `worker/index.ts` serves `/api/*`
 (Better Auth at `/api/auth/*`, progress sync at `/api/progress`, anonymous
-question reports at `/api/report`, owner-only triage at `/api/admin/*`,
+question reports at `/api/report`, the study assistant at `/api/chat`, owner-only triage at `/api/admin/*`,
 newsletter at `/api/newsletter/*`) and falls through to `dist/` assets (SPA
 mode). D1 (`comptia-trainer`) stores auth + synced progress + reports +
 subscribers.
@@ -259,6 +259,23 @@ beginners with short explanations, useful visuals and optional technical depth.
   header and hops when the logo is clicked (static pages and the app set a
   session flag in `lib/mascot-hop.ts` so the homepage mascot hops on arrival).
   Both are decorative, aria-hidden and still under reduced motion.
+- **Study assistant (owner request 2026-12-10)**: the same robot sits in a round
+  button at the bottom right of every page except the quiz screen
+  (`src/assistant/launcher.ts`, mounted from `main.tsx` and `content-client.ts`,
+  so static guides get it too). It blinks with the header mascot's CSS and opens
+  a chat panel (`src/assistant/panel.ts`, a lazy chunk; the thread lives in
+  sessionStorage). `POST /api/chat` (`worker/chat.ts`) streams Workers AI
+  `@cf/openai/gpt-oss-120b` (Apache-2.0; the strongest open model the Workers
+  Free plan allows) with `reasoning_effort: "low"`. The response is
+  `text/event-stream` (`data: "<text>"` per delta) on purpose: Cloudflare
+  compresses `text/plain`, and compression held the whole answer back until it
+  finished. Measured 2026-12-10: about 40-50 neurons per question, so the free
+  10,000 a day covers roughly 200. Caps: 12 questions per IP per 10 minutes, 40 per
+  IP per day, 120 site-wide per day (`CHAT_DAILY_CAP` overrides), counted as
+  `reports` rows with exam_id `__chat` (no question text is stored; every report
+  query excludes `__auth` and `__chat`). Answers are rendered from escaped
+  Markdown with no links. The privacy policy's Third parties section and the
+  terms disclose it; keep both in step if the model or provider changes.
 - **Copy voice** follows the CompTIA and AWS certification pages: sentence-case
   headings; full credential name first, short form after; exam facts as label
   and value ("Duration: 90 minutes"); present-tense statements and imperative

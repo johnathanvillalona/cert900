@@ -20,6 +20,7 @@ import { ExamsMenu } from "@/components/ExamsMenu"
 import { SearchPalette } from "@/components/SearchPalette"
 import { Wordmark } from "@/components/Wordmark"
 import { Mascot } from "@/components/Mascot"
+import { ROUTE_EVENT } from "@/assistant/launcher"
 import { Home } from "@/screens/Home"
 import { DrillSetup } from "@/screens/DrillSetup"
 import { StudyPlan } from "@/screens/StudyPlan"
@@ -180,6 +181,8 @@ export default function App() {
     initConsent(analytics.setConsent)
     refreshConsentUI()
     analytics.pageView(window.location.pathname)
+    // The floating study assistant (src/assistant) hides on quiz screens.
+    window.dispatchEvent(new Event(ROUTE_EVENT))
   }, [screen, examId])
 
   /**

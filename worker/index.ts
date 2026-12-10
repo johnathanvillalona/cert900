@@ -2,6 +2,7 @@ import { createAuth, type Env } from "./auth"
 import { dailySocialPost, todaysQuestion, weeklyRedditScan, weeklyIndexNow } from "./social"
 import { dailyNewsletter, handleConfirm, handleSubscribe, handleUnsubscribe } from "./newsletter"
 import { mailEnabled } from "./mail"
+import { handleChat } from "./chat"
 import { isGuidePath, isKnownPath } from "../src/data/routes"
 import { EXAM_IDS } from "../src/data/exam-ids"
 import { METADATA_SELECTORS, NOT_FOUND_METADATA, metadataForPath, metadataMarkup } from "../src/lib/page-metadata"
@@ -123,11 +124,11 @@ async function handleReport(req: Request, env: Env): Promise<Response> {
 
   const hash = await ipHash(req)
   const dayAgo = Date.now() - 86_400_000
-  // exam_id != '__auth' matters: the auth throttle (below) stores its counters
+  // exam_id NOT IN ('__auth', '__chat') matters: the auth throttle (below) stores its counters
   // in this table too, and without the filter every sign-in attempt would count
   // against the 1000/day global report cap and quietly disable reporting.
   const counts = await env.DB.prepare(
-    "SELECT COUNT(*) AS total, SUM(ip_hash = ?1) AS mine FROM reports WHERE created_at > ?2 AND exam_id != '__auth'",
+    "SELECT COUNT(*) AS total, SUM(ip_hash = ?1) AS mine FROM reports WHERE created_at > ?2 AND exam_id NOT IN ('__auth', '__chat')",
   )
     .bind(hash, dayAgo)
     .first<{ total: number; mine: number | null }>()
@@ -169,7 +170,7 @@ export function isAdminEmail(env: Env, email: unknown, emailVerified: unknown): 
  * Owner-only report triage.
  *
  * Non-admins get 404, not 401/403: the endpoint should not confirm it exists.
- * Every query excludes the '__auth' sentinel rows and NEVER selects `ip_hash`,
+ * Every query excludes the '__auth' and '__chat' sentinel rows and NEVER selects `ip_hash`,
  * which exists only as a rate-limit key and has no reason to leave the worker.
  */
 async function handleAdmin(req: Request, env: Env, pathname: string): Promise<Response> {
@@ -185,7 +186,7 @@ async function handleAdmin(req: Request, env: Env, pathname: string): Promise<Re
     const row = await env.DB.prepare(
       `SELECT COUNT(*) AS open FROM (
          SELECT 1 FROM reports
-          WHERE exam_id != '__auth' AND resolved_at IS NULL
+          WHERE exam_id NOT IN ('__auth', '__chat') AND resolved_at IS NULL
           GROUP BY exam_id, ref)`,
     ).first<{ open: number }>()
     return json({ admin: true, open: row?.open ?? 0 })
@@ -204,7 +205,7 @@ async function handleAdmin(req: Request, env: Env, pathname: string): Promise<Re
               MIN(created_at) AS firstAt,
               MAX(created_at) AS lastAt
          FROM reports
-        WHERE exam_id != '__auth'
+        WHERE exam_id NOT IN ('__auth', '__chat')
         GROUP BY exam_id, ref
        HAVING open ${wantResolved ? "= 0" : "> 0"}
         ORDER BY reports DESC, lastAt DESC
@@ -225,7 +226,7 @@ async function handleAdmin(req: Request, env: Env, pathname: string): Promise<Re
     // (an "exam" called live-check, for one) are exactly the junk the owner
     // needs to be able to clear. Still parameterized, still never '__auth'.
     if (
-      typeof examId !== "string" || !examId || examId.length > 32 || examId === "__auth" ||
+      typeof examId !== "string" || !examId || examId.length > 32 || examId === "__auth" || examId === "__chat" ||
       typeof ref !== "string" || !ref || ref.length > 200
     ) {
       return json({ error: "bad payload" }, 400)
@@ -352,6 +353,9 @@ async function route(req: Request, env: Env): Promise<Response> {
   }
   if (url.pathname === "/api/progress") {
     return handleProgress(req, env)
+  }
+  if (url.pathname === "/api/chat") {
+    return handleChat(req, env)
   }
   if (url.pathname === "/api/report") {
     return handleReport(req, env)
