@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { LEGAL_PATHS, GUIDE_PATHS, STUDY_PATHS } from '../../src/data/routes'
 import { LEGAL_METADATA, metadataForPath } from '../../src/lib/page-metadata'
-import { LEGAL_EFFECTIVE_DATE } from '../../src/screens/Legal'
+import { LEGAL_EFFECTIVE_DATE, LEGAL_EFFECTIVE_LABEL } from '../../src/screens/Legal'
 
 test.beforeEach(async ({ context }) => {
   await context.route('**/*', route => ['127.0.0.1', 'localhost'].includes(new URL(route.request().url()).hostname)
@@ -70,7 +70,7 @@ test('public legal pages deliver their unchanged content and metadata without Ja
   for (const path of LEGAL_PATHS) {
     await page.goto(path)
     await expect(page).toHaveTitle(LEGAL_METADATA[path].title)
-    await expect(page.getByTestId('legal-page')).toContainText('Effective October 21, 2026')
+    await expect(page.getByTestId('legal-page')).toContainText(`Effective ${LEGAL_EFFECTIVE_LABEL}`)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', LEGAL_METADATA[path].canonical)
     await expect(page.getByRole('link', { name: 'cert900 home', exact: true })).toHaveAttribute('href', '/')
     await expect(page.getByRole('heading', { name: 'Optional analytics' })).toBeVisible()

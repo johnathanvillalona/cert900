@@ -330,9 +330,15 @@ beginners with short explanations, useful visuals and optional technical depth.
   to slip past the rate limiter, which excludes exactly those sentinel rows.
 - Monetization: donate ask is a real block **only on a passing exam score** (the
   aha moment); everywhere else stays the quiet line. `DONATE.kofi` beats
-  `DONATE.bmc` when set (0% vs 5% on tips). `practiceOffer()` (MeasureUp for
-  comptia/azure, Tutorials Dojo for aws) **outranks** the Amazon book and only
-  one ever renders. Cisco maps to nothing on purpose. All inert until configured.
+  `DONATE.bmc` when set (0% vs 5% on tips). **Affiliates live since
+  2026-12-10** (`AFFILIATE` in `src/lib/site.ts`, per exam): MeasureUp for
+  comptia/azure (only the Microsoft note may say "official"), Tutorials Dojo
+  for aws; `practiceOffer(vendor, examId)` outranks the book on Results and
+  only one renders there. CCNA gets the Cisco Press Official Cert Guide via
+  Pearson/Rakuten (`AFFILIATE.pearson`, left empty until InformIT's gateway
+  stops looping; the link is in the site.ts comment). Every link is
+  `rel=sponsored` with an inline disclosure; the privacy policy's Third
+  parties section discloses affiliate cookies.
   **CompTIA has no affiliate program and its voucher terms forbid resale** — do
   not go looking. The later owner-approved AdSense plan supersedes the
   EthicalAds/Journey direction: advertising remains disabled in

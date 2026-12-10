@@ -1,7 +1,7 @@
 import { BookOpen, ClipboardCheck } from "lucide-react"
 import { EXAM_META } from "@/data/meta"
 import { guideExamsForPath } from "@/data/guide-meta"
-import { AFFILIATE_DISCLOSURE, AMAZON_DISCLOSURE, practiceOffer, studyGuideFor } from "@/lib/affiliate"
+import { AFFILIATE_DISCLOSURE, AMAZON_DISCLOSURE, practiceOffer, studyGuideFor, type StudyGuide } from "@/lib/affiliate"
 
 /**
  * Paid study resources on a guide page. Hook-free and context-free like
@@ -15,9 +15,10 @@ import { AFFILIATE_DISCLOSURE, AMAZON_DISCLOSURE, practiceOffer, studyGuideFor }
  *
  * Rendering rules, all deliberate:
  * - Returns null when nothing is configured (src/lib/site.ts AFFILIATE) or the
- *   page maps to no exam (pbq, hub, scores, order) or its vendor has no partner
- *   worth recommending (cisco: Boson has no program, and pointing at a worse
- *   product for a commission spends trust this site cannot buy back).
+ *   page maps to no exam (pbq, hub, scores, order). CCNA gets the Cisco Press
+ *   book only (Boson, the practice test worth recommending, has no program,
+ *   and pointing at a worse product for a commission spends trust this site
+ *   cannot buy back).
  * - The disclosure is INLINE because the prerendered pages carry no SiteFooter,
  *   so the footer disclosure never reaches these URLs. Tagged links on indexed
  *   pages without a disclosure breach both the FTC guides and Amazon's
@@ -29,23 +30,23 @@ export function GuideResources({ path }: { path: string }) {
   const examIds = guideExamsForPath(path)
   if (examIds.length === 0) return null
 
-  // One practice offer per vendor, one book per distinct title. The A+ hub
-  // covers both cores, which share a vendor and a Meyers all-in-one guide, so
-  // both dedupes matter on day one.
+  // One practice offer per distinct link, one book per distinct title. The A+
+  // hub covers both cores, which share a MeasureUp page and a Meyers
+  // all-in-one guide, so both dedupes matter on day one.
   const offers = new Map<string, { title: string; note: string; url: string }>()
-  const books = new Map<string, { title: string; url: string }>()
+  const books = new Map<string, StudyGuide>()
   for (const id of examIds) {
     const vendor = EXAM_META[id]?.vendor
     if (!vendor) continue
-    const offer = practiceOffer(vendor)
-    if (offer) offers.set(vendor, offer)
+    const offer = practiceOffer(vendor, id)
+    if (offer) offers.set(offer.url, offer)
     const book = studyGuideFor(id)
     if (book) books.set(book.title, book)
   }
   if (offers.size === 0 && books.size === 0) return null
 
-  const showAmazon = books.size > 0
-  const showGeneric = offers.size > 0
+  const showAmazon = [...books.values()].some(b => b.source === "amazon")
+  const showGeneric = offers.size > 0 || [...books.values()].some(b => b.source === "pearson")
 
   return (
     <section className="mt-12" data-testid="guide-resources">

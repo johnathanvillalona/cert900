@@ -17,8 +17,15 @@ vi.mock("@/lib/site", async (importOriginal) => {
     ...real,
     AFFILIATE: {
       amazonTag: "cert900test-20",
-      measureUpUrl: "https://measureup.example/aff",
-      tutorialsDojoUrl: "https://tutorialsdojo.example/aff",
+      measureUp: {
+        "220-1201": "https://measureup.example/comptia#u1",
+        "220-1202": "https://measureup.example/comptia#u1",
+        "n10-009": "https://measureup.example/n10-009#u1",
+        "sy0-701": "https://measureup.example/sy0-701#u1",
+        "az-900": "https://measureup.example/az-900#u1",
+      },
+      tutorialsDojo: { "saa-c03": "https://tutorialsdojo.example/saa/ref/1" },
+      pearson: { "ccna-200-301": "https://pearson.example/ccna" },
     },
   }
 })
@@ -27,14 +34,25 @@ const { GuideResources } = await import("@/components/GuideResources")
 const html = (path: string) => renderToStaticMarkup(<GuideResources path={path} />)
 
 describe("guide resources block", () => {
-  it("renders nothing anywhere while the config is empty", async () => {
-    // Re-import with the real (empty) config via a fresh module graph.
+  /**
+   * The shipped config (src/lib/site.ts): MeasureUp and Tutorials Dojo are
+   * live, Pearson and Amazon are empty. Every partner link must point at the
+   * real programs, carry its tracking id, and CCNA must stay empty until the
+   * Pearson link is switched on.
+   */
+  it("ships only real, tracked partner links with the live config", async () => {
     vi.resetModules()
     vi.doUnmock("@/lib/site")
     const fresh = await import("@/components/GuideResources")
-    for (const path of Object.values(GUIDE_PATHS)) {
-      expect(renderToStaticMarkup(<fresh.GuideResources path={path} />), path).toBe("")
+    const render = (path: string) => renderToStaticMarkup(<fresh.GuideResources path={path} />)
+    for (const key of ["pbq", "hub", "scores", "order", "ccna"] as const) {
+      expect(render(GUIDE_PATHS[key]), key).toBe("")
     }
+    for (const key of ["aplus", "nplus", "secplus", "az900"] as const) {
+      expect(render(GUIDE_PATHS[key]), key).toMatch(/href="https:\/\/www\.measureup\.com\/[^"]+#u276"/)
+    }
+    expect(render(GUIDE_PATHS.saa)).toMatch(/href="https:\/\/portal\.tutorialsdojo\.com\/courses\/[^"]+\/ref\/392954"/)
+    expect(render(GUIDE_PATHS.nplus)).not.toContain("As an Amazon Associate")
     vi.resetModules()
   })
 
@@ -44,17 +62,39 @@ describe("guide resources block", () => {
     expect(nplus).toContain("Sybex")
 
     const saa = html(GUIDE_PATHS.saa)
-    expect(saa).toContain("tutorialsdojo.example")
+    expect(saa).toContain("tutorialsdojo.example/saa")
     expect(saa).not.toContain("measureup.example")
   })
 
+  it("links each exam guide to its own product page", () => {
+    expect(html(GUIDE_PATHS.nplus)).toContain("measureup.example/n10-009")
+    expect(html(GUIDE_PATHS.secplus)).toContain("measureup.example/sy0-701")
+    expect(html(GUIDE_PATHS.secplus)).not.toContain("measureup.example/n10-009")
+  })
+
+  /** MeasureUp builds Microsoft's official tests; nothing says CompTIA endorses its CompTIA ones. */
+  it("calls only the Microsoft practice tests official", () => {
+    expect(html(GUIDE_PATHS.az900)).toContain("official practice tests")
+    expect(html(GUIDE_PATHS.nplus)).not.toMatch(/official practice/i)
+    expect(html(GUIDE_PATHS.secplus)).not.toMatch(/official practice/i)
+  })
+
+  /** CCNA has no practice-test partner, but the Cisco Press guide is the book worth naming. */
+  it("recommends the Cisco Press guide on the CCNA page with the generic disclosure", () => {
+    const ccna = html(GUIDE_PATHS.ccna)
+    expect(ccna).toContain("pearson.example/ccna")
+    expect(ccna).toContain("Official Cert Guide")
+    expect(ccna).toContain("earns a commission")
+    expect(ccna).not.toContain("As an Amazon Associate")
+    expect(ccna).not.toContain("measureup.example")
+  })
+
   /**
-   * Never on: the PBQ overview and info pages (no exam), and CCNA (no partner
-   * worth recommending -- see practiceOffer). An empty section header with
-   * nothing under it would be worse than nothing.
+   * Never on: the PBQ overview and info pages (no exam). An empty section
+   * header with nothing under it would be worse than nothing.
    */
   it("renders nothing on pages that must not carry it, even fully configured", () => {
-    for (const key of ["pbq", "hub", "scores", "order", "ccna"] as const) {
+    for (const key of ["pbq", "hub", "scores", "order"] as const) {
       expect(html(GUIDE_PATHS[key]), key).toBe("")
     }
   })

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { LEGAL_EFFECTIVE_DATE, LEGAL_EFFECTIVE_LABEL } from '../../src/screens/Legal'
 import { GUIDE_PATHS, LEGAL_PATHS } from '../../src/data/routes'
 import { EXAM_IDS } from '../../src/data/exam-ids'
 import { CONTACT_EMAIL } from '../../src/lib/site'
@@ -48,7 +49,7 @@ test('about and contact are usable without JavaScript; privacy and sitemap dates
   } finally { await context.close() }
   const sitemap = await (await request.get('/sitemap.xml')).text()
   for (const path of LEGAL_PATHS) {
-    expect(sitemap).toContain(`<loc>https://cert900.com${path}</loc><lastmod>2026-10-21</lastmod>`)
+    expect(sitemap).toContain(`<loc>https://cert900.com${path}</loc><lastmod>${LEGAL_EFFECTIVE_DATE}</lastmod>`)
   }
 })
 
@@ -58,7 +59,7 @@ test('footer navigation and privacy refresh expose current disclosures without a
   await expect(page).toHaveURL(/\/privacy$/)
   await expect(page.getByRole('heading', { name: 'Privacy policy', exact: true })).toBeVisible()
   await page.reload()
-  await expect(page.getByTestId('legal-page')).toContainText('October 21, 2026')
+  await expect(page.getByTestId('legal-page')).toContainText(LEGAL_EFFECTIVE_LABEL)
   await expect(page.getByTestId('legal-page')).toContainText('newsletter')
   await expect(page.getByTestId('legal-page')).toContainText('AdSense')
   await page.getByRole('link', { name: 'About Cert900', exact: true }).click()

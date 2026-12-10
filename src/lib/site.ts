@@ -41,16 +41,43 @@ export const AFFILIATE = {
    */
   amazonTag: "",
   /**
-   * MeasureUp: the official practice tests for CompTIA and Microsoft. In-house
-   * program at measureup.com/become-affiliate, tiered 10% / 15% / 20% by
-   * lifetime volume, $50 payout floor. Paste the whole tracking URL they issue.
+   * MeasureUp (approved 2026-12-10): practice tests for CompTIA and Microsoft
+   * (Microsoft's official ones). In-house program, tiered 10% / 15% / 20% by
+   * lifetime volume, $50 payout floor requested between the 1st and 10th with
+   * an invoice. Links come from My Affiliate > Referral Url; the `#u276`
+   * fragment carries the account, so keep it. Per exam where MeasureUp has a
+   * product page; the A+ cores have none yet, so they use the CompTIA page.
    */
-  measureUpUrl: "",
+  measureUp: {
+    "220-1201": "https://www.measureup.com/comptia/comptia-practice-tests.html#u276",
+    "220-1202": "https://www.measureup.com/comptia/comptia-practice-tests.html#u276",
+    "n10-009": "https://www.measureup.com/comptia-network-n10-009-practice-test.html#u276",
+    "sy0-701": "https://www.measureup.com/sy0-701-comptia-security-practice-test.html#u276",
+    "az-900": "https://www.measureup.com/microsoft-practice-test-az-900-microsoft-azure-fundamentals.html#u276",
+    "az-104": "https://www.measureup.com/microsoft-practice-test-az-104-microsoft-azure-administrator.html#u276",
+    "sc-900": "https://www.measureup.com/microsoft-practice-test-sc-900-microsoft-security-compliance-and-identity-fundamentals.html#u276",
+  } as Record<string, string>,
   /**
-   * Tutorials Dojo: AWS and Azure practice exams, 10%, free to join from inside
-   * their portal (Billing Account > Register as an Affiliate).
+   * Tutorials Dojo (approved 2026-12-10): AWS practice exams, 10%, 7-day
+   * cookie, PayPal payouts from $30. Links are the course path plus
+   * `/ref/392954` (Billing account > Affiliate > Profile > Referral URL
+   * generator).
    */
-  tutorialsDojoUrl: "",
+  tutorialsDojo: {
+    "clf-c02": "https://portal.tutorialsdojo.com/courses/aws-certified-cloud-practitioner-practice-exams/ref/392954",
+    "aif-c01": "https://portal.tutorialsdojo.com/courses/aws-certified-ai-practitioner-aif-c01-practice-exams/ref/392954",
+    "saa-c03": "https://portal.tutorialsdojo.com/courses/aws-certified-solutions-architect-associate-practice-exams/ref/392954",
+  } as Record<string, string>,
+  /**
+   * Pearson Education (InformIT) through Rakuten Advertising (approved
+   * 2026-12-10, 8%, 60-day cookie): Cisco Press and Pearson IT Certification
+   * Official Cert Guides, as a book recommendation. Deep links come from
+   * Rakuten > Links > Deep Links. Empty on purpose until the link resolves:
+   * on 2026-12-10 every InformIT deep link looped at
+   * memberservices.informit.com/Partner/. The CCNA link to set once it works:
+   * https://click.linksynergy.com/deeplink?id=/fN2bKtwIAc&mid=24808&murl=https%3A%2F%2Fwww.informit.com%2Fstore%2Fccna-200-301-official-cert-guide-library-9780138221393
+   */
+  pearson: {} as Record<string, string>,
 }
 
 /**

@@ -1,6 +1,6 @@
 import { Heart } from "lucide-react"
 import { AFFILIATE, CONTACT_EMAIL, DONATE_URL } from "@/lib/site"
-import { AFFILIATE_DISCLOSURE, AMAZON_DISCLOSURE } from "@/lib/affiliate"
+import { AMAZON_DISCLOSURE, FOOTER_AFFILIATE_DISCLOSURE, hasPartnerLinks } from "@/lib/affiliate"
 import { Wordmark } from "@/components/Wordmark"
 import { GUIDE_KEYS, GUIDE_LABELS, GUIDE_PATHS } from "@/data/routes"
 
@@ -139,8 +139,8 @@ export function SiteFooter({ full = false, onNavigate }: { full?: boolean; onNav
         {AFFILIATE.amazonTag && (
           <p className="text-muted-foreground mt-4 text-xs">{AMAZON_DISCLOSURE}</p>
         )}
-        {(AFFILIATE.measureUpUrl || AFFILIATE.tutorialsDojoUrl) && (
-          <p className="text-muted-foreground mt-2 text-xs">{AFFILIATE_DISCLOSURE}</p>
+        {hasPartnerLinks() && (
+          <p className="text-muted-foreground mt-2 text-xs">{FOOTER_AFFILIATE_DISCLOSURE}</p>
         )}
       </div>
     </footer>

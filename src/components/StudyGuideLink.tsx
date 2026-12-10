@@ -15,13 +15,13 @@ import { AFFILIATE_DISCLOSURE, AMAZON_DISCLOSURE, practiceOffer, studyGuideFor }
  */
 export function StudyGuideLink({ examId }: { examId: string }) {
   const vendor = EXAM_META[examId]?.vendor ?? ""
-  const offer = practiceOffer(vendor)
+  const offer = practiceOffer(vendor, examId)
   const book = offer ? null : studyGuideFor(examId)
   if (!offer && !book) return null
 
   const { title, url, note, disclosure, Icon } = offer
     ? { ...offer, disclosure: AFFILIATE_DISCLOSURE, Icon: ClipboardCheck }
-    : { title: book!.title, url: book!.url, note: "", disclosure: AMAZON_DISCLOSURE, Icon: BookOpen }
+    : { title: book!.title, url: book!.url, note: "", disclosure: book!.source === "amazon" ? AMAZON_DISCLOSURE : AFFILIATE_DISCLOSURE, Icon: BookOpen }
 
   return (
     <div className="mt-6 rounded-lg border bg-card p-4 text-sm" data-testid="study-guide">

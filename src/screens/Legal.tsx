@@ -2,8 +2,8 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site"
 import { ADVERTISING, ADVERTISING_GUIDE_PATH, GUIDE_PLACEMENTS, placementForGuide, type AdvertisingPolicy } from "@/lib/advertising-policy"
 
 // Shared with prerendered legal-page metadata so the visible date and sitemap agree.
-export const LEGAL_EFFECTIVE_DATE = "2026-10-21"
-export const LEGAL_EFFECTIVE_LABEL = "October 21, 2026"
+export const LEGAL_EFFECTIVE_DATE = "2026-12-10"
+export const LEGAL_EFFECTIVE_LABEL = "December 10, 2026"
 
 function LegalShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -163,7 +163,7 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
         <h2>Cookies and the app session</h2>
         <p className="mt-2">
           Essential cookies support sign-in, authentication security, and session caching. Browser
-          local storage keeps your progress, theme, and settings. Sign-in providers can use their
+          local storage keeps your progress and settings. Sign-in providers can use their
           own cookies during authentication. The mobile app keeps its session in device secure
           storage; signing out removes that saved session.
         </p>
@@ -221,6 +221,13 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
           Study-video links open the instructor's website or YouTube. Those services process your
           visit under their own policies. Contacting us by email also shares your message and
           address with our email provider.
+        </p>
+        <p className="mt-2" data-testid="privacy-affiliate-links">
+          Some exam guides and results screens link to paid study resources through affiliate
+          programs, for example MeasureUp and Tutorials Dojo. These links are labeled where they
+          appear. If you follow one, the destination site and its affiliate network may set their
+          own cookies to credit Cert900 for the referral, under their own policies. Cert900 does not
+          send them your account, progress, or email address, and earns a commission only if you buy.
         </p>
       </section>
 

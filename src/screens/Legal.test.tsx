@@ -22,8 +22,15 @@ describe("rendered legal pages", () => {
     const html = renderToStaticMarkup(<Page />)
     expect(html).toContain(`>${title}</h1>`)
     expect(visibleText(html)).toContain(`Effective ${LEGAL_EFFECTIVE_LABEL}`)
-    expect(LEGAL_EFFECTIVE_DATE).toBe("2026-10-21")
+    expect(LEGAL_EFFECTIVE_DATE).toBe("2026-12-10")
     expect(links(html).some((link) => link.href?.startsWith(`mailto:${CONTACT_EMAIL}`))).toBe(true)
+  })
+
+  it("discloses affiliate links and what is and is not shared with partners", () => {
+    const text = visibleText(renderToStaticMarkup(<Privacy />))
+    expect(text).toContain("affiliate programs, for example MeasureUp and Tutorials Dojo")
+    expect(text).toContain("may set their own cookies to credit Cert900 for the referral")
+    expect(text).toContain("does not send them your account, progress, or email address")
   })
 
   it("describes local progress, optional email authentication, and hosting without asserting a database region", () => {
@@ -49,7 +56,7 @@ describe("rendered legal pages", () => {
   it("describes authentication storage by purpose rather than promising a fixed cookie count", () => {
     const text = visibleText(renderToStaticMarkup(<Privacy />))
     expect(text).toContain("Essential cookies support sign-in, authentication security, and session caching")
-    expect(text).toContain("local storage keeps your progress, theme, and settings")
+    expect(text).toContain("local storage keeps your progress and settings")
     expect(text).toContain("providers can use their own cookies during authentication")
     expect(text).not.toContain("one session cookie")
   })
