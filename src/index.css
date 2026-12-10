@@ -332,6 +332,120 @@ html.spa iframe[src*="grow.me"] {
     max-width: 38rem;
   }
 }
+/* Idle float for the landing hero's icon field. Transform only, translate3d self-promotion, no will-change,
+   100% byte-identical to 0% so the reduced-motion snap is a no-op -- and the
+   explicit animation:none below stops it outright. Duration and (negative)
+   delay are set inline per icon to desync the loops. */
+.hero-icon-drift {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    animation: hero-icon-drift 26s var(--ease-in-out-strong) infinite;
+}
+@keyframes hero-icon-drift {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    30% { transform: translate3d(6px, -8px, 0) rotate(1.2deg); }
+    65% { transform: translate3d(-5px, 6px, 0) rotate(-1deg); }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg); } /* == 0%, by contract */
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-icon-drift { animation: none !important; }
+}
+
+/* Header mascot (components/Mascot.tsx). Sits beside the wordmark inside the
+   brand link; hops when the link is clicked. SVG lengths are user units: the
+   viewBox is 40x44 drawn 26px tall, so -20 units is about a 12px hop. The svg
+   is overflow:visible so the hop can leave its box without clipping.
+   Transform-only animations; the reduced-motion block below holds it still. */
+.mascot {
+    display: inline-flex;
+    align-items: flex-end;
+    height: 26px;
+}
+.mascot-svg {
+    height: 26px;
+    width: auto;
+    overflow: visible;
+}
+.mascot-body,
+.mascot-shadow,
+.mascot-eyes,
+.mascot-tip {
+    transform-box: fill-box;
+}
+.mascot-body {
+    transform-origin: 50% 100%;
+    transition: transform 200ms var(--ease-out-strong);
+}
+.brand-link:hover .mascot-body {
+    transform: rotate(-6deg);
+}
+.mascot-eyes {
+    transform-origin: 50% 50%;
+    animation: mascot-blink 5.5s linear infinite;
+}
+@keyframes mascot-blink {
+    0%, 93%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.12); }
+}
+.mascot-happy {
+    opacity: 0;
+}
+.mascot-hop .mascot-body {
+    animation: mascot-hop 720ms var(--ease-out-strong) both;
+}
+.mascot-hop .mascot-shadow {
+    transform-origin: 50% 50%;
+    animation: mascot-shadow 720ms var(--ease-out-strong) both;
+}
+.mascot-hop .mascot-tip {
+    transform-origin: 50% 100%;
+    animation: mascot-tip 720ms var(--ease-out-strong) both;
+}
+.mascot-hop .mascot-eyes {
+    animation: mascot-eyes-away 900ms linear both;
+}
+.mascot-hop .mascot-happy {
+    animation: mascot-eyes-happy 900ms linear both;
+}
+@keyframes mascot-hop {
+    0% { transform: translateY(0) scale(1, 1); }
+    16% { transform: translateY(0) scale(1.14, 0.84); }
+    46% { transform: translateY(-20px) scale(0.92, 1.1); }
+    58% { transform: translateY(-20px) scale(1, 1) rotate(4deg); }
+    76% { transform: translateY(0) scale(1.12, 0.88); }
+    89% { transform: translateY(-3px) scale(0.98, 1.02); }
+    100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes mascot-shadow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    46%, 58% { transform: scale(0.5); opacity: 0.45; }
+    76% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes mascot-tip {
+    0%, 100% { transform: translateY(0); }
+    46% { transform: translateY(2px); }
+    70% { transform: translateY(-2.5px); }
+    86% { transform: translateY(1px); }
+}
+@keyframes mascot-eyes-away {
+    0%, 8% { opacity: 1; }
+    12%, 88% { opacity: 0; }
+    92%, 100% { opacity: 1; }
+}
+@keyframes mascot-eyes-happy {
+    0%, 8% { opacity: 0; }
+    12%, 88% { opacity: 1; }
+    92%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mascot-eyes,
+    .mascot-hop .mascot-body,
+    .mascot-hop .mascot-shadow,
+    .mascot-hop .mascot-tip,
+    .mascot-hop .mascot-eyes,
+    .mascot-hop .mascot-happy { animation: none !important; }
+    .brand-link:hover .mascot-body { transform: none; }
+}
+
 /* Manual guide inventory: fixed-height creative area, reserved before any SDK.
    No absolute positioning, overlays, animations, or page-width expansion. */
 .guide-ad {

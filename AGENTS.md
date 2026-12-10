@@ -250,9 +250,15 @@ beginners with short explanations, useful visuals and optional technical depth.
   `color-scheme: light`. `src/data/copy.test.ts` fails if `dark:` utilities,
   `trainer-theme` or a boot script return.
 - House rules: no em dashes in UI strings, sentence-case labels (no uppercase
-  mono eyebrows), no decorative arrows on buttons, no background grids, glows
-  or drifting icons, no pure black/white, one CTA label per intent ("Start
-  practicing" / "Continue").
+  mono eyebrows), no decorative arrows on buttons, no background grids or glows,
+  no pure black/white, one CTA label per intent ("Start practicing" /
+  "Continue").
+- Owner decisions 2026-12-10: the landing hero's faint orange IT-icon field
+  (`HeroIconField`, `.hero-icon-drift`, `useRepelField`) is back and stays; the
+  header mascot (`components/Mascot.tsx`) sits beside the wordmark in every
+  header and hops when the logo is clicked (static pages and the app set a
+  session flag in `lib/mascot-hop.ts` so the homepage mascot hops on arrival).
+  Both are decorative, aria-hidden and still under reduced motion.
 - **Copy voice** follows the CompTIA and AWS certification pages: sentence-case
   headings; full credential name first, short form after; exam facts as label
   and value ("Duration: 90 minutes"); present-tense statements and imperative

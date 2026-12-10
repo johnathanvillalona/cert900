@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react"
 import { EXAM_META, EXAM_ORDER } from "@/data/meta"
 import { VENDORS, VENDOR_ORDER } from "@/data/vendors"
-import type { ExamMeta } from "@/data/types"
+import type { ConnectorGlyph, ExamMeta } from "@/data/types"
 import { useProgress } from "@/hooks/useProgress"
+import { useRepelField } from "@/hooks/useRepelField"
+import { Glyph } from "@/components/pbq-art"
 import { shuffle } from "@/lib/engine"
 import { reviewCount } from "@/lib/review"
 import { dayNumber } from "@/lib/progress"
@@ -20,6 +22,7 @@ import { SearchPalette } from "@/components/SearchPalette"
 import { SiteFooter } from "@/components/SiteFooter"
 import { AppPromo } from "@/components/AppPromo"
 import { Wordmark } from "@/components/Wordmark"
+import { Mascot } from "@/components/Mascot"
 import { StudyGuideAction } from "@/components/StudyLinks"
 import { HomepageLearningLinks } from "@/components/LearningDestinations"
 
@@ -120,10 +123,70 @@ function LiveMcQuestion({ pick }: { pick: Extract<DailyPick, { kind: "mc" }> }) 
   )
 }
 
+/**
+ * Decorative IT-icon field behind the hero. Reuses the PBQ bench glyphs
+ * (currentColor, theme-aware) -- no icon library, no new art. Hand-placed
+ * toward the edges so neither hero branch's copy fights it; a few icons are
+ * hidden on phones. Idle drift is pure CSS (.hero-icon-drift); the
+ * pointer-repel is the useRepelField rAF (see that file for the rules).
+ * Negative animation-delay values desync loops that share a duration.
+ */
+const HERO_ICONS: { g: ConnectorGlyph; x: number; y: number; s: number; dur: number; delay: number; cls?: string }[] = [
+  { g: "rj45", x: 3, y: 14, s: 30, dur: 26, delay: 0 },
+  { g: "sata", x: 12, y: 26, s: 22, dur: 32, delay: 21, cls: "hidden lg:block" },
+  { g: "multimeter", x: 9, y: 44, s: 24, dur: 31, delay: 9, cls: "hidden lg:block" },
+  { g: "molex", x: 17, y: 70, s: 26, dur: 24, delay: 17, cls: "hidden sm:block" },
+  { g: "shield", x: 6, y: 80, s: 36, dur: 23, delay: 4 },
+  { g: "usb-c", x: 27, y: 6, s: 24, dur: 29, delay: 13, cls: "hidden sm:block" },
+  { g: "power", x: 30, y: 84, s: 24, dur: 30, delay: 23 },
+  { g: "coax", x: 38, y: 90, s: 26, dur: 27, delay: 6, cls: "hidden sm:block" },
+  { g: "lock", x: 50, y: 12, s: 22, dur: 24, delay: 16, cls: "hidden lg:block" },
+  { g: "crimper", x: 44, y: 46, s: 24, dur: 28, delay: 26, cls: "hidden lg:block" },
+  { g: "punchdown", x: 55, y: 66, s: 24, dur: 33, delay: 2, cls: "hidden lg:block" },
+  { g: "hdmi", x: 64, y: 4, s: 26, dur: 28, delay: 11, cls: "hidden sm:block" },
+  { g: "lc-fiber", x: 78, y: 20, s: 24, dur: 25, delay: 30, cls: "hidden sm:block" },
+  { g: "badge", x: 71, y: 93, s: 24, dur: 25, delay: 19, cls: "hidden sm:block" },
+  { g: "keypad", x: 84, y: 8, s: 28, dur: 30, delay: 7 },
+  { g: "tester", x: 96, y: 34, s: 30, dur: 22, delay: 14 },
+  { g: "dp", x: 88, y: 58, s: 24, dur: 34, delay: 12, cls: "hidden sm:block" },
+  { g: "fan", x: 92, y: 84, s: 36, dur: 34, delay: 3 },
+]
+
+function HeroIconField() {
+  const { fieldRef, itemRefs } = useRepelField(HERO_ICONS)
+  return (
+    <div ref={fieldRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+      {HERO_ICONS.map(({ g, x, y, s, dur, delay, cls }, i) => (
+        <div
+          key={g}
+          ref={(el) => {
+            itemRefs.current[i] = el
+          }}
+          // Centered with negative margins, NOT translate utilities: the repel
+          // loop owns style.transform on this element and must never clobber
+          // (or be clobbered by) a centering transform.
+          className={cn("absolute", cls)}
+          style={{ left: `${x}%`, top: `${y}%`, marginLeft: -s / 2, marginTop: -s / 2 }}
+        >
+          {/* One colour for the whole field: text-brand, at the opacity below.
+              A mixed grey/amber field read as two unrelated things rather than
+              one piece of texture. */}
+          <div
+            className="hero-icon-drift text-brand opacity-[0.20]"
+            style={{ width: s, height: s, animationDuration: `${dur}s`, animationDelay: `-${delay}s` }}
+          >
+            <Glyph g={g} className="size-full" />
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function ContinueHero({ started, streak, onChoose }: { started: { exam: ExamMeta; answered: number; lastScaled: number | null; due: number }[]; streak: number; onChoose: (id: string) => void }) {
   const totalDue = started.reduce((a, s) => a + s.due, 0)
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+    <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
       <div className="lg:col-span-5">
         <h1 className="font-heading text-4xl font-bold tracking-tight md:text-5xl">Welcome back</h1>
         <p className="text-muted-foreground mt-4 max-w-md text-lg">
@@ -234,6 +297,7 @@ export function Landing({ onChooseExam, onOpenDashboard, onNavigate, onDrillTopi
             data-testid="brand"
           >
             <Wordmark className="text-sm" />
+            <Mascot hopOnArrival className="ml-1.5" />
           </button>
           <div className="grid w-full grid-cols-5 items-center gap-1 max-sm:[&_button]:min-h-11 max-sm:[&_button]:min-w-11 max-sm:[&_button]:justify-center max-sm:[&_button]:px-1 sm:flex sm:w-auto sm:gap-2">
             <SearchPalette onChooseExam={onChooseExam} onNavigate={onNavigate} onDrillTopic={onDrillTopic} />
@@ -260,11 +324,15 @@ export function Landing({ onChooseExam, onOpenDashboard, onNavigate, onDrillTopi
 
       <main id="main">
       {/* hero */}
-      <section className="mx-auto max-w-6xl px-4 pt-14 pb-16 md:pt-16">
+      {/* `relative isolate overflow-clip`: the icon field is absolutely
+          positioned behind the copy; clip keeps edge icons from widening the
+          page at 320px without creating a scroll container. */}
+      <section className="relative isolate mx-auto max-w-6xl overflow-clip px-4 pt-14 pb-16 md:pt-16">
+        <HeroIconField />
         {returning ? (
           <ContinueHero started={started} streak={streak} onChoose={onChooseExam} />
         ) : (
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <h1 className="font-heading text-[1.9rem] font-bold leading-tight sm:text-4xl lg:text-[2.5rem]">
                 Free practice exams and study guides for IT certifications.

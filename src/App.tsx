@@ -19,6 +19,7 @@ import { AccountMenu } from "@/components/AccountMenu"
 import { ExamsMenu } from "@/components/ExamsMenu"
 import { SearchPalette } from "@/components/SearchPalette"
 import { Wordmark } from "@/components/Wordmark"
+import { Mascot } from "@/components/Mascot"
 import { Home } from "@/screens/Home"
 import { DrillSetup } from "@/screens/DrillSetup"
 import { StudyPlan } from "@/screens/StudyPlan"
@@ -317,6 +318,7 @@ export default function App() {
               title="Home"
             >
               <Wordmark className="text-sm" />
+              <Mascot />
               {/* meta, not the bank: the header must never wait on a chunk. */}
               {meta && (
                 <span className="text-muted-foreground hidden font-mono text-xs font-normal sm:inline">
