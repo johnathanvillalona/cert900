@@ -297,6 +297,24 @@ beginners with short explanations, useful visuals and optional technical depth.
   multiple-choice item in exam results, which calls `askAssistant()` with a
   message from `src/assistant/questions.ts` (always within the 800-character
   limit that `worker/chat.ts` enforces).
+- **Cookie-free daily totals (owner approved the privacy sentence 2026-12-14)**:
+  practice sessions started and finished (`quiz_start`/`quiz_finish`, key
+  `examId:mode`, from `Quiz.tsx`), study assistant opens (`assistant_open`, key
+  `launcher`, `hint` or `question`, from `launcher.ts`) and partner link clicks
+  (`partner_click`, key `partner:surface`, a delegated listener on
+  `a[rel~=sponsored]` inside a `data-partner-surface` container; installed from
+  `main.tsx` and `content-client.ts`). The browser posts `{event, key}` to
+  `POST /api/count` with `credentials: "omit"`; `worker/counts.ts` checks the
+  Origin and the fixed lists in `src/lib/count-events.ts` (no DOM there: the
+  Worker imports it) and adds one to `daily_counts` (UTC day, event, key),
+  capped at 50,000 per row per day. Nothing about a visitor is read or stored,
+  which is what the privacy policy's Analytics section promises: never add an
+  IP hash, cookie or per-visitor limit to this path. A new partner program
+  needs its host in `PARTNER_HOSTS` (a unit test checks every configured
+  affiliate link). The owner sees the last 14 days under the reports at
+  `/admin` (`GET /api/admin/counts`). The table must exist in remote D1 before
+  the Worker deploys (command in `worker/schema.sql`); without it the endpoint
+  still answers 204 and the counts are lost.
 - **Copy voice** follows the CompTIA and AWS certification pages: sentence-case
   headings; full credential name first, short form after; exam facts as label
   and value ("Duration: 90 minutes"); present-tense statements and imperative

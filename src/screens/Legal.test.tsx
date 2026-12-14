@@ -22,8 +22,17 @@ describe("rendered legal pages", () => {
     const html = renderToStaticMarkup(<Page />)
     expect(html).toContain(`>${title}</h1>`)
     expect(visibleText(html)).toContain(`Effective ${LEGAL_EFFECTIVE_LABEL}`)
-    expect(LEGAL_EFFECTIVE_DATE).toBe("2026-12-10")
+    expect(LEGAL_EFFECTIVE_DATE).toBe("2026-12-14")
     expect(links(html).some((link) => link.href?.startsWith(`mailto:${CONTACT_EMAIL}`))).toBe(true)
+  })
+
+  it("discloses the cookie-free daily totals and keeps them outside the analytics choice", () => {
+    const text = visibleText(renderToStaticMarkup(<Privacy />))
+    expect(text).toContain(
+      "We also keep daily totals of a few site actions, such as practice sessions started, study assistant opens, and partner link clicks. " +
+        "These totals are counted on our server without cookies and contain no account, device, or IP address information.",
+    )
+    expect(text).toContain("the disclosed Cloudflare measurements, and the daily totals are separate")
   })
 
   it("discloses affiliate links and what is and is not shared with partners", () => {

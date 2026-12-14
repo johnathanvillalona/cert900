@@ -17,6 +17,7 @@ import { mcAnswerBlank, pbqAnswerBlank, pbqScore, type PBQAnswer } from "@/lib/e
 import { VENDOR_FORMATS } from "@/data/vendors"
 import { GripVertical } from "lucide-react"
 import { analytics } from "@/lib/analytics"
+import { countEvent } from "@/lib/counts"
 
 const LETTERS = "ABCDEF"
 
@@ -73,7 +74,16 @@ function QuizAttempt({ exam, cfg, onFinish, onQuit, simulations, simulationViews
   useEffect(() => {
     if (analyticsCompletion.current) return
     analytics.pageView(`/exam/${exam.id}/quiz`)
-    analyticsCompletion.current = analytics.startAttempt(exam.id, cfg.mode)
+    const completeAnalytics = analytics.startAttempt(exam.id, cfg.mode)
+    const key = `${exam.id}:${cfg.mode}`
+    countEvent("quiz_start", key)
+    let finished = false
+    analyticsCompletion.current = () => {
+      completeAnalytics()
+      if (finished) return
+      finished = true
+      countEvent("quiz_finish", key)
+    }
   }, [exam.id, cfg.mode])
 
   // Exam-mode completion (manual end or time-up): record results once, then leave.

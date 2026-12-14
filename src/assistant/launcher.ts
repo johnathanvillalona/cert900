@@ -1,4 +1,5 @@
 import { assistantHiddenOn } from "./context"
+import { countEvent } from "../lib/counts"
 
 /**
  * Floating study-assistant launcher: the header mascot, bottom-right, on every
@@ -47,6 +48,8 @@ let panel: PanelModule | null = null
 let loading: Promise<PanelModule> | null = null
 let hint: HTMLElement | null = null
 let hintTimer = 0
+/** Set while the hint's own button forwards its click to the robot, so the open counts as "hint". */
+let openedFromHint = false
 
 async function loadPanel(): Promise<PanelModule | null> {
   loading ??= import("./panel")
@@ -101,7 +104,10 @@ function showHint(): void {
   text.className = "assistant-hint-text"
   text.dataset.testid = "assistant-hint-open"
   text.textContent = "Have a question about an exam topic? Ask the study assistant."
-  text.addEventListener("click", () => launcher?.click())
+  text.addEventListener("click", () => {
+    openedFromHint = true
+    launcher?.click()
+  })
   const close = document.createElement("button")
   close.type = "button"
   close.className = "assistant-hint-close"
@@ -139,11 +145,16 @@ export function mountAssistant(): void {
   }
 
   button.addEventListener("click", async () => {
+    const source = openedFromHint ? "hint" : "launcher"
+    openedFromHint = false
+    const opening = button.getAttribute("aria-expanded") !== "true"
     markHintSeen()
     hideHint()
     hop()
     const p = await loadPanel()
-    p?.togglePanel({ launcher: button, onToggle: setExpanded })
+    if (!p) return
+    p.togglePanel({ launcher: button, onToggle: setExpanded })
+    if (opening) countEvent("assistant_open", source)
   })
 
   const sync = () => {
@@ -174,4 +185,5 @@ export async function askAssistant(question: string, from?: HTMLElement): Promis
   if (!p) return
   p.openPanel({ launcher, onToggle: setExpanded, returnFocus: from })
   p.askQuestion(question)
+  countEvent("assistant_open", "question")
 }

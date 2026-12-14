@@ -49,7 +49,7 @@ export function GuideResources({ path }: { path: string }) {
   const showGeneric = offers.size > 0 || [...books.values()].some(b => b.source === "pearson")
 
   return (
-    <section className="mt-12" data-testid="guide-resources">
+    <section className="mt-12" data-testid="guide-resources" data-partner-surface="guide">
       <h2 className="font-heading text-2xl font-semibold tracking-tight">Paid resources</h2>
       <p className="text-muted-foreground mt-2 leading-relaxed">
         Everything on Cert900 is free. If you want additional study materials, these paid resources are

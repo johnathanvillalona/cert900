@@ -2,8 +2,8 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site"
 import { ADVERTISING, ADVERTISING_GUIDE_PATH, GUIDE_PLACEMENTS, placementForGuide, type AdvertisingPolicy } from "@/lib/advertising-policy"
 
 // Shared with prerendered legal-page metadata so the visible date and sitemap agree.
-export const LEGAL_EFFECTIVE_DATE = "2026-12-10"
-export const LEGAL_EFFECTIVE_LABEL = "December 10, 2026"
+export const LEGAL_EFFECTIVE_DATE = "2026-12-14"
+export const LEGAL_EFFECTIVE_LABEL = "December 14, 2026"
 
 function LegalShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -180,6 +180,11 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
           </a>
           .
         </p>
+        <p className="mt-2" data-testid="privacy-daily-totals">
+          We also keep daily totals of a few site actions, such as practice sessions started, study
+          assistant opens, and partner link clicks. These totals are counted on our server without
+          cookies and contain no account, device, or IP address information.
+        </p>
         <p className="mt-2">
           Optional Google Analytics 4 loads only after you choose Allow analytics and a Cert900
           measurement stream is configured. It measures pageviews and practice, PBQ, and exam
@@ -199,7 +204,7 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
           reports can remain available longer. Google explains its processing in its{" "}
           <a className="text-brand underline underline-offset-2" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">partner-sites policy</a>.
           {" "}These analytics controls do not authorize advertising. Essential sign-in and progress
-          storage, and the disclosed Cloudflare measurements, are separate.
+          storage, the disclosed Cloudflare measurements, and the daily totals are separate.
         </p>
       </section>
 

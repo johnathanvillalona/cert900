@@ -3,6 +3,7 @@ import { analytics } from "./lib/analytics"
 import { initConsent } from "./lib/consent"
 import { requestMascotHop } from "./lib/mascot-hop"
 import { mountAssistant } from "./assistant/launcher"
+import { installPartnerCounter } from "./lib/counts"
 
 initConsent(analytics.setConsent)
 analytics.pageView(location.pathname)
@@ -12,3 +13,6 @@ document.querySelector('[data-testid="brand"]')?.addEventListener("click", reque
 
 // Floating study assistant; the chat panel loads on the first click.
 mountAssistant()
+
+// Cookie-free daily total of partner link clicks (privacy policy, "Analytics").
+installPartnerCounter()

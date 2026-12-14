@@ -6,6 +6,7 @@ import { loadBank } from "@/data/banks"
 import type { Question } from "@/data/types"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { SiteActivity } from "@/components/SiteActivity"
 import { cn } from "@/lib/utils"
 
 /** One (exam, question) pair, however many people reported it. */
@@ -133,6 +134,8 @@ export function Admin({ onHome }: { onHome: () => void }) {
           />
         ))}
       </div>
+
+      <SiteActivity />
     </main>
   )
 }

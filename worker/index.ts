@@ -3,6 +3,7 @@ import { dailySocialPost, todaysQuestion, weeklyRedditScan, weeklyIndexNow } fro
 import { dailyNewsletter, handleConfirm, handleSubscribe, handleUnsubscribe } from "./newsletter"
 import { mailEnabled } from "./mail"
 import { handleChat } from "./chat"
+import { countsSince, handleCount } from "./counts"
 import { isGuidePath, isKnownPath } from "../src/data/routes"
 import { EXAM_IDS } from "../src/data/exam-ids"
 import { METADATA_SELECTORS, NOT_FOUND_METADATA, metadataForPath, metadataMarkup } from "../src/lib/page-metadata"
@@ -214,6 +215,16 @@ async function handleAdmin(req: Request, env: Env, pathname: string): Promise<Re
     return json({ reports: rows.results })
   }
 
+  // Cookie-free daily totals for the last 14 days (worker/counts.ts). An
+  // empty list, not an error, before the table exists.
+  if (pathname === "/api/admin/counts" && req.method === "GET") {
+    try {
+      return json(await countsSince(env, 14))
+    } catch {
+      return json({ since: null, rows: [] })
+    }
+  }
+
   if (pathname === "/api/admin/reports/resolve" && req.method === "POST") {
     let body: { examId?: unknown; ref?: unknown }
     try {
@@ -359,6 +370,9 @@ async function route(req: Request, env: Env): Promise<Response> {
   }
   if (url.pathname === "/api/report") {
     return handleReport(req, env)
+  }
+  if (url.pathname === "/api/count") {
+    return handleCount(req, env)
   }
   if (url.pathname.startsWith("/api/admin/")) {
     return handleAdmin(req, env, url.pathname)

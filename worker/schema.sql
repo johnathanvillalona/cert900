@@ -128,3 +128,23 @@ CREATE TABLE IF NOT EXISTS "leads" (
   "created_at" integer NOT NULL,
   "found_at" integer NOT NULL
 );
+
+-- Cookie-free daily totals (worker/counts.ts, src/lib/counts.ts): practice
+-- sessions started and finished, study assistant opens, partner link clicks.
+-- One row per UTC day, event and key; the key is from a fixed list (exam and
+-- mode, where the assistant opened, partner and page type). Nothing about a
+-- visitor is stored here, which is what the privacy policy promises.
+--
+-- MIGRATION: run this statement against remote D1 BEFORE the worker that
+-- writes it deploys (until then /api/count answers 204 and drops the count):
+--   npx wrangler d1 execute comptia-trainer --remote --command "CREATE TABLE IF NOT EXISTS daily_counts (day text NOT NULL, event text NOT NULL, key text NOT NULL, count integer NOT NULL, PRIMARY KEY (day, event, key))"
+-- Read (the owner also sees the last 14 days at /admin):
+--   npx wrangler d1 execute comptia-trainer --remote \
+--     --command "SELECT day, event, SUM(count) n FROM daily_counts GROUP BY 1,2 ORDER BY 1 DESC, 2"
+CREATE TABLE IF NOT EXISTS "daily_counts" (
+  "day" text NOT NULL,
+  "event" text NOT NULL,
+  "key" text NOT NULL,
+  "count" integer NOT NULL,
+  PRIMARY KEY ("day", "event", "key")
+);

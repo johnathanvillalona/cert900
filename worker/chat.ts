@@ -181,7 +181,8 @@ function jsonError(error: string, status: number): Response {
   })
 }
 
-function originAllowed(req: Request, env: Env): boolean {
+/** The request comes from the site itself (or loopback in local development). Also guards /api/count. */
+export function originAllowed(req: Request, env: Pick<Env, "BETTER_AUTH_URL">): boolean {
   const origin = req.headers.get("Origin")
   if (!origin) return false
   if (ALLOWED_ORIGINS.has(origin)) return true

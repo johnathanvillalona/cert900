@@ -206,6 +206,13 @@ if (process.argv[2] !== '--isolated-child') {
     result = await req('/api/newsletter/subscribe', { method: 'POST', body: { email: 'nobody@example.invalid' } }); assert.equal(result.response.status, 503);
     result = await req('/security-smoke-unknown-page'); assert.equal(result.response.status, 404); assert.equal(result.response.headers.get('x-robots-tag'), 'noindex');
     record('representative API 400/401/404/405/503 responses and unknown-page soft-404 handling');
+    // Cookie-free daily totals: only listed events count, and only from the site's origin.
+    for (let i = 0; i < 2; i++) { result = await req('/api/count', { method: 'POST', body: { event: 'quiz_start', key: 'sy0-701:exam' } }); assert.equal(result.response.status, 204); }
+    result = await req('/api/count', { method: 'POST', body: { event: 'partner_click', key: 'measureup:guide' } }); assert.equal(result.response.status, 204);
+    result = await req('/api/count', { method: 'POST', body: { event: 'page_view', key: '/' } }); assert.equal(result.response.status, 400);
+    result = await req('/api/count'); assert.equal(result.response.status, 405);
+    result = await req('/api/admin/counts'); assert.equal(result.response.status, 404);
+    record('/api/count accepts listed events, rejects others, and the owner totals stay private');
     result = await req('/api/auth/get-session'); assert.equal(result.response.status, 200); assert.equal(result.data, null);
     const email = 'security-smoke@example.invalid';
     const password = randomBytes(24).toString('hex');
@@ -223,10 +230,11 @@ if (process.argv[2] !== '--isolated-child') {
     record('authenticated application API writes and reads fresh local D1 data');
     await worker.dispose(); worker = undefined;
     record('first Worker fully stopped');
-    const counts = d1(['--command', 'SELECT (SELECT count(*) FROM "user") AS users, (SELECT count(*) FROM session) AS sessions, (SELECT count(*) FROM progress) AS progressRows;']);
+    const counts = d1(['--command', 'SELECT (SELECT count(*) FROM "user") AS users, (SELECT count(*) FROM session) AS sessions, (SELECT count(*) FROM progress) AS progressRows, (SELECT group_concat(event || \' \' || key || \' \' || count, \', \') FROM daily_counts) AS totals;']);
     const row = counts[0].results[0];
     assert.equal(row.users, 1); assert(row.sessions >= 1); assert.equal(row.progressRows, 1);
-    record('independent Wrangler D1 SQL read confirms persisted synthetic user, session, and progress rows');
+    assert.deepEqual(row.totals.split(', ').sort(), ['partner_click measureup:guide 1', 'quiz_start sy0-701:exam 2']);
+    record('independent Wrangler D1 SQL read confirms persisted synthetic user, session, progress, and daily total rows');
     origin = await start();
     result = await req('/api/auth/get-session', { auth: true }); assert.equal(result.response.status, 200); assert.equal(result.data.user.email, email);
     result = await req('/api/auth/get-session?disableCookieCache=true', { auth: true }); assert.equal(result.response.status, 200); assert.equal(result.data.user.email, email);

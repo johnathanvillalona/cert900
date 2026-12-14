@@ -24,7 +24,7 @@ export function StudyGuideLink({ examId }: { examId: string }) {
     : { title: book!.title, url: book!.url, note: "", disclosure: book!.source === "amazon" ? AMAZON_DISCLOSURE : AFFILIATE_DISCLOSURE, Icon: BookOpen }
 
   return (
-    <div className="mt-6 rounded-lg border bg-card p-4 text-sm" data-testid="study-guide">
+    <div className="mt-6 rounded-lg border bg-card p-4 text-sm" data-testid="study-guide" data-partner-surface="results">
       <p className="text-muted-foreground">
         {offer ? "Everything here is free. Want a second set of questions too?" : "Everything here is free. Prefer to study from a book too?"}
       </p>
