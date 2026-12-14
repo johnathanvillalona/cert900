@@ -42,6 +42,7 @@ export const GUIDE_PATHS = {
   cloudsvc: "/aws-azure-service-comparison",
   subnet: "/subnetting-cheat-sheet",
   secacronyms: "/security-plus-acronyms",
+  resources: "/free-vs-paid-study-resources",
 } as const
 
 export type GuideKey = keyof typeof GUIDE_PATHS
@@ -71,6 +72,7 @@ export const GUIDE_LABELS: Record<GuideKey, string> = {
   cloudsvc: "AWS vs Azure services",
   subnet: "Subnetting cheat sheet",
   secacronyms: "Security+ acronyms",
+  resources: "Free vs paid resources",
 }
 
 export const GUIDE_KEYS = Object.keys(GUIDE_PATHS) as GuideKey[]

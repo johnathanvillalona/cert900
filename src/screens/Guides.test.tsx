@@ -17,7 +17,7 @@ const pages = {
   sc900: Guides.Sc900Guide, ccna: Guides.CcnaGuide, az104: Guides.Az104Guide, saa: Guides.SaaGuide,
   hub: Info.HubPage, scores: Info.ScoresPage, order: Info.OrderPage, method: Info.MethodPage,
   ports: Info.PortsPage, ccnacli: Info.CcnaCliPage, cables: Info.CablesPage, cloudsvc: Info.CloudSvcPage,
-  subnet: Info.SubnetPage, secacronyms: Info.SecAcronymsPage,
+  subnet: Info.SubnetPage, secacronyms: Info.SecAcronymsPage, resources: Info.ResourcesPage,
 } satisfies Record<GuideKey, () => React.JSX.Element>
 
 const text = (html: string) => html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim()

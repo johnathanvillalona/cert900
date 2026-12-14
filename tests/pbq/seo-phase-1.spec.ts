@@ -64,7 +64,7 @@ test('sitemap preserves every URL and uses lastmod only for tracked legal dates;
   }, await sitemap.text())
   const paths = ['/', ...Object.values(GUIDE_PATHS), ...STUDY_PATHS, ...LEGAL_PATHS]
   expect(entries.map(entry => entry.url).sort()).toEqual(paths.map(path => `https://cert900.com${path}`).sort())
-  expect(entries).toHaveLength(39)
+  expect(entries).toHaveLength(40)
   expect(entries.filter(entry => entry.url.includes('/study/'))).toHaveLength(12)
   for (const entry of entries) {
     const path = new URL(entry.url).pathname

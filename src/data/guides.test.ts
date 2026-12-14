@@ -152,7 +152,7 @@ describe("guide/exam wiring", () => {
    * are the PBQ overview, informational pages and reference sheets. Any other
    * key landing here means an exam guide silently lost its questions.
    */
-  const SAMPLE_LESS = ["pbq", "hub", "scores", "order", "method", "ports", "ccnacli", "cables", "cloudsvc", "subnet", "secacronyms"]
+  const SAMPLE_LESS = ["pbq", "hub", "scores", "order", "method", "ports", "ccnacli", "cables", "cloudsvc", "subnet", "secacronyms", "resources"]
 
   it("gives every exam guide questions to show", () => {
     const empty = GUIDE_KEYS.filter((k) => GUIDE_EXAMS[k].length === 0)

@@ -1,6 +1,7 @@
 import { EXAM_META, EXAM_ORDER } from "@/data/meta"
 import { GUIDE_META } from "@/data/guide-meta"
 import { REF_SHEETS } from "@/data/ref-sheets"
+import { CHECKED_ON, PAID_PRACTICE, VENDOR_OPTIONS } from "@/data/study-options"
 import { GUIDE_PATHS } from "@/data/routes"
 import { VENDORS, VENDOR_ORDER } from "@/data/vendors"
 import type { Vendor } from "@/data/types"
@@ -505,6 +506,89 @@ export function SecAcronymsPage() {
   return (
     <GuideShell meta={GUIDE_META.secacronyms}>
       <RefSheetBody sheetKey="secacronyms" ctaLabel="Practice Security+ questions" ctaExam="sy0-801" testid="secacronyms-cta" />
+    </GuideShell>
+  )
+}
+
+const linkClass = "font-semibold text-brand underline-offset-4 hover:underline"
+
+/**
+ * Free vs paid study resources. Facts live in src/data/study-options.ts with
+ * the date they were checked; links go to providers' own pages, never through
+ * affiliate links.
+ */
+export function ResourcesPage() {
+  return (
+    <GuideShell meta={GUIDE_META.resources}>
+      <section>
+        <p className="text-lg leading-relaxed">
+          You can prepare for most entry-level IT certifications with free material from the exam vendors and
+          established instructors. Paid resources add more practice in the exam's format, guided labs, and structured
+          courses. Start with the free official material for your exam, then pay only for what it does not give you.
+        </p>
+      </section>
+
+      {VENDOR_OPTIONS.map((v) => (
+        <section key={v.vendor} data-testid="resource-vendor">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight">
+            {v.vendor}: {v.exams}
+          </h2>
+          <ul className="mt-4 flex flex-col gap-4">
+            {v.options.map((o) => (
+              <li key={o.name} className="leading-relaxed">
+                <span className="flex flex-wrap items-baseline gap-x-2">
+                  {o.url ? (
+                    <a href={o.url} rel="noopener" className={linkClass}>{o.name}</a>
+                  ) : (
+                    <span className="font-semibold">{o.name}</span>
+                  )}
+                  <span className="text-muted-foreground text-sm">
+                    {o.cost}
+                    {o.official ? `, official ${v.vendor}` : ", independent"}
+                  </span>
+                </span>
+                <span className="block">{o.note}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
+            <span className="font-semibold text-foreground">Retakes: </span>
+            {v.policy}
+          </p>
+        </section>
+      ))}
+
+      <section>
+        <h2 className="font-heading text-2xl font-semibold tracking-tight">Paid practice tests from independent providers</h2>
+        <ul className="mt-4 flex flex-col gap-4">
+          {PAID_PRACTICE.map((p) => (
+            <li key={p.name} className="leading-relaxed">
+              <a href={p.url} rel="noopener" className={linkClass}>{p.name}</a>
+              <span className="block">{p.covers}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-heading text-2xl font-semibold tracking-tight">When paying is worth it</h2>
+        <ul className="mt-4 flex list-disc flex-col gap-3 pl-5 leading-relaxed">
+          <li>You have worked through the free official questions and want more practice in the exam's format.</li>
+          <li>You want guided, hands-on labs, and the free simulators or your own cloud account are not enough.</li>
+          <li>Your employer pays, or a voucher bundled with a retake costs less than buying a second attempt later.</li>
+        </ul>
+      </section>
+
+      <section>
+        <p className="text-muted-foreground text-sm leading-relaxed" data-testid="resources-checked">
+          Checked on {CHECKED_ON}. Offers, names, and prices change, so confirm the details on the provider's site
+          before you buy. Links on this page go to each provider's own site, and Cert900 earns nothing from them.
+        </p>
+        <p className="mt-4 leading-relaxed">
+          Cert900's practice exams are free for every exam on this page.{" "}
+          <a href={GUIDE_PATHS.hub} className={linkClass}>See all practice tests</a>
+        </p>
+      </section>
     </GuideShell>
   )
 }

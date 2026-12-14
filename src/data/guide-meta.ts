@@ -379,7 +379,7 @@ const EXAM_GUIDE_EXAMS = {
  * doorway pages restating the guides.
  */
 
-type InfoKey = "hub" | "scores" | "order" | "method" | "ports" | "ccnacli" | "cables" | "cloudsvc" | "subnet" | "secacronyms"
+type InfoKey = "hub" | "scores" | "order" | "method" | "ports" | "ccnacli" | "cables" | "cloudsvc" | "subnet" | "secacronyms" | "resources"
 
 const INFO_META: Record<InfoKey, GuideMeta> = {
   hub: {
@@ -530,6 +530,31 @@ const INFO_META: Record<InfoKey, GuideMeta> = {
     h1: "Security+ acronyms by topic",
     faq: REF_SHEETS.secacronyms.faq,
   },
+  resources: {
+    path: GUIDE_PATHS.resources,
+    title: "Free vs Paid IT Certification Study Resources (2026) | Cert900",
+    description:
+      "What CompTIA, Cisco, AWS, and Microsoft give you for free, which paid practice tests are official, and when paying for study material is worth it.",
+    h1: "Free vs paid study resources for IT certifications",
+    faq: [
+      [
+        "Can you pass an IT certification with only free resources?",
+        "Many candidates do. The vendors publish the exam objectives and free training, and free video courses cover the entry-level exams. Paid practice tests help most when you want more questions in the exam's format.",
+      ],
+      [
+        "Are official practice tests worth the cost?",
+        "They are written by or for the exam vendor, so they match the exam's style closely, but they are not copies of the real exam. Try the free official questions first, and buy more only if you want more practice in that format.",
+      ],
+      [
+        "Do CompTIA, Cisco, AWS, or Microsoft offer free retakes?",
+        "No. Each charges for every attempt. CompTIA and Microsoft sell vouchers bundled with a retake, and AWS gives certified holders 50% off their next AWS exam.",
+      ],
+      [
+        "Does Cert900 earn money from the resources on this page?",
+        "No. Every link on this page goes to the provider's own site without an affiliate code.",
+      ],
+    ],
+  },
 }
 
 /** Every guide and informational page, keyed exactly like GUIDE_PATHS. */
@@ -548,6 +573,7 @@ export const GUIDE_EXAMS: Record<GuideKey, string[]> = {
   cloudsvc: [],
   subnet: [],
   secacronyms: [],
+  resources: [],
 }
 
 /**
