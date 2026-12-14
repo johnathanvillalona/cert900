@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { GUIDE_EXAMS, GUIDE_META } from "./guide-meta"
-import { GUIDE_SAMPLES } from "./guide-samples"
+import { GUIDE_PBQS, GUIDE_SAMPLES } from "./guide-samples"
+import { EXAMS } from "./index"
 import { EXAM_META, EXAM_ORDER } from "./meta"
 import { GUIDE_KEYS } from "./routes"
 import { selectGuideSamples } from "../lib/guide-sample-selection"
@@ -10,6 +11,15 @@ import { selectGuideSamples } from "../lib/guide-sample-selection"
  * interpolated from the banks. These lock the parts that would silently degrade
  * a page rather than break a build.
  */
+describe("guide PBQ titles", () => {
+  it("match every bank's PBQs in order (re-run tools/gen-meta.mjs after content changes)", () => {
+    for (const id of EXAM_ORDER) {
+      const fromBank = EXAMS[id].pbqs.map((p) => ({ kind: p.kind, title: p.title }))
+      expect(GUIDE_PBQS[id] ?? [], id).toEqual(fromBank)
+    }
+  })
+})
+
 describe("guide sample questions", () => {
   it("covers every exam", () => {
     for (const id of EXAM_ORDER) {

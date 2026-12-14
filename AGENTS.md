@@ -28,8 +28,12 @@ Jeremy's IT Lab per-topic "Day N" videos and CLI-sim PBQs; AWS AI Practitioner
 (SAA-C03)** with freeCodeCamp chapter-timestamp videos; Azure Fundamentals
 (AZ-900), **Administrator (AZ-104)**, and **Security, Compliance & Identity
 Fundamentals (SC-900)** with John Savill videos. Security+ scale.pass
-= 750 (its real cut score); SY0-701 targeted because SY0-801 doesn't reach GA
-until ~Nov 2026 and 701 stays valid into 2027. Vendor-native formats per vendors.ts VENDOR_FORMATS
+= 750 (its real cut score); SY0-701 is the practiced version. SY0-801 launched
+2026-11-17 and CompTIA now recommends it; English SY0-701 stays available until
+2027-06-11 (translated exams 2027-08-13). The Security+ guide's "SY0-701 or
+SY0-801?" section (`SecplusVersions` in Guides.tsx) carries both versions' official
+domain weights; never call the bank SY0-801 practice. An SY0-801 bank is a
+separate project that needs owner approval. Vendor-native formats per vendors.ts VENDOR_FORMATS
 (AWS: ordering/matching all-or-nothing weight-1 interleaved; Azure: drag-and-
 drop/build-list, 45-min fundamentals sims (Microsoft Learn 2026 duration; the
 85-min figure was pre-2021); CompTIA: PBQs, partial credit, 2x, fronted).
@@ -209,7 +213,11 @@ url.protocol (wrangler dev simulates the route host and would loop).
   `tools/prerender.tsx` (runs in `npm run build` via tsx) writes static
   `dist/<slug>.html` (unique title/canonical/FAQPage JSON-LD, real asset tags)
   + `dist/qotd-feed.json` (worker cron input). Guide FAQ/meta live in
-  GUIDE_META; footer links to all three on every page.
+  GUIDE_META; footer links to all three on every page. The PBQ guide lists every
+  PBQ Lab scenario per exam from `GUIDE_PBQS` (written by `tools/gen-meta.mjs`
+  into `guide-samples.ts`; `guides.test.ts` fails on drift), and each PBQ exam
+  guide links to its own anchor there (`#a-plus-core-1`, `#a-plus-core-2`,
+  `#network-plus`, `#security-plus`, `#ccna`).
 - `marketing/` — Reddit launch post + reply snippets + Discord/wiki outreach +
   $20 Reddit Ads spec (week 3). Manual channels stay manual: NEVER automate
   Reddit/Discord posting.

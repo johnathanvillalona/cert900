@@ -1267,3 +1267,582 @@ export const GUIDE_SAMPLES: Record<string, GuideSample[]> = {
   }
  ]
 }
+
+/** Each PBQ's format and title, in bank order, for the PBQ guide. */
+export interface GuidePbq {
+  kind: "match" | "order" | "terminal" | "config" | "hotspot" | "dragconnect"
+  title: string
+}
+
+export const GUIDE_PBQS: Record<string, GuidePbq[]> = {
+ "220-1201": [
+  {
+   "kind": "order",
+   "title": "Laser Printer Imaging Process"
+  },
+  {
+   "kind": "match",
+   "title": "Diagnose the Component"
+  },
+  {
+   "kind": "order",
+   "title": "CompTIA Troubleshooting Methodology"
+  },
+  {
+   "kind": "match",
+   "title": "Match the Port Number"
+  },
+  {
+   "kind": "match",
+   "title": "Identify the RAID Level"
+  },
+  {
+   "kind": "match",
+   "title": "Identify the Video Connector"
+  },
+  {
+   "kind": "match",
+   "title": "Match the Wi-Fi Standard"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the Cloud Service Model"
+  },
+  {
+   "kind": "match",
+   "title": "Match the Memory"
+  },
+  {
+   "kind": "order",
+   "title": "Laptop Shows Nothing On Screen"
+  },
+  {
+   "kind": "match",
+   "title": "Printer Symptom to Likely Fix"
+  },
+  {
+   "kind": "order",
+   "title": "No-POST Checklist"
+  },
+  {
+   "kind": "terminal",
+   "title": "First Response at the Command Line"
+  },
+  {
+   "kind": "terminal",
+   "title": "Fix a Stale DHCP Lease"
+  },
+  {
+   "kind": "config",
+   "title": "Secure the Small-Office Router"
+  },
+  {
+   "kind": "config",
+   "title": "Provision Storage with RAID"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Where Does the Firewall Go?"
+  },
+  {
+   "kind": "hotspot",
+   "title": "East Wall Can't Reach the Printer"
+  },
+  {
+   "kind": "dragconnect",
+   "title": "Provision the Sales Workstation"
+  },
+  {
+   "kind": "dragconnect",
+   "title": "Grab the Right Tool"
+  },
+  {
+   "kind": "dragconnect",
+   "title": "Inside the Case"
+  }
+ ],
+ "220-1202": [
+  {
+   "kind": "order",
+   "title": "Malware Removal Procedure"
+  },
+  {
+   "kind": "match",
+   "title": "Windows Command Toolbox"
+  },
+  {
+   "kind": "match",
+   "title": "Name That Attack"
+  },
+  {
+   "kind": "match",
+   "title": "Secure the SOHO Router"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the Backup Strategy"
+  },
+  {
+   "kind": "match",
+   "title": "Linux Command Line Basics"
+  },
+  {
+   "kind": "match",
+   "title": "NTFS vs Share Permissions"
+  },
+  {
+   "kind": "order",
+   "title": "Evidence Handling"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the Recovery Tool"
+  },
+  {
+   "kind": "match",
+   "title": "Where in Settings?"
+  },
+  {
+   "kind": "order",
+   "title": "Change Management, Start to Finish"
+  },
+  {
+   "kind": "order",
+   "title": "ESD-Safe Component Replacement"
+  },
+  {
+   "kind": "match",
+   "title": "Name the Authentication Factor"
+  },
+  {
+   "kind": "terminal",
+   "title": "Repair Protected System Files"
+  },
+  {
+   "kind": "terminal",
+   "title": "Linux Permissions Fix"
+  },
+  {
+   "kind": "terminal",
+   "title": "Reconnect the Shared Drive"
+  },
+  {
+   "kind": "config",
+   "title": "Windows Defender Firewall: Allow the App"
+  },
+  {
+   "kind": "config",
+   "title": "Harden the Local Sign-In"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Malware Outbreak: Contain It First"
+  },
+  {
+   "kind": "dragconnect",
+   "title": "Walk-Through Audit Findings"
+  },
+  {
+   "kind": "dragconnect",
+   "title": "Prep the ESD-Safe Bench"
+  }
+ ],
+ "n10-009": [
+  {
+   "kind": "match",
+   "title": "Name That Network Attack"
+  },
+  {
+   "kind": "match",
+   "title": "Right-Size the Subnet"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the Right Tool"
+  },
+  {
+   "kind": "match",
+   "title": "Map the OSI Layers"
+  },
+  {
+   "kind": "match",
+   "title": "Network+ Port Numbers"
+  },
+  {
+   "kind": "order",
+   "title": "Troubleshooting Methodology"
+  },
+  {
+   "kind": "order",
+   "title": "Encapsulation, Top to Bottom"
+  },
+  {
+   "kind": "order",
+   "title": "DHCP: First Lease"
+  },
+  {
+   "kind": "match",
+   "title": "Wireless Security Timeline"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the Routing Approach"
+  },
+  {
+   "kind": "match",
+   "title": "Match the DNS Record"
+  },
+  {
+   "kind": "match",
+   "title": "Resilience Vocabulary"
+  },
+  {
+   "kind": "terminal",
+   "title": "Trace the Outage"
+  },
+  {
+   "kind": "terminal",
+   "title": "Interrogate the Switch"
+  },
+  {
+   "kind": "config",
+   "title": "Build the Edge ACL"
+  },
+  {
+   "kind": "config",
+   "title": "Configure the Access Port"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Broadcast Storm: Find the Loop"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Dead Zone in the Annex"
+  },
+  {
+   "kind": "dragconnect",
+   "title": "Light Up the Branch Rack"
+  },
+  {
+   "kind": "dragconnect",
+   "title": "Choose the Media"
+  }
+ ],
+ "sy0-701": [
+  {
+   "kind": "match",
+   "title": "Classify the Controls"
+  },
+  {
+   "kind": "match",
+   "title": "Attribute the Attack"
+  },
+  {
+   "kind": "order",
+   "title": "Run the Response Lifecycle"
+  },
+  {
+   "kind": "order",
+   "title": "Collect by Volatility"
+  },
+  {
+   "kind": "config",
+   "title": "Harden the Office Wi-Fi"
+  },
+  {
+   "kind": "config",
+   "title": "Lock Down the Directory Accounts"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Build the Screened Subnet"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Block It Before It Lands"
+  },
+  {
+   "kind": "terminal",
+   "title": "Hunt the Rogue Listener"
+  },
+  {
+   "kind": "terminal",
+   "title": "Inspect the Expiring Certificate"
+  },
+  {
+   "kind": "match",
+   "title": "Name the Social Engineering Play"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the Cryptographic Tool"
+  },
+  {
+   "kind": "order",
+   "title": "Work the Risk Register"
+  },
+  {
+   "kind": "order",
+   "title": "Close the Vulnerability Loop"
+  },
+  {
+   "kind": "config",
+   "title": "Set the Mail Gateway Straight"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Stop the Wall-Jack Walk-In"
+  }
+ ],
+ "ccna-200-301": [
+  {
+   "kind": "terminal",
+   "title": "Build a VLAN and an 802.1Q trunk"
+  },
+  {
+   "kind": "terminal",
+   "title": "Configure single-area OSPFv2"
+  },
+  {
+   "kind": "terminal",
+   "title": "Configure and apply an extended ACL"
+  },
+  {
+   "kind": "terminal",
+   "title": "Configure inside source NAT with PAT"
+  },
+  {
+   "kind": "terminal",
+   "title": "Harden device management access"
+  },
+  {
+   "kind": "terminal",
+   "title": "Configure static and floating default routes"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Find the spanning-tree root bridge"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Predict the OSPF DR election"
+  },
+  {
+   "kind": "match",
+   "title": "Match each route source to its administrative distance"
+  },
+  {
+   "kind": "match",
+   "title": "Match each IPv6 address type to its prefix"
+  },
+  {
+   "kind": "order",
+   "title": "Order the DHCP DORA exchange"
+  },
+  {
+   "kind": "order",
+   "title": "Order the spanning-tree convergence decisions"
+  }
+ ],
+ "aif-c01": [
+  {
+   "kind": "order",
+   "title": "Assemble the RAG Pipeline"
+  },
+  {
+   "kind": "order",
+   "title": "Run the ML Lifecycle"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the Managed AI Service"
+  },
+  {
+   "kind": "match",
+   "title": "Speak GenAI"
+  },
+  {
+   "kind": "match",
+   "title": "Right-Size the Customization"
+  },
+  {
+   "kind": "match",
+   "title": "Dial In the Summarizer"
+  },
+  {
+   "kind": "match",
+   "title": "Lock Down the Bank Bot"
+  },
+  {
+   "kind": "match",
+   "title": "Who Secures What"
+  },
+  {
+   "kind": "order",
+   "title": "Shortlist a Foundation Model"
+  },
+  {
+   "kind": "order",
+   "title": "Clear the Responsible AI Review"
+  },
+  {
+   "kind": "order",
+   "title": "Govern the Analytics Corpus"
+  },
+  {
+   "kind": "order",
+   "title": "Trace an Agent Request"
+  },
+  {
+   "kind": "match",
+   "title": "Frame the Modeling Problem"
+  },
+  {
+   "kind": "match",
+   "title": "Score the Right Way"
+  },
+  {
+   "kind": "match",
+   "title": "Answer the Auditor"
+  },
+  {
+   "kind": "match",
+   "title": "Secure the Bedrock Workload"
+  }
+ ],
+ "az-900": [
+  {
+   "kind": "order",
+   "title": "Build the Governance Hierarchy"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the Service Model"
+  },
+  {
+   "kind": "match",
+   "title": "Choose the Deployment Model"
+  },
+  {
+   "kind": "match",
+   "title": "Governance Tool for the Job"
+  },
+  {
+   "kind": "match",
+   "title": "Which Tool Answers the Question?"
+  },
+  {
+   "kind": "match",
+   "title": "Match the Redundancy"
+  },
+  {
+   "kind": "order",
+   "title": "Get Ahead of the Cloud Bill"
+  },
+  {
+   "kind": "order",
+   "title": "Trace a Sign-In"
+  },
+  {
+   "kind": "order",
+   "title": "Deploy the Web Tier"
+  },
+  {
+   "kind": "match",
+   "title": "Answer the Design Review"
+  },
+  {
+   "kind": "match",
+   "title": "Size the Compute"
+  },
+  {
+   "kind": "match",
+   "title": "Follow the Money"
+  }
+ ],
+ "sc-900": [
+  {
+   "kind": "match",
+   "title": "Match each Defender XDR workload to what it protects"
+  },
+  {
+   "kind": "match",
+   "title": "Match each Microsoft Purview solution to its purpose"
+  },
+  {
+   "kind": "match",
+   "title": "Match each Microsoft Entra capability to its scenario"
+  },
+  {
+   "kind": "match",
+   "title": "Match each Azure network security service to its role"
+  },
+  {
+   "kind": "match",
+   "title": "Match each core security concept to its definition"
+  },
+  {
+   "kind": "match",
+   "title": "Match each Zero Trust guiding principle to its meaning"
+  },
+  {
+   "kind": "order",
+   "title": "Order the Microsoft Purview information protection flow"
+  },
+  {
+   "kind": "order",
+   "title": "Order how a Conditional Access policy is evaluated"
+  }
+ ],
+ "az-104": [
+  {
+   "kind": "match",
+   "title": "Match each storage redundancy option to its behavior"
+  },
+  {
+   "kind": "match",
+   "title": "Match each storage access method to its use"
+  },
+  {
+   "kind": "match",
+   "title": "Match each compute resiliency option to its guarantee"
+  },
+  {
+   "kind": "match",
+   "title": "Match each Azure compute service to its best fit"
+  },
+  {
+   "kind": "match",
+   "title": "Match each Azure networking feature to its role"
+  },
+  {
+   "kind": "match",
+   "title": "Match each governance control to its purpose"
+  },
+  {
+   "kind": "match",
+   "title": "Match each name-resolution or load-balancing service to its use"
+  },
+  {
+   "kind": "match",
+   "title": "Match each monitoring or protection tool to its function"
+  },
+  {
+   "kind": "order",
+   "title": "Order the steps to deploy a VM into a new network"
+  },
+  {
+   "kind": "order",
+   "title": "Order an infrastructure-as-code deployment"
+  },
+  {
+   "kind": "order",
+   "title": "Order the steps to peer two virtual networks"
+  },
+  {
+   "kind": "order",
+   "title": "Order the steps to protect a VM with Azure Backup"
+  }
+ ]
+}

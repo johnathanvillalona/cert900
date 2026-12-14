@@ -34,7 +34,7 @@ describe("discreet guide support and search readiness", () => {
   })
   it("keeps the revised search snippets tied to existing resources and URLs", () => {
     expect(GUIDE_META.pbq.path).toBe("/comptia-pbq-practice")
-    expect(GUIDE_META.pbq.title).toContain("A+ & Network+")
+    expect(GUIDE_META.pbq.title).toContain("A+, Network+ & Security+")
     expect(GUIDE_META.pbq.description).toMatch(/Windows command.*firewall.*ACL.*cabling/)
     expect(GUIDE_META.aplus.description).toContain("eight explained sample questions")
     for (const meta of [GUIDE_META.pbq, GUIDE_META.aplus]) expect(meta.description.length).toBeLessThanOrEqual(160)

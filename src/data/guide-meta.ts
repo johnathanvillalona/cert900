@@ -28,12 +28,16 @@ const EXAM_GUIDE_META: Record<Exclude<GuideKey, InfoKey>, GuideMeta> = {
     path: GUIDE_PATHS.secplus,
     title: "Free CompTIA Security+ Practice Test (SY0-701) | Cert900",
     description:
-      "Practice for the CompTIA Security+ (SY0-701) exam with original questions, performance-based exercises, and a timed 90-minute practice exam. Each topic links to Professor Messer's free course.",
+      "Practice for CompTIA Security+ (SY0-701) with original questions, PBQs, and a timed 90-minute exam, and compare SY0-701 with the new SY0-801 before you book.",
     h1: "Free CompTIA Security+ (SY0-701) practice test",
     faq: [
       [
+        "Should I take SY0-701 or SY0-801?",
+        "CompTIA recommends SY0-801, which launched on November 17, 2026. SY0-701 remains available until the English exam retires on June 11, 2027, so it still suits candidates who have prepared for it. Cert900's practice follows the SY0-701 objectives.",
+      ],
+      [
         "How many questions are on the Security+ exam?",
-        "The SY0-701 exam has a maximum of 90 questions in 90 minutes, mixing multiple choice with performance-based questions. The passing score is 750 on a 100 to 900 scale.",
+        "Both SY0-701 and SY0-801 have a maximum of 90 questions in 90 minutes, mixing multiple choice with performance-based questions. The passing score is 750 on a 100 to 900 scale.",
       ],
       [
         "Do I need Network+ before Security+?",
@@ -308,13 +312,17 @@ const EXAM_GUIDE_META: Record<Exclude<GuideKey, InfoKey>, GuideMeta> = {
   },
   pbq: {
     path: GUIDE_PATHS.pbq,
-    title: "Free CompTIA PBQ Practice Labs: A+ & Network+ | Cert900",
-    description: "Practice A+ and Network+ PBQs: Windows command troubleshooting, firewall configuration, ACL simulation, and photo-backed cabling. No account is required.",
-    h1: "Free CompTIA PBQ practice labs for A+ and Network+",
+    title: "Free CompTIA PBQ Practice: A+, Network+ & Security+ | Cert900",
+    description: "Practice A+, Network+, and Security+ PBQs: Windows command troubleshooting, firewall configuration, ACL simulation, and photo-backed cabling. No account needed.",
+    h1: "Free CompTIA PBQ practice for A+, Network+, and Security+",
     faq: [
       [
         "What is a PBQ?",
         "A performance-based question asks you to do a task instead of picking an answer: type commands in a terminal, configure a router, or drag components into place. CompTIA uses them to test hands-on skill.",
+      ],
+      [
+        "Does Security+ have PBQs?",
+        "Yes. CompTIA lists both SY0-701 and SY0-801 as a mix of multiple-choice and performance-based questions. Cert900's Security+ PBQs follow the SY0-701 objectives and include configuration panels, terminals, and network diagrams.",
       ],
       [
         "How many PBQs are on the exam?",

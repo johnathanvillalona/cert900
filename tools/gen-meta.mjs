@@ -166,9 +166,13 @@ console.log(`wrote src/data/qotd-pool.ts (${pool.length} entries, ${pbqCount} PB
 // the entry chunk.
 const SAMPLES_PER_EXAM = 8
 const samples = {}
+// Every PBQ's format and title, in bank order, for the PBQ guide's
+// per-exam scenario lists. Titles only: the tasks stay in the banks.
+const pbqTitles = {}
 for (const id of IDS) {
   const src = readFileSync(path.join(ROOT, "src", "data", `${id}.ts`), "utf8")
   const exam = JSON.parse(src.slice(src.indexOf(MARKER) + MARKER.length))
+  if (exam.pbqs.length > 0) pbqTitles[id] = exam.pbqs.map((p) => ({ kind: p.kind, title: p.title }))
   // Round-robin the domains so a sample set never sits inside one objective.
   const byDomain = new Map()
   for (const q of exam.questions) {
@@ -219,6 +223,14 @@ export interface GuideSample {
 }
 
 export const GUIDE_SAMPLES: Record<string, GuideSample[]> = ${JSON.stringify(samples, null, 1)}
+
+/** Each PBQ's format and title, in bank order, for the PBQ guide. */
+export interface GuidePbq {
+  kind: "match" | "order" | "terminal" | "config" | "hotspot" | "dragconnect"
+  title: string
+}
+
+export const GUIDE_PBQS: Record<string, GuidePbq[]> = ${JSON.stringify(pbqTitles, null, 1)}
 `,
 )
 console.log(

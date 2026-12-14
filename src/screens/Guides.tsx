@@ -1,6 +1,7 @@
 import { EXAM_META } from "@/data/meta"
 import { GUIDE_EXAMS, GUIDE_META, guideExamsForPath, type GuideMeta } from "@/data/guide-meta"
 import { selectGuideSamples } from "@/lib/guide-sample-selection"
+import { GUIDE_PBQS, type GuidePbq } from "@/data/guide-samples"
 import { examPath, studyPath } from "@/data/routes"
 import { AdSlot } from "@/components/AdSlot"
 import { DONATE_URL } from "@/lib/site"
@@ -245,6 +246,11 @@ function GuideArticle({ meta, children }: { meta: GuideMeta; children: React.Rea
  * someday) can follow the reader into the study app. parseExamPath resolves
  * /exam/:id to the exam menu on a cold load, so the destination already works.
  */
+/** In-text link to one exam's scenario list on the PBQ guide. */
+function PbqLink({ anchor, children }: { anchor: string; children: React.ReactNode }) {
+  return <a href={`${GUIDE_META.pbq.path}#${anchor}`} data-testid="guide-pbq-link" className="text-brand underline-offset-4 hover:underline">{children}</a>
+}
+
 export function Cta({ label, examId, testid }: { label: string; examId: string; testid: string }) {
   return (
     <a
@@ -270,8 +276,9 @@ export function APlusGuide() {
         </p>
         <p className="leading-relaxed">
           You can practice each core by topic or take a timed practice exam with {c1.examMC} questions and{" "}
-          {c1.examPBQ} performance-based questions in {c1.examMinutes} minutes. Each topic links to the matching video
-          in Professor Messer's free course.
+          {c1.examPBQ} performance-based questions in {c1.examMinutes} minutes. The{" "}
+          <PbqLink anchor="a-plus-core-1">A+ PBQ practice</PbqLink> list shows the performance-based scenarios for both
+          cores. Each topic links to the matching video in Professor Messer's free course.
         </p>
         <Cta label="Start with Core 1" examId="220-1201" testid="guide-cta" />
       </section>
@@ -319,7 +326,8 @@ export function APlusCore1Guide() {
         <p className="leading-relaxed">
           The timed practice exam has {ex.examMC} questions and {ex.examPBQ} performance-based questions in{" "}
           {ex.examMinutes} minutes. Cert900 uses CompTIA's 100-900 scale and the published 675 passing score as its
-          practice threshold. Each topic links to Professor Messer's free 220-1201 video.
+          practice threshold. The <PbqLink anchor="a-plus-core-1">Core 1 PBQ practice</PbqLink> list shows every
+          performance-based scenario. Each topic links to Professor Messer's free 220-1201 video.
         </p>
         <Cta label="Start practicing" examId="220-1201" testid="guide-cta" />
       </section>
@@ -365,7 +373,8 @@ export function APlusCore2Guide() {
         <p className="leading-relaxed">
           The timed practice exam has {ex.examMC} questions and {ex.examPBQ} performance-based questions in{" "}
           {ex.examMinutes} minutes. Cert900 uses CompTIA's 100-900 scale and the published 700 passing score as its
-          practice threshold. Each topic links to Professor Messer's free 220-1202 video.
+          practice threshold. The <PbqLink anchor="a-plus-core-2">Core 2 PBQ practice</PbqLink> list shows every
+          performance-based scenario. Each topic links to Professor Messer's free 220-1202 video.
         </p>
         <Cta label="Start practicing" examId="220-1202" testid="guide-cta" />
       </section>
@@ -591,8 +600,8 @@ export function CcnaGuide() {
         <p className="leading-relaxed">
           The exam places weight on the command line and on applied skills such as subnetting, reading show output,
           and configuring VLANs, OSPF, ACLs, and NAT. Cert900's simulation lab includes a device terminal that accepts
-          IOS commands and network diagrams you can click. Each topic links to the matching lesson in Jeremy's IT Lab's
-          free CCNA course.
+          IOS commands and network diagrams you can click; the <PbqLink anchor="ccna">CCNA lab list</PbqLink> shows
+          every simulation. Each topic links to the matching lesson in Jeremy's IT Lab's free CCNA course.
         </p>
         <Cta label="Start practicing" examId="ccna-200-301" testid="guide-cta" />
       </section>
@@ -709,8 +718,9 @@ export function NPlusGuide() {
         <p className="leading-relaxed">
           The exam tests applied skills such as reading topology diagrams, knowing common ports, and subnetting under
           time. The timed practice exam has {nx.examMC} questions and {nx.examPBQ} performance-based questions in{" "}
-          {nx.examMinutes} minutes, and the PBQ lab includes a simulated command line and network diagrams. Each topic
-          links to Professor Messer's free N10-009 video.
+          {nx.examMinutes} minutes, and the PBQ lab includes a simulated command line and network diagrams; the{" "}
+          <PbqLink anchor="network-plus">Network+ PBQ practice</PbqLink> list shows every scenario. Each topic links to
+          Professor Messer's free N10-009 video.
         </p>
         <Cta label="Start practicing" examId="n10-009" testid="guide-cta" />
       </section>
@@ -735,6 +745,78 @@ export function NPlusGuide() {
   )
 }
 
+/**
+ * Official objective weights for both Security+ versions, from CompTIA's
+ * SY0-701 objectives and its Security+ V8 page (read 2026-12-13). Domain 2 is
+ * the only one renamed between versions.
+ */
+const SECPLUS_DOMAINS: [string, string, string, string][] = [
+  ["General Security Concepts", "General Security Concepts", "12%", "16%"],
+  ["Threats, Vulnerabilities, and Mitigations", "Threats, Vulnerabilities, and Attacks", "22%", "24%"],
+  ["Security Architecture", "Security Architecture", "18%", "19%"],
+  ["Security Operations", "Security Operations", "28%", "27%"],
+  ["Security Program Management and Oversight", "Security Program Management and Oversight", "20%", "14%"],
+]
+
+/** SY0-701 versus SY0-801: dates, shared exam facts, and domain weights. */
+function SecplusVersions() {
+  return (
+    <section id="sy0-701-or-sy0-801" aria-labelledby="secplus-version-heading" data-testid="secplus-versions" className="scroll-mt-20">
+      <h2 id="secplus-version-heading" className="font-heading text-2xl font-semibold tracking-tight">SY0-701 or SY0-801?</h2>
+      <p className="mt-3 leading-relaxed">
+        CompTIA launched Security+ V8 (SY0-801) on November 17, 2026, and recommends it as the version to take.
+        Security+ V7 (SY0-701) remains available until the English exam retires on June 11, 2027. Translated SY0-701
+        exams retire on August 13, 2027.
+      </p>
+      <p className="mt-3 leading-relaxed">
+        Both versions have a maximum of 90 questions, a 90-minute time limit, and a passing score of 750 on a scale of
+        100-900. Four of the five domains keep their names; the weights shift toward general concepts and threats.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="mt-4 w-full min-w-80 border-collapse text-sm">
+          <caption className="sr-only">Official domain weights for SY0-701 and SY0-801</caption>
+          <thead>
+            <tr className="border-b text-left">
+              <th scope="col" className="py-2 pr-4 font-semibold">Domain</th>
+              <th scope="col" className="whitespace-nowrap py-2 pr-4 font-semibold"><span className="font-mono">SY0-701</span></th>
+              <th scope="col" className="whitespace-nowrap py-2 font-semibold"><span className="font-mono">SY0-801</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {SECPLUS_DOMAINS.map(([v7, v8, w7, w8], i) => (
+              <tr key={v7} className="border-b">
+                <th scope="row" className="py-2 pr-4 text-left font-normal">
+                  {i + 1}.0 {v7}
+                  {v8 !== v7 && <span className="block text-muted-foreground">SY0-801: {v8}</span>}
+                </th>
+                <td className="py-2 pr-4 tabular-nums">{w7}</td>
+                <td className="py-2 tabular-nums">{w8}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 className="font-heading mt-6 text-lg font-semibold">Choosing a version</h3>
+      <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 leading-relaxed">
+        <li>
+          <span className="font-semibold">SY0-701</span> suits candidates who have already prepared for it and can test
+          before June 11, 2027. Cert900's practice questions and PBQs follow the SY0-701 objectives.
+        </li>
+        <li>
+          <span className="font-semibold">SY0-801</span> suits candidates starting now, and it is the only English
+          version after June 11, 2027. SY0-701 practice still builds the shared foundation; review the official SY0-801
+          objectives for topics it does not cover, such as the AI-related risks CompTIA lists among the V8 skills.
+        </li>
+      </ul>
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+        Dates and weights come from{" "}
+        <a href="https://www.comptia.org/en-us/certifications/security/v8/" rel="noopener" className="text-brand underline-offset-4 hover:underline">CompTIA's Security+ V8 page</a>{" "}
+        and the SY0-701 exam objectives. Check CompTIA's site before you book.
+      </p>
+    </section>
+  )
+}
+
 export function SecplusGuide() {
   const meta = GUIDE_META.secplus
   const sx = EXAM_META["sy0-701"]
@@ -749,10 +831,14 @@ export function SecplusGuide() {
         <p className="leading-relaxed">
           The timed practice exam has {sx.examMC} questions and {sx.examPBQ} performance-based questions in{" "}
           {sx.examMinutes} minutes. The PBQ lab includes hardening configuration panels, incident response ordering,
-          and network diagrams. Each topic links to Professor Messer's free SY0-701 video.
+          and network diagrams; the{" "}
+          <PbqLink anchor="security-plus">Security+ PBQ practice</PbqLink>{" "}
+          list shows every scenario. Each topic links to Professor Messer's free SY0-701 video.
         </p>
         <Cta label="Start practicing" examId="sy0-701" testid="guide-cta" />
       </section>
+
+      <SecplusVersions />
 
       <section>
         <h2 className="font-heading text-2xl font-semibold tracking-tight">What SY0-701 covers</h2>
@@ -783,6 +869,61 @@ const PBQ_KINDS: [string, string][] = [
   ["Matching", "Match terms to definitions or tools to tasks, the classic drag-and-drop PBQ format."],
   ["Ordering", "Put troubleshooting or procedure steps into the correct sequence."],
 ]
+
+/** Display order and labels for the formats, matching PBQ_KINDS above. */
+const PBQ_KIND_LABELS: [GuidePbq["kind"], string][] = [
+  ["terminal", "Simulated terminal"],
+  ["config", "Configuration panels"],
+  ["hotspot", "Network diagram hotspots"],
+  ["dragconnect", "Drag-to-connect cabling"],
+  ["match", "Matching"],
+  ["order", "Ordering"],
+]
+
+/**
+ * The exams whose PBQ Labs the guide lists, with the anchor each exam guide
+ * links to. The four CompTIA exams also get a card in "Practice PBQs by exam".
+ */
+const PBQ_EXAMS = [
+  { id: "220-1201", anchor: "a-plus-core-1", focus: "Core 1 scenarios cover hardware and cabling, RAID and storage, small-office networking, and the CompTIA troubleshooting steps." },
+  { id: "220-1202", anchor: "a-plus-core-2", focus: "Core 2 scenarios cover Windows and Linux commands, security settings, malware response, and operational procedures such as change management." },
+  { id: "n10-009", anchor: "network-plus", focus: "Network+ scenarios cover switch and router configuration, ACLs, command-line troubleshooting, and reading topology diagrams." },
+  { id: "sy0-701", anchor: "security-plus", focus: "Security+ scenarios cover hardening settings, incident response and evidence handling, where security controls belong, and investigating hosts from the command line. They follow the SY0-701 objectives." },
+  { id: "ccna-200-301", anchor: "ccna", focus: "Cisco CCNA labs use a simulated IOS command line for VLANs and trunks, OSPF, ACLs, NAT, device hardening, and static routing." },
+] as const
+
+const COMPTIA_PBQ_EXAMS = PBQ_EXAMS.filter(e => EXAM_META[e.id].vendor === "comptia")
+
+function examLabel(id: string) {
+  const exam = EXAM_META[id]
+  return `${exam.cert} ${exam.name}`
+}
+
+/** One exam's PBQ Lab scenarios, grouped by format, with links into practice. */
+function PbqScenarioList({ id, anchor, focus }: (typeof PBQ_EXAMS)[number]) {
+  const pbqs = GUIDE_PBQS[id] ?? []
+  const code = EXAM_META[id].code
+  return (
+    <section id={anchor} aria-labelledby={`${anchor}-heading`} data-testid="pbq-scenarios" className="scroll-mt-6 rounded-lg border bg-card p-4 sm:p-5">
+      <h3 id={`${anchor}-heading`} className="font-heading text-lg font-semibold">
+        {examLabel(id)} <span className="font-mono text-base font-medium text-muted-foreground">{code}</span>
+      </h3>
+      <p className="mt-2 leading-relaxed">{focus}</p>
+      <dl className="mt-3 flex flex-col gap-2 text-sm leading-relaxed">
+        {PBQ_KIND_LABELS.filter(([kind]) => pbqs.some(p => p.kind === kind)).map(([kind, label]) => (
+          <div key={kind}>
+            <dt className="font-semibold">{label}</dt>
+            <dd className="text-muted-foreground">{pbqs.filter(p => p.kind === kind).map(p => p.title).join(" · ")}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-5">
+        <a href={examPath(id)} className="inline-flex min-h-11 items-center rounded-md text-sm font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`Open ${code} practice menu`}>Open {code} practice</a>
+        <a href={studyPath(id)} className="inline-flex min-h-11 items-center rounded-md text-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`Open ${code} Study Hub`}>Study Hub</a>
+      </div>
+    </section>
+  )
+}
 
 const PBQ_PREVIEWS = [
   {
@@ -821,8 +962,9 @@ export function PbqGuide() {
     <GuideShell meta={meta}>
       <section className="flex flex-col gap-4">
         <p className="leading-relaxed">
-          A performance-based question (PBQ) asks you to complete a task instead of choosing an answer. Cert900's PBQ
-          exercises for A+ Core 1, A+ Core 2, and Network+ include the four workspaces below and six interaction types.
+          A performance-based question (PBQ) asks you to complete a task instead of choosing an answer. Cert900 has PBQ
+          practice for CompTIA A+ Core 1, A+ Core 2, Network+, and Security+ in six interaction types, and the Cisco
+          CCNA practice includes command-line labs. The four workspaces below are the most detailed simulations.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">These are original Cert900 study scenarios, not official CompTIA questions. All commands, devices and traffic tests run in application state; they do not change your computer or network. Practice scoring uses Cert900’s instructional rubrics, not proprietary exam scoring.</p>
         <Cta label="Open A+ Core 1 practice menu" examId="220-1201" testid="guide-cta" />
@@ -831,15 +973,16 @@ export function PbqGuide() {
       <section id="pbq-entry-points" aria-labelledby="pbq-entry-heading">
         <h2 id="pbq-entry-heading" className="font-heading text-2xl font-semibold tracking-tight">Practice PBQs by exam</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Open an exam’s practice menu and choose PBQ Lab. The Study Hub brings its guide, relevant references and video resources together. Practice is available without an account.</p>
-        <nav aria-label="PBQ practice by certification" className="mt-4 grid gap-3 sm:grid-cols-3">
-          {(["220-1201", "220-1202", "n10-009"] as const).map(id => {
+        <nav aria-label="PBQ practice by certification" className="mt-4 grid gap-3 sm:grid-cols-2">
+          {COMPTIA_PBQ_EXAMS.map(({ id, anchor }) => {
             const exam = EXAM_META[id]
             return <div key={id} className="min-w-0 rounded-lg border bg-card p-4">
-              <h3 className="font-heading text-base font-semibold">{exam.cert} {exam.name}</h3>
+              <h3 className="font-heading text-base font-semibold">{examLabel(id)}</h3>
               <p className="mt-1 font-mono text-sm text-muted-foreground">{exam.code}</p>
               <a href={examPath(id)} className="mt-3 flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`Open ${exam.code} practice menu`}>
                 Practice menu
               </a>
+              <a href={`#${anchor}`} className="flex min-h-11 items-center rounded-md text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`See the ${exam.code} PBQ scenarios`}>See the scenarios</a>
               <a href={studyPath(id)} className="flex min-h-11 items-center rounded-md text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`Open ${exam.code} Study Hub`}>Study Hub</a>
             </div>
           })}
@@ -882,6 +1025,14 @@ export function PbqGuide() {
               <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{body}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="pbq-scenarios" aria-labelledby="pbq-scenarios-heading">
+        <h2 id="pbq-scenarios-heading" className="font-heading text-2xl font-semibold tracking-tight">PBQ scenarios by exam</h2>
+        <p className="mt-3 leading-relaxed">Each exam's PBQ Lab includes the scenarios below. They are original practice tasks written to the exam objectives, not questions from a real exam.</p>
+        <div className="mt-4 flex flex-col gap-4">
+          {PBQ_EXAMS.map(exam => <PbqScenarioList key={exam.id} {...exam} />)}
         </div>
       </section>
 

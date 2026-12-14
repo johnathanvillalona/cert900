@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { GUIDE_EXAMS, GUIDE_META } from "@/data/guide-meta"
 import { EXAM_META } from "@/data/meta"
+import { GUIDE_PBQS } from "@/data/guide-samples"
 import { GUIDE_KEYS, type GuideKey } from "@/data/routes"
 import * as Guides from "./Guides"
 import * as Info from "./InfoPages"
@@ -19,6 +20,7 @@ const pages = {
 } satisfies Record<GuideKey, () => React.JSX.Element>
 
 const text = (html: string) => html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim()
+const decode = (html: string) => html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
 
 describe("static guide instructional content", () => {
   it("covers every prerendered guide", () => {
@@ -74,6 +76,59 @@ describe("static guide instructional content", () => {
       expect(html).toContain(`href="/study/${id}"`)
       expect(html).toContain(`href="/exam/${id}"`)
     }
+  })
+
+  it("lists every PBQ Lab scenario by exam, Security+ and CCNA included", () => {
+    const html = renderToStaticMarkup(<Guides.PbqGuide />)
+    const page = decode(text(html))
+    const exams = { "220-1201": "a-plus-core-1", "220-1202": "a-plus-core-2", "n10-009": "network-plus", "sy0-701": "security-plus", "ccna-200-301": "ccna" }
+    expect(html.match(/data-testid="pbq-scenarios"/g)).toHaveLength(Object.keys(exams).length)
+    for (const [id, anchor] of Object.entries(exams)) {
+      expect(html).toContain(`id="${anchor}"`)
+      expect(html).toContain(`href="/exam/${id}"`)
+      expect(html).toContain(`href="/study/${id}"`)
+      expect(GUIDE_PBQS[id].length, id).toBeGreaterThan(0)
+      for (const { title } of GUIDE_PBQS[id]) expect(page, `${id}: ${title}`).toContain(title)
+    }
+    // The CompTIA cards jump to their scenario lists; CCNA is listed, not carded.
+    for (const anchor of ["a-plus-core-1", "a-plus-core-2", "network-plus", "security-plus"]) expect(html).toContain(`href="#${anchor}"`)
+    expect(html).not.toContain('href="#ccna"')
+    expect(page).toContain("They follow the SY0-701 objectives.")
+  })
+
+  it("links each PBQ exam guide to its own scenario list on the PBQ page", () => {
+    const pbq = renderToStaticMarkup(<Guides.PbqGuide />)
+    const expected: Partial<Record<GuideKey, string>> = {
+      aplus: "a-plus-core-1", aplus1: "a-plus-core-1", aplus2: "a-plus-core-2", nplus: "network-plus", secplus: "security-plus", ccna: "ccna",
+    }
+    for (const [key, anchor] of Object.entries(expected) as [GuideKey, string][]) {
+      const html = renderToStaticMarkup(createElement(pages[key]))
+      const links = [...html.matchAll(/href="\/comptia-pbq-practice#([a-z0-9-]+)"/g)].map(m => m[1])
+      expect(links, key).toEqual([anchor])
+      expect(pbq).toContain(`id="${anchor}"`)
+    }
+  })
+
+  it("compares SY0-701 and SY0-801 with CompTIA's published dates and weights", () => {
+    const html = renderToStaticMarkup(<Guides.SecplusGuide />)
+    const section = html.match(/<section id="sy0-701-or-sy0-801"[\s\S]*?<\/section>/)?.[0] ?? ""
+    const body = decode(text(section))
+    expect(body).toContain("SY0-701 or SY0-801?")
+    for (const date of ["November 17, 2026", "June 11, 2027", "August 13, 2027"]) expect(body).toContain(date)
+    expect(body).toContain("a maximum of 90 questions, a 90-minute time limit, and a passing score of 750")
+    const rows = [...section.matchAll(/<tr class="border-b">([\s\S]*?)<\/tr>/g)].map(m => decode(text(m[1])))
+    expect(rows).toEqual([
+      "1.0 General Security Concepts12%16%",
+      "2.0 Threats, Vulnerabilities, and MitigationsSY0-801: Threats, Vulnerabilities, and Attacks22%24%",
+      "3.0 Security Architecture18%19%",
+      "4.0 Security Operations28%27%",
+      "5.0 Security Program Management and Oversight20%14%",
+    ])
+    expect(section).toContain('href="https://www.comptia.org/en-us/certifications/security/v8/"')
+    // Cert900 practices SY0-701 only; the page must not claim SY0-801 practice.
+    expect(GUIDE_META.secplus.title).toContain("SY0-701")
+    expect(GUIDE_META.secplus.title).not.toContain("801")
+    expect(GUIDE_META.secplus.faq[0][0]).toBe("Should I take SY0-701 or SY0-801?")
   })
 
   it("labels derived domain percentages as instructional allocations without inventory counts", () => {
