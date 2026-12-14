@@ -28,7 +28,7 @@ const EXAM_GUIDE_META: Record<Exclude<GuideKey, InfoKey>, GuideMeta> = {
     path: GUIDE_PATHS.secplus,
     title: "Free CompTIA Security+ Practice Test (SY0-801, SY0-701) | Cert900",
     description:
-      "Practice for CompTIA Security+ SY0-801 or SY0-701 with original questions, a timed 90-minute exam, and PBQs for SY0-701. Compare the versions before you book.",
+      "Practice for CompTIA Security+ SY0-801 or SY0-701 with original questions, PBQs, and a timed 90-minute exam for each version. Compare the versions before you book.",
     h1: "Free CompTIA Security+ practice test (SY0-801 and SY0-701)",
     faq: [
       [

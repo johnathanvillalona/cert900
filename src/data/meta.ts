@@ -1832,8 +1832,8 @@ export const EXAM_META: Record<string, ExamMeta> = {
    "4": 0.27,
    "5": 0.14
   },
-  "examMC": 64,
-  "examPBQ": 0,
+  "examMC": 60,
+  "examPBQ": 4,
   "examMinutes": 90,
   "videos": {
    "defense-in-depth": {
@@ -2486,7 +2486,7 @@ export const EXAM_META: Record<string, ExamMeta> = {
    }
   },
   "questionCount": 243,
-  "pbqCount": 0
+  "pbqCount": 14
  },
  "ccna-200-301": {
   "id": "ccna-200-301",

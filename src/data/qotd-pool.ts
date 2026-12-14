@@ -954,21 +954,21 @@ export const QOTD_POOL: QotdEntry[] = [
   "vendor": "comptia",
   "kind": "mc",
   "domain": "General Security Concepts",
-  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/public-key-infrastructure-sy0-801/",
-  "videoName": "Public Key Infrastructure",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/encrypting-data-sy0-801/",
+  "videoName": "Encrypting Data",
   "q": {
-   "id": 38,
-   "t": "public-key-infrastructure",
+   "id": 44,
+   "t": "encrypting-data",
    "d": 1,
-   "x": "A company must encrypt about 40 TB of backup data every night before it is copied to an offsite facility, and the job has to finish within a few hours. Which approach best fits this requirement?",
+   "x": "An audit of a site-to-site VPN finds that it encrypts traffic with AES using 256-bit keys and authenticates the two peers with RSA using 1024-bit keys. Which setting should the auditor flag as weak?",
    "o": [
-    "Symmetric encryption with AES",
-    "Asymmetric encryption with RSA",
-    "Asymmetric encryption with ECC",
-    "Diffie-Hellman key exchange"
+    "The 256-bit AES keys",
+    "Both, since each key should use 4096 bits",
+    "The 1024-bit RSA keys",
+    "Neither, since both keys exceed 128 bits"
    ],
-   "a": 0,
-   "e": "Symmetric algorithms such as AES are fast and suit bulk data, which is why they are used to encrypt large volumes such as nightly backups. Asymmetric encryption with RSA or ECC is far slower and is used for small items such as key exchange and digital signatures, not for terabytes of data."
+   "a": 2,
+   "e": "Asymmetric algorithms such as RSA need much longer keys than symmetric ones for similar strength, and 1024-bit RSA is now too short, with 2048 bits the usual minimum. The 256-bit AES keys are strong; comparing them with the RSA key by bit count alone is misleading, because the two algorithms work in different ways."
   }
  },
  {
@@ -1230,21 +1230,21 @@ export const QOTD_POOL: QotdEntry[] = [
   "vendor": "comptia",
   "kind": "mc",
   "domain": "General Security Concepts",
-  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/key-exchange-sy0-801/",
-  "videoName": "Key Exchange",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
+  "videoName": "Hashing and Digital Signatures",
   "q": {
-   "id": 45,
-   "t": "key-exchange",
+   "id": 46,
+   "t": "hashing-and-digital-signatures",
    "d": 1,
-   "x": "An administrator emails a partner an encrypted ZIP archive of contract drafts. The partner needs the password that decrypts the archive. How should the administrator deliver that password?",
+   "x": "A purchasing clerk receives a digitally signed email asking her to change a supplier's bank details. Her email client reports that the signature is not valid. What does this result indicate?",
    "o": [
-    "Encrypted with the administrator's own private key",
-    "In the subject line of the email that carries the file",
-    "In a second email sent right after the first one",
-    "By phone or another channel separate from the email"
+    "The message was encrypted with the wrong recipient's public key",
+    "The message was changed or not signed with the sender's private key",
+    "The clerk's private key has expired and must be renewed",
+    "The message was read by someone else while it was in transit"
    ],
-   "a": 3,
-   "e": "Sending the key through a separate channel is an out-of-band key exchange, so someone who intercepts the email does not also get the password. A second email sent right after the first one travels the same path, so anyone reading the first message can read the password too."
+   "a": 1,
+   "e": "Verification uses the sender's public key to check a hash that the sender's private key signed, so a failure means the content changed after signing or the claimed sender did not sign it. A signature provides integrity and proof of origin, not confidentiality, so it cannot reveal whether someone else read the message in transit."
   }
  },
  {
@@ -1505,22 +1505,22 @@ export const QOTD_POOL: QotdEntry[] = [
   "cert": "CompTIA",
   "vendor": "comptia",
   "kind": "mc",
-  "domain": "General Security Concepts",
-  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
-  "videoName": "Hashing and Digital Signatures",
+  "domain": "Security Operations",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/",
+  "videoName": "Monitoring Data",
   "q": {
-   "id": 46,
-   "t": "hashing-and-digital-signatures",
-   "d": 1,
-   "x": "A purchasing clerk receives a digitally signed email asking her to change a supplier's bank details. Her email client reports that the signature is not valid. What does this result indicate?",
+   "id": 151,
+   "t": "monitoring-data",
+   "d": 4,
+   "x": "A clinic wants to stop staff from copying files that contain patient record numbers to USB drives, while still letting them copy other files. Which solution meets this requirement?",
    "o": [
-    "The message was encrypted with the wrong recipient's public key",
-    "The message was changed or not signed with the sender's private key",
-    "The clerk's private key has expired and must be renewed",
-    "The message was read by someone else while it was in transit"
+    "Endpoint DLP on each workstation",
+    "Network DLP at the internet gateway",
+    "Blocking all USB storage devices",
+    "Full disk encryption on each workstation"
    ],
-   "a": 1,
-   "e": "Verification uses the sender's public key to check a hash that the sender's private key signed, so a failure means the content changed after signing or the claimed sender did not sign it. A signature provides integrity and proof of origin, not confidentiality, so it cannot reveal whether someone else read the message in transit."
+   "a": 0,
+   "e": "Endpoint DLP runs on the device, where it can inspect files as they are written to removable media and block only those that match sensitive patterns. Network DLP at the internet gateway sees data that crosses the network, so it never inspects a file copied straight to a USB drive."
   }
  },
  {
@@ -1782,21 +1782,21 @@ export const QOTD_POOL: QotdEntry[] = [
   "vendor": "comptia",
   "kind": "mc",
   "domain": "Security Operations",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/",
-  "videoName": "Monitoring Data",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/",
+  "videoName": "Vulnerability Remediation",
   "q": {
-   "id": 151,
-   "t": "monitoring-data",
+   "id": 168,
+   "t": "vulnerability-remediation",
    "d": 4,
-   "x": "A clinic wants to stop staff from copying files that contain patient record numbers to USB drives, while still letting them copy other files. Which solution meets this requirement?",
+   "x": "The security team prepares a monthly vulnerability report for senior leadership, who want to know whether the remediation program is keeping up. Which content best serves this audience?",
    "o": [
-    "Endpoint DLP on each workstation",
-    "Network DLP at the internet gateway",
-    "Blocking all USB storage devices",
-    "Full disk encryption on each workstation"
+    "The full raw output of every scan run during the month",
+    "Open findings by severity and how long each has been open",
+    "Proof-of-concept exploit code for each open vulnerability",
+    "The configuration files of every server that was scanned"
    ],
-   "a": 0,
-   "e": "Endpoint DLP runs on the device, where it can inspect files as they are written to removable media and block only those that match sensitive patterns. Network DLP at the internet gateway sees data that crosses the network, so it never inspects a file copied straight to a USB drive."
+   "a": 1,
+   "e": "Internal reporting for leadership summarizes the state of the program, and open findings grouped by severity and age show whether fixes keep pace with new discoveries. The full raw output of every scan is too detailed for leaders to act on; it suits the analysts and administrators who carry out the remediation."
   }
  },
  {
@@ -2057,22 +2057,22 @@ export const QOTD_POOL: QotdEntry[] = [
   "cert": "CompTIA",
   "vendor": "comptia",
   "kind": "mc",
-  "domain": "Security Operations",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/asset-management-sy0-701/",
-  "videoName": "Asset Management",
+  "domain": "Program Management & Oversight",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/",
+  "videoName": "Risk Analysis",
   "q": {
-   "id": 156,
-   "t": "asset-management-d4",
-   "d": 4,
-   "x": "When employees leave a company, IT often cannot tell which laptops, phones, and hardware tokens each person was given, so some devices are never returned. Which practice would close this gap?",
+   "id": 217,
+   "t": "risk-analysis",
+   "d": 5,
+   "x": "Each entry in a company's risk register names one manager who is accountable for deciding how that risk is treated and for reporting its status at every review. What is this manager's role?",
    "o": [
-    "Enumerating the components inside each device",
-    "Recording each asset's assignment to a named user",
-    "Sanitizing devices before they are reissued",
-    "Classifying assets by hardware type"
+    "Risk analyst",
+    "Risk owner",
+    "Change advisory board member",
+    "Data custodian"
    ],
    "a": 1,
-   "e": "Assignment records which person holds each asset, so offboarding can produce an exact list of devices to collect and accountability is clear. Enumeration lists the parts inside a device, such as its CPU, memory, and drives; it does not record who the device was given to."
+   "e": "A risk owner is the person accountable for a specific risk, including choosing its treatment and keeping its status current in the risk register. A risk analyst rates likelihood and impact and may recommend treatments, but the decision and the accountability for it belong to the owner."
   }
  },
  {
@@ -2334,21 +2334,21 @@ export const QOTD_POOL: QotdEntry[] = [
   "vendor": "comptia",
   "kind": "mc",
   "domain": "Program Management & Oversight",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/",
-  "videoName": "Security Policies",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/",
+  "videoName": "Penetration Tests",
   "q": {
-   "id": 211,
-   "t": "security-policies",
+   "id": 235,
+   "t": "penetration-tests",
    "d": 5,
-   "x": "An employee installs cryptocurrency mining software on a company laptop and leaves it running overnight on the corporate network. Which policy most directly forbids this activity?",
+   "x": "A client asks its penetration testers which of their reconnaissance activities might appear in the client's firewall and intrusion detection logs. Which activity is most likely to be recorded there?",
    "o": [
-    "Access control policy",
-    "Bring your own device policy",
-    "Acceptable use policy",
-    "Data disposal policy"
+    "Reviewing old copies of the company website on an archive service",
+    "Reading the company's job postings on a recruiting website",
+    "Scanning the public servers to fingerprint their operating systems",
+    "Reading employee profiles on a professional networking site"
    ],
    "a": 2,
-   "e": "An acceptable use policy defines what employees may and may not do with company computers, networks, and other technology, and it gives the company grounds for discipline when it is broken. A bring your own device policy governs personally owned devices used for work, and this laptop belongs to the company."
+   "e": "Fingerprinting sends packets directly to the client's systems, which makes it active reconnaissance that firewalls and intrusion detection systems can log. Reading employee profiles, job postings, and archived web pages is passive reconnaissance, which gathers information from third-party sources without touching the client's network."
   }
  },
  {
@@ -2641,23 +2641,22 @@ export const QOTD_POOL: QotdEntry[] = [
   "code": "SY0-801",
   "cert": "CompTIA",
   "vendor": "comptia",
-  "kind": "mc",
-  "domain": "Program Management & Oversight",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/",
-  "videoName": "Risk Analysis",
-  "q": {
-   "id": 217,
-   "t": "risk-analysis",
-   "d": 5,
-   "x": "Each entry in a company's risk register names one manager who is accountable for deciding how that risk is treated and for reporting its status at every review. What is this manager's role?",
-   "o": [
-    "Risk analyst",
-    "Risk owner",
-    "Change advisory board member",
-    "Data custodian"
-   ],
-   "a": 1,
-   "e": "A risk owner is the person accountable for a specific risk, including choosing its treatment and keeping its status current in the risk register. A risk analyst rates likelihood and impact and may recommend treatments, but the decision and the accountability for it belong to the owner."
+  "kind": "pbq",
+  "domain": "Change Management",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/change-management-sy0-801/",
+  "videoName": "Change Management",
+  "pbq": {
+   "t": "change-management",
+   "title": "Take the change through approval",
+   "scen": "A systems team needs to replace the firewall rule set on a production cluster. Put the change management steps in the order the team should complete them.",
+   "kind": "order",
+   "steps": [
+    "Submit a change request that describes the change and its purpose",
+    "Complete an impact analysis and write a backout plan",
+    "Obtain approval from the change advisory board",
+    "Implement the change during the scheduled maintenance window",
+    "Verify the result and update the network diagrams and documentation"
+   ]
   }
  },
  {
@@ -2994,23 +2993,39 @@ export const QOTD_POOL: QotdEntry[] = [
   "code": "SY0-801",
   "cert": "CompTIA",
   "vendor": "comptia",
-  "kind": "mc",
-  "domain": "Program Management & Oversight",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/",
-  "videoName": "Penetration Tests",
-  "q": {
-   "id": 235,
-   "t": "penetration-tests",
-   "d": 5,
-   "x": "A client asks its penetration testers which of their reconnaissance activities might appear in the client's firewall and intrusion detection logs. Which activity is most likely to be recorded there?",
-   "o": [
-    "Reviewing old copies of the company website on an archive service",
-    "Reading the company's job postings on a recruiting website",
-    "Scanning the public servers to fingerprint their operating systems",
-    "Reading employee profiles on a professional networking site"
+  "kind": "pbq",
+  "domain": "Risk Management Strategies",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-strategies-sy0-701/",
+  "videoName": "Risk Management Strategies",
+  "pbq": {
+   "t": "risk-management-strategies",
+   "title": "Pick the risk response",
+   "scen": "A risk committee is recording its decision for four entries in the risk register. Match each decision to the risk response strategy it represents.",
+   "kind": "match",
+   "choices": [
+    "Transfer",
+    "Accept",
+    "Avoid",
+    "Mitigate"
    ],
-   "a": 2,
-   "e": "Fingerprinting sends packets directly to the client's systems, which makes it active reconnaissance that firewalls and intrusion detection systems can log. Reading employee profiles, job postings, and archived web pages is passive reconnaissance, which gathers information from third-party sources without touching the client's network."
+   "items": [
+    {
+     "l": "Buy cyber insurance to cover the cost of recovering from ransomware",
+     "a": 0
+    },
+    {
+     "l": "Retire a legacy file-sharing service that cannot be secured",
+     "a": 2
+    },
+    {
+     "l": "Deploy EDR on every endpoint to reduce the chance of malware spreading",
+     "a": 3
+    },
+    {
+     "l": "Document a low-impact risk and have the risk owner sign off without further action",
+     "a": 1
+    }
+   ]
   }
  },
  {

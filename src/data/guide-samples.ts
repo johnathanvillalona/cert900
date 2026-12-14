@@ -1821,6 +1821,64 @@ export const GUIDE_PBQS: Record<string, GuidePbq[]> = {
    "title": "Stop the Wall-Jack Walk-In"
   }
  ],
+ "sy0-801": [
+  {
+   "kind": "match",
+   "title": "Choose the certificate feature"
+  },
+  {
+   "kind": "order",
+   "title": "Take the change through approval"
+  },
+  {
+   "kind": "match",
+   "title": "Name the social engineering technique"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Spot the compromised hosts"
+  },
+  {
+   "kind": "match",
+   "title": "Read the attack in the web log"
+  },
+  {
+   "kind": "config",
+   "title": "Replace the insecure protocols"
+  },
+  {
+   "kind": "hotspot",
+   "title": "Isolate the plant floor systems"
+  },
+  {
+   "kind": "match",
+   "title": "Match the recovery requirement"
+  },
+  {
+   "kind": "config",
+   "title": "Secure the staff and guest Wi-Fi"
+  },
+  {
+   "kind": "terminal",
+   "title": "Contain the brute-force login"
+  },
+  {
+   "kind": "order",
+   "title": "Handle the laptop evidence in order"
+  },
+  {
+   "kind": "match",
+   "title": "Classify the MFA methods"
+  },
+  {
+   "kind": "match",
+   "title": "Choose the agreement"
+  },
+  {
+   "kind": "match",
+   "title": "Pick the risk response"
+  }
+ ],
  "ccna-200-301": [
   {
    "kind": "terminal",

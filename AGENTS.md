@@ -31,7 +31,9 @@ Fundamentals (SC-900)** with John Savill videos. Security+ scale.pass
 = 750 (its real cut score) for both versions. SY0-801 launched 2026-11-17 and
 CompTIA now recommends it; English SY0-701 stays available until 2027-06-11
 (translated exams 2027-08-13). Both have banks: `sy0-801` covers every objective
-except 2.6 (AI) and has no PBQs yet; topics Professor Messer has not published
+except 2.6 (AI) and has its own PBQs written to SY0-801 terms (V8 changed the
+incident response process and several term lists, so never copy V7 PBQs across);
+topics Professor Messer has not published
 for SY0-801 link the matching SY0-701 video, marked by the video's `s` field
 (swap them as his SY0-801 lessons appear). The objectives PDF is a blueprint
 only: never reproduce its bullets. The Security+ guide covers both versions;

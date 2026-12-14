@@ -82,7 +82,7 @@ describe("static guide instructional content", () => {
   it("lists every PBQ Lab scenario by exam, Security+ and CCNA included", () => {
     const html = renderToStaticMarkup(<Guides.PbqGuide />)
     const page = decode(text(html))
-    const exams = { "220-1201": "a-plus-core-1", "220-1202": "a-plus-core-2", "n10-009": "network-plus", "sy0-701": "security-plus", "ccna-200-301": "ccna" }
+    const exams = { "220-1201": "a-plus-core-1", "220-1202": "a-plus-core-2", "n10-009": "network-plus", "sy0-801": "security-plus-v8", "sy0-701": "security-plus", "ccna-200-301": "ccna" }
     expect(html.match(/data-testid="pbq-scenarios"/g)).toHaveLength(Object.keys(exams).length)
     for (const [id, anchor] of Object.entries(exams)) {
       expect(html).toContain(`id="${anchor}"`)
@@ -92,21 +92,22 @@ describe("static guide instructional content", () => {
       for (const { title } of GUIDE_PBQS[id]) expect(page, `${id}: ${title}`).toContain(title)
     }
     // The CompTIA cards jump to their scenario lists; CCNA is listed, not carded.
-    for (const anchor of ["a-plus-core-1", "a-plus-core-2", "network-plus", "security-plus"]) expect(html).toContain(`href="#${anchor}"`)
+    for (const anchor of ["a-plus-core-1", "a-plus-core-2", "network-plus", "security-plus-v8", "security-plus"]) expect(html).toContain(`href="#${anchor}"`)
     expect(html).not.toContain('href="#ccna"')
     expect(page).toContain("They follow the SY0-701 objectives.")
   })
 
   it("links each PBQ exam guide to its own scenario list on the PBQ page", () => {
     const pbq = renderToStaticMarkup(<Guides.PbqGuide />)
-    const expected: Partial<Record<GuideKey, string>> = {
-      aplus: "a-plus-core-1", aplus1: "a-plus-core-1", aplus2: "a-plus-core-2", nplus: "network-plus", secplus: "security-plus", ccna: "ccna",
+    const expected: Partial<Record<GuideKey, string[]>> = {
+      aplus: ["a-plus-core-1"], aplus1: ["a-plus-core-1"], aplus2: ["a-plus-core-2"], nplus: ["network-plus"],
+      secplus: ["security-plus-v8", "security-plus"], ccna: ["ccna"],
     }
-    for (const [key, anchor] of Object.entries(expected) as [GuideKey, string][]) {
+    for (const [key, anchors] of Object.entries(expected) as [GuideKey, string[]][]) {
       const html = renderToStaticMarkup(createElement(pages[key]))
       const links = [...html.matchAll(/href="\/comptia-pbq-practice#([a-z0-9-]+)"/g)].map(m => m[1])
-      expect(links, key).toEqual([anchor])
-      expect(pbq).toContain(`id="${anchor}"`)
+      expect(links, key).toEqual(anchors)
+      for (const anchor of anchors) expect(pbq).toContain(`id="${anchor}"`)
     }
   })
 
@@ -131,7 +132,7 @@ describe("static guide instructional content", () => {
     expect(GUIDE_META.secplus.title).toContain("SY0-701")
     expect(GUIDE_META.secplus.faq[0][0]).toBe("Should I take SY0-701 or SY0-801?")
     expect(body).toContain("Cert900's SY0-801 practice does not yet cover every topic new in V8")
-    expect(body).toContain("Cert900's SY0-701 practice includes PBQs.")
+    expect(body).not.toContain("no PBQs")
   })
 
   it("links practice for both Security+ versions and explains the SY0-701 stand-in videos", () => {
@@ -139,7 +140,8 @@ describe("static guide instructional content", () => {
     expect(html).toMatch(/href="\/exam\/sy0-801"[^>]*data-testid="guide-cta"/)
     expect(html).toMatch(/href="\/exam\/sy0-701"[^>]*data-testid="guide-cta-701"/)
     const v8 = decode(text(html.match(/<p[^>]*data-testid="secplus-v8-practice"[\s\S]*?<\/p>/)?.[0] ?? ""))
-    expect(v8).toContain(`${EXAM_META["sy0-801"].examMC} questions in ${EXAM_META["sy0-801"].examMinutes} minutes`)
+    expect(v8).toContain(`${EXAM_META["sy0-801"].examMC} questions and ${EXAM_META["sy0-801"].examPBQ} performance-based questions in ${EXAM_META["sy0-801"].examMinutes} minutes`)
+    expect(EXAM_META["sy0-801"].examPBQ).toBeGreaterThan(0)
     expect(v8).toContain("link the matching SY0-701 video until the new one is published")
     expect(GUIDE_EXAMS.secplus).toEqual(["sy0-801", "sy0-701"])
   })

@@ -822,12 +822,12 @@ function SecplusVersions() {
       <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 leading-relaxed">
         <li>
           <span className="font-semibold">SY0-701</span> suits candidates who have already prepared for it and can test
-          before June 11, 2027. Cert900's SY0-701 practice includes PBQs.
+          before June 11, 2027.
         </li>
         <li>
           <span className="font-semibold">SY0-801</span> suits candidates starting now, and it is the only English
           version after June 11, 2027. Cert900's SY0-801 practice does not yet cover every topic new in V8, including
-          the AI-related skills, and has no PBQs yet. Review the official SY0-801 objectives for those topics.
+          the AI-related skills. Review the official SY0-801 objectives for those topics.
         </li>
       </ul>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -852,7 +852,9 @@ export function SecplusGuide() {
           Cert900 has practice for both current versions: SY0-801 (V8) and SY0-701 (V7).
         </p>
         <p className="leading-relaxed" data-testid="secplus-v8-practice">
-          The SY0-801 timed practice exam has {v8.examMC} questions in {v8.examMinutes} minutes. Each topic links to
+          The SY0-801 timed practice exam has {v8.examMC} questions and {v8.examPBQ} performance-based questions in{" "}
+          {v8.examMinutes} minutes, and its PBQ lab has its own{" "}
+          <PbqLink anchor="security-plus-v8">SY0-801 scenarios</PbqLink>. Each topic links to
           Professor Messer's free video. His SY0-801 course is still being released, so topics without an SY0-801
           lesson link the matching SY0-701 video until the new one is published.
         </p>
@@ -860,7 +862,7 @@ export function SecplusGuide() {
           The SY0-701 timed practice exam has {v7.examMC} questions and {v7.examPBQ} performance-based questions in{" "}
           {v7.examMinutes} minutes. Its PBQ lab includes hardening configuration panels, incident response ordering,
           and network diagrams; the{" "}
-          <PbqLink anchor="security-plus">Security+ PBQ practice</PbqLink>{" "}
+          <PbqLink anchor="security-plus">SY0-701 PBQ practice</PbqLink>{" "}
           list shows every scenario.
         </p>
         <div className="flex flex-wrap gap-3">
@@ -914,12 +916,13 @@ const PBQ_KIND_LABELS: [GuidePbq["kind"], string][] = [
 
 /**
  * The exams whose PBQ Labs the guide lists, with the anchor each exam guide
- * links to. The four CompTIA exams also get a card in "Practice PBQs by exam".
+ * links to. The CompTIA exams also get a card in "Practice PBQs by exam".
  */
 const PBQ_EXAMS = [
   { id: "220-1201", anchor: "a-plus-core-1", focus: "Core 1 scenarios cover hardware and cabling, RAID and storage, small-office networking, and the CompTIA troubleshooting steps." },
   { id: "220-1202", anchor: "a-plus-core-2", focus: "Core 2 scenarios cover Windows and Linux commands, security settings, malware response, and operational procedures such as change management." },
   { id: "n10-009", anchor: "network-plus", focus: "Network+ scenarios cover switch and router configuration, ACLs, command-line troubleshooting, and reading topology diagrams." },
+  { id: "sy0-801", anchor: "security-plus-v8", focus: "Security+ V8 scenarios cover certificates and change management, reading attacks in web logs and host activity, secure protocols and network segmentation, and investigating a brute-force login from the command line. They follow the SY0-801 objectives." },
   { id: "sy0-701", anchor: "security-plus", focus: "Security+ scenarios cover hardening settings, incident response and evidence handling, where security controls belong, and investigating hosts from the command line. They follow the SY0-701 objectives." },
   { id: "ccna-200-301", anchor: "ccna", focus: "Cisco CCNA labs use a simulated IOS command line for VLANs and trunks, OSPF, ACLs, NAT, device hardening, and static routing." },
 ] as const
