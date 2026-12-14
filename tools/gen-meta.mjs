@@ -165,6 +165,11 @@ console.log(`wrote src/data/qotd-pool.ts (${pool.length} entries, ${pbqCount} PB
 // The guide screens are lazy-loaded (src/App.tsx), so this file never lands in
 // the entry chunk.
 const SAMPLES_PER_EXAM = 8
+// Exams that also appear on a combined guide (the A+ overview covers both
+// cores) get extra samples past the first eight. The combined guide shows only
+// those extras (src/lib/guide-sample-selection.ts), so it never repeats a
+// question from the single-exam guides. The first eight stay exactly as before.
+const COMBINED_GUIDE_EXTRA = { "220-1201": 4, "220-1202": 4 }
 const samples = {}
 // Every PBQ's format and title, in bank order, for the PBQ guide's
 // per-exam scenario lists. Titles only: the tasks stay in the banks.
@@ -182,11 +187,12 @@ for (const id of IDS) {
     byDomain.get(q.d).push(q)
   }
   const domains = [...byDomain.keys()].sort((a, b) => a - b)
+  const quota = SAMPLES_PER_EXAM + (COMBINED_GUIDE_EXTRA[id] ?? 0)
   const picked = []
-  for (let round = 0; picked.length < SAMPLES_PER_EXAM; round++) {
+  for (let round = 0; picked.length < quota; round++) {
     let addedThisRound = false
     for (const d of domains) {
-      if (picked.length >= SAMPLES_PER_EXAM) break
+      if (picked.length >= quota) break
       const list = byDomain.get(d)
       // Stride within the domain so repeat rounds do not take adjacent items.
       const idx = Math.floor((round * list.length) / SAMPLES_PER_EXAM) % list.length

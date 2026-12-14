@@ -4,7 +4,7 @@ import { GUIDE_PBQS, GUIDE_SAMPLES } from "./guide-samples"
 import { EXAMS } from "./index"
 import { EXAM_META, EXAM_ORDER } from "./meta"
 import { GUIDE_KEYS } from "./routes"
-import { selectGuideSamples } from "../lib/guide-sample-selection"
+import { SINGLE_EXAM_SAMPLES, selectGuideSamples } from "../lib/guide-sample-selection"
 
 /**
  * The guide pages are the site's whole organic surface, and their bodies are
@@ -74,15 +74,31 @@ describe("shared public guide sample selection", () => {
     const exams = ["220-1201", "220-1202"] as const
     expect(selectGuideSamples(exams)).toEqual(
       Array.from({ length: 4 }, (_, index) =>
-        exams.map((examId) => ({ examId, sample: GUIDE_SAMPLES[examId][index] })),
+        exams.map((examId) => ({ examId, sample: GUIDE_SAMPLES[examId][SINGLE_EXAM_SAMPLES + index] })),
       ).flat(),
     )
+  })
+
+  it("never repeats a single-exam guide's question on a combined guide", () => {
+    const combined = Object.entries(GUIDE_EXAMS).filter(([, ids]) => ids.length > 1)
+    expect(combined.map(([key]) => key)).toContain("aplus")
+    for (const [key, ids] of combined) {
+      const shown = new Set(selectGuideSamples(ids).map(({ examId, sample }) => `${examId}:${sample.id}`))
+      expect(shown.size, key).toBe(SINGLE_EXAM_SAMPLES)
+      for (const examId of ids) {
+        // tools/gen-meta.mjs COMBINED_GUIDE_EXTRA must cover every exam on a combined guide.
+        expect(GUIDE_SAMPLES[examId].length, `${key}: ${examId} has no extra samples`).toBeGreaterThan(SINGLE_EXAM_SAMPLES)
+        for (const { sample } of selectGuideSamples([examId])) {
+          expect(shown.has(`${examId}:${sample.id}`), `${key} repeats ${examId} sample ${sample.id}`).toBe(false)
+        }
+      }
+    }
   })
 
   it("honors shorter limits without taking an extra question from a lane", () => {
     const selected = selectGuideSamples(["220-1201", "220-1202"], 3)
     expect(selected.map(({ examId }) => examId)).toEqual(["220-1201", "220-1202", "220-1201"])
-    expect(selected[2].sample).toBe(GUIDE_SAMPLES["220-1201"][1])
+    expect(selected[2].sample).toBe(GUIDE_SAMPLES["220-1201"][SINGLE_EXAM_SAMPLES + 1])
     expect(selectGuideSamples(["220-1201"], 0)).toEqual([])
     expect(selectGuideSamples(["220-1201"], -1)).toEqual([])
   })
@@ -90,17 +106,18 @@ describe("shared public guide sample selection", () => {
   it("stops at the available samples and safely skips missing exams", () => {
     expect(selectGuideSamples([])).toEqual([])
     expect(selectGuideSamples(["not-an-exam"])).toEqual([])
-    const selected = selectGuideSamples(["not-an-exam", "220-1201"], 100)
-    expect(selected).toEqual(GUIDE_SAMPLES["220-1201"].map((sample) => ({ examId: "220-1201", sample })))
+    // An exam without extra samples falls back to its first ones.
+    const selected = selectGuideSamples(["not-an-exam", "n10-009"], 100)
+    expect(selected).toEqual(GUIDE_SAMPLES["n10-009"].map((sample) => ({ examId: "n10-009", sample })))
   })
 
   it("returns all samples in each exam's order when the limit exceeds the catalog", () => {
     const examIds = ["220-1201", "220-1202"]
     const selected = selectGuideSamples(examIds, 100)
-    expect(selected).toHaveLength(examIds.reduce((count, id) => count + GUIDE_SAMPLES[id].length, 0))
+    expect(selected).toHaveLength(examIds.reduce((count, id) => count + GUIDE_SAMPLES[id].length - SINGLE_EXAM_SAMPLES, 0))
     for (const examId of examIds) {
       expect(selected.filter((entry) => entry.examId === examId).map(({ sample }) => sample))
-        .toEqual(GUIDE_SAMPLES[examId])
+        .toEqual(GUIDE_SAMPLES[examId].slice(SINGLE_EXAM_SAMPLES))
     }
   })
 
@@ -111,7 +128,7 @@ describe("shared public guide sample selection", () => {
     selected.reverse()
     expect(examIds).toEqual(["220-1201", "220-1202"])
     expect(JSON.stringify(GUIDE_SAMPLES)).toBe(before)
-    expect(selectGuideSamples(examIds)[0].sample).toBe(GUIDE_SAMPLES["220-1201"][0])
+    expect(selectGuideSamples(examIds)[0].sample).toBe(GUIDE_SAMPLES["220-1201"][SINGLE_EXAM_SAMPLES])
   })
 })
 

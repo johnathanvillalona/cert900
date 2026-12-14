@@ -217,7 +217,13 @@ url.protocol (wrangler dev simulates the route host and would loop).
   PBQ Lab scenario per exam from `GUIDE_PBQS` (written by `tools/gen-meta.mjs`
   into `guide-samples.ts`; `guides.test.ts` fails on drift), and each PBQ exam
   guide links to its own anchor there (`#a-plus-core-1`, `#a-plus-core-2`,
-  `#network-plus`, `#security-plus`, `#ccna`).
+  `#network-plus`, `#security-plus`, `#ccna`). A guide that covers several
+  exams (the A+ overview) shows only extra samples past each exam's first
+  eight (`COMBINED_GUIDE_EXTRA` in `gen-meta.mjs`, `selectGuideSamples`), so it
+  never repeats a single-exam guide's question: in December 2026 the overview
+  shared 53% of its text with the Core 1 and Core 2 guides, and Search Console
+  had both cores crawled but not indexed. Keep combined pages distinct from the
+  pages they summarize.
 - `marketing/` — Reddit launch post + reply snippets + Discord/wiki outreach +
   $20 Reddit Ads spec (week 3). Manual channels stay manual: NEVER automate
   Reddit/Discord posting.

@@ -131,6 +131,29 @@ describe("static guide instructional content", () => {
     expect(GUIDE_META.secplus.faq[0][0]).toBe("Should I take SY0-701 or SY0-801?")
   })
 
+  it("gives the A+ overview its own exam rules and samples, apart from the Core 1 and Core 2 pages", () => {
+    const html = renderToStaticMarkup(<Guides.APlusGuide />)
+    const section = html.match(/<section data-testid="aplus-both-exams"[\s\S]*?<\/section>/)?.[0] ?? ""
+    const body = decode(text(section))
+    expect(body).toContain("Taking both exams")
+    expect(body).toContain("CompTIA lets you take Core 1 and Core 2 in any order")
+    expect(body).toContain("pair 220-1201 with 220-1202")
+    expect(body).toContain("March 25, 2025")
+    expect(body).toContain("12 months of hands-on experience in an IT support role")
+    expect(section).toContain('href="https://www.comptia.org/en-us/certifications/a/"')
+    expect(GUIDE_META.aplus.faq[0][0]).toBe("Do I have to take A+ Core 1 before Core 2?")
+
+    const questions = (page: React.ReactElement) =>
+      [...renderToStaticMarkup(page).matchAll(/data-testid="guide-sample-question"[^>]*>([\s\S]*?)<\/p>/g)].map(m => m[1])
+    const overview = questions(<Guides.APlusGuide />)
+    expect(overview).toHaveLength(8)
+    for (const core of [<Guides.APlusCore1Guide key="1" />, <Guides.APlusCore2Guide key="2" />]) {
+      const coreQuestions = questions(core)
+      expect(coreQuestions).toHaveLength(8)
+      expect(overview.filter(q => coreQuestions.includes(q))).toEqual([])
+    }
+  })
+
   it("labels derived domain percentages as instructional allocations without inventory counts", () => {
     const html = renderToStaticMarkup(<Guides.Az900Guide />)
     expect(html).toContain("Practice allocation")

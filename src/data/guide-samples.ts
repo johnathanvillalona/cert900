@@ -124,6 +124,62 @@ export const GUIDE_SAMPLES: Record<string, GuideSample[]> = {
    "e": "Cat 6a supports 10GBASE-T to a full 100 m thanks to its 500 MHz bandwidth and tighter alien-crosstalk limits; Cat 5e tops out at 1 Gbps over that distance.",
    "domain": "3.0 Hardware",
    "topic": "Network Cables"
+  },
+  {
+   "id": 164,
+   "x": "Which cloud characteristic lets resources automatically scale up or down to match demand?",
+   "o": [
+    "Rapid elasticity",
+    "Measured service",
+    "Broad network access",
+    "Resource pooling"
+   ],
+   "a": 0,
+   "e": "Rapid elasticity provisions and releases resources automatically as demand changes, appearing nearly unlimited to users.",
+   "domain": "4.0 Virtualization & Cloud",
+   "topic": "Cloud Characteristics"
+  },
+  {
+   "id": 193,
+   "x": "A network printer suddenly shows offline to all users. What is a reasonable FIRST check?",
+   "o": [
+    "Verify the printer has power and a network link",
+    "Reinstall the operating system on each PC",
+    "Replace the printer's toner cartridges",
+    "Order a replacement printer right away"
+   ],
+   "a": 0,
+   "e": "Start with the basics: confirm the printer is powered on and reachable on the network before deeper fixes.",
+   "domain": "5.0 Hardware & Network Troubleshooting",
+   "topic": "Troubleshooting Printers"
+  },
+  {
+   "id": 9,
+   "x": "Which memory module form factor is used in most laptops?",
+   "o": [
+    "DIMM",
+    "SODIMM",
+    "SIMM",
+    "ECC RDIMM"
+   ],
+   "a": 1,
+   "e": "Laptops use the physically smaller SODIMM form factor; full-size DIMMs go in desktops and servers.",
+   "domain": "1.0 Mobile Devices",
+   "topic": "Laptop Hardware"
+  },
+  {
+   "id": 50,
+   "x": "Streaming live video tolerates a few lost packets but cannot wait for retransmissions. Which transport protocol fits this traffic?",
+   "o": [
+    "UDP",
+    "TCP",
+    "FTP",
+    "HTTPS"
+   ],
+   "a": 0,
+   "e": "UDP's connectionless, no-retransmission design keeps latency low, which matters more than perfect delivery for live media.",
+   "domain": "2.0 Networking",
+   "topic": "Introduction to IP"
   }
  ],
  "220-1202": [
@@ -238,6 +294,62 @@ export const GUIDE_SAMPLES: Record<string, GuideSample[]> = {
    "e": "Offboarding checklists ensure accounts are disabled, assets returned, and access revoked when someone departs.",
    "domain": "4.0 Operational Procedures",
    "topic": "Document Types"
+  },
+  {
+   "id": 27,
+   "x": "Which console is used to create and manage local user accounts and groups on a Windows Pro workstation?",
+   "o": [
+    "lusrmgr.msc",
+    "gpedit.msc",
+    "certmgr.msc",
+    "perfmon.msc"
+   ],
+   "a": 0,
+   "e": "Local Users and Groups (lusrmgr.msc) manages local accounts; it is not available on Home editions.",
+   "domain": "1.0 Operating Systems",
+   "topic": "The Microsoft Management Console"
+  },
+  {
+   "id": 112,
+   "x": "What is the difference between WPA2-Personal and WPA2-Enterprise?",
+   "o": [
+    "Enterprise relies on a single pre-shared key",
+    "Personal uses a shared key; Enterprise uses per-user 802.1X",
+    "Personal is limited to the 5 GHz band",
+    "The two modes differ in name but not function"
+   ],
+   "a": 1,
+   "e": "Personal mode uses one shared passphrase; Enterprise mode authenticates individual users against an authentication server (802.1X/RADIUS).",
+   "domain": "2.0 Security",
+   "topic": "Wireless Encryption"
+  },
+  {
+   "id": 189,
+   "x": "A user keeps finding their phone connected to unfamiliar open hotspots they never chose to join. Which setting reduces this risk?",
+   "o": [
+    "Turn off MAC address randomization",
+    "Disable auto-join for unknown or open networks",
+    "Enable Wi-Fi calling on the device",
+    "Assign a static IP address for Wi-Fi"
+   ],
+   "a": 1,
+   "e": "Disabling auto-connect to open networks prevents unintentional connections to rogue or evil twin APs.",
+   "domain": "3.0 Software Troubleshooting",
+   "topic": "Troubleshooting Mobile Device Security"
+  },
+  {
+   "id": 243,
+   "x": "Why must backups be periodically test-restored?",
+   "o": [
+    "To make use of otherwise spare backup tapes",
+    "A backup is only proven good if data can be recovered",
+    "Regular testing noticeably extends the media life",
+    "Regulators mandate a full restore every single day"
+   ],
+   "a": 1,
+   "e": "Untested backups fail surprisingly often; recovery testing validates that data is actually restorable.",
+   "domain": "4.0 Operational Procedures",
+   "topic": "Managing Backups"
   }
  ],
  "n10-009": [

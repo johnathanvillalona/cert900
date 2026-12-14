@@ -303,8 +303,30 @@ export function APlusGuide() {
         />
       </section>
 
+      <section data-testid="aplus-both-exams">
+        <h2 className="font-heading text-2xl font-semibold tracking-tight">Taking both exams</h2>
+        <p className="mt-4 leading-relaxed">
+          CompTIA lets you take Core 1 and Core 2 in any order. Both exams must come from the same version, so pair
+          220-1201 with 220-1202. The current version (V15) launched on March 25, 2025, and CompTIA estimates it will
+          retire in 2028.
+        </p>
+        <p className="mt-4 leading-relaxed">
+          CompTIA recommends 12 months of hands-on experience in an IT support role. Cert900 keeps your practice
+          progress for each core separately, so you can finish one core before you start the other or switch between
+          them.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          Exam rules come from{" "}
+          <a href="https://www.comptia.org/en-us/certifications/a/" rel="noopener" className="text-brand underline-offset-4 hover:underline">CompTIA's A+ certification page</a>.
+          Check CompTIA's site before you book.
+        </p>
+      </section>
+
       <section className="flex flex-col gap-4">
         <h2 className="font-heading text-2xl font-semibold tracking-tight">Sample questions</h2>
+        <p className="leading-relaxed">
+          These questions do not appear on the Core 1 and Core 2 pages, which each have their own set.
+        </p>
         <Samples examIds={GUIDE_EXAMS.aplus} />
         
         <Cta label="Practice more A+ questions" examId="220-1201" testid="guide-cta-2" />

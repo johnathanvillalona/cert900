@@ -227,6 +227,10 @@ const EXAM_GUIDE_META: Record<Exclude<GuideKey, InfoKey>, GuideMeta> = {
     h1: "Free CompTIA A+ practice test: Core 1 and Core 2",
     faq: [
       [
+        "Do I have to take A+ Core 1 before Core 2?",
+        "No. CompTIA lets you take the two exams in any order, but both must come from the same version: 220-1201 with 220-1202.",
+      ],
+      [
         "How many questions are on the real A+ exam?",
         "Each A+ core exam (220-1201 and 220-1202) has a maximum of 90 questions in 90 minutes, mixing multiple choice with performance-based questions. You need both cores to earn the A+ certification.",
       ],
