@@ -51,7 +51,9 @@ describe("reviewed AIF-C01 learning content", () => {
     expect(html).toContain("Amazon SageMaker AI")
     expect(html).toContain("Amazon Quick")
     expect(html).not.toContain("scores on the real")
-    expect(html).not.toMatch(/<script|<iframe|<form|onClick=|\?topic=/)
+    // The daily-question signup is the page's one form, and it collects an email, never a lesson answer.
+    expect(html.match(/<form[^>]*>/g)).toEqual([expect.stringContaining('action="/api/newsletter/subscribe"')])
+    expect(html.replace(/<section id="newsletter"[\s\S]*?<\/section>/, "")).not.toMatch(/<script|<iframe|<form|onClick=|\?topic=/)
     for (const lesson of AIF_LESSONS) {
       expect(html).toContain(`id="${lesson.id}"`)
       expect(html).toContain(`aria-labelledby="${lesson.id}"`)

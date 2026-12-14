@@ -1,6 +1,6 @@
 import type { Env } from "./auth"
 import { originAllowed } from "./chat"
-import { validCount } from "../src/lib/count-events"
+import { validCount, type CountEvent } from "../src/lib/count-events"
 
 /**
  * POST /api/count: cookie-free daily totals (src/lib/counts.ts).
@@ -40,17 +40,25 @@ export async function handleCount(req: Request, env: Pick<Env, "DB" | "BETTER_AU
   }
   if (!body || typeof body !== "object" || !validCount(body.event, body.key)) return fail("bad payload", 400)
 
+  await addCount(env, body.event, body.key as string, now) // validCount checked the key is a known string
+  return noContent()
+}
+
+/**
+ * Adds one to today's row. Also used directly by Worker code that counts its own
+ * events (newsletter signups), which never pass through POST /api/count.
+ */
+export async function addCount(env: Pick<Env, "DB">, event: CountEvent, key: string, now = Date.now()): Promise<void> {
   try {
     await env.DB.prepare(
       `INSERT INTO daily_counts (day, event, key, count) VALUES (?1, ?2, ?3, 1)
        ON CONFLICT (day, event, key) DO UPDATE SET count = count + 1 WHERE count < ?4`,
     )
-      .bind(utcDay(now), body.event, body.key, COUNT_LIMITS.perRowDaily)
+      .bind(utcDay(now), event, key, COUNT_LIMITS.perRowDaily)
       .run()
   } catch {
     // Table not migrated yet, or D1 unavailable: the count is lost, the page is not.
   }
-  return noContent()
 }
 
 /** Owner view: every row since `days` days ago (UTC), newest first. */

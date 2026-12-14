@@ -6,6 +6,9 @@
 // is the one asset here that grows without traffic.
 import type { Env } from "./auth"
 import { mailEnabled, sendBatch, sendSubscribeConfirm } from "./mail"
+import { originAllowed } from "./chat"
+import { addCount } from "./counts"
+import type { NewsletterSource } from "../src/lib/count-events"
 
 const SITE = "https://cert900.com"
 
@@ -20,7 +23,9 @@ const SITE = "https://cert900.com"
 const DAILY_CAP = 90
 
 /**
- * Postal address printed at the foot of the daily email.
+ * Postal address printed at the foot of the daily email, read from the
+ * `NEWSLETTER_POSTAL_ADDRESS` Worker secret so it never lands in the public
+ * repository (`npx wrangler secret put NEWSLETTER_POSTAL_ADDRESS`).
  *
  * CAN-SPAM requires a valid physical postal address in any message whose
  * primary purpose is commercial, and a newsletter that promotes a website (or
@@ -28,11 +33,12 @@ const DAILY_CAP = 90
  * no requirement that the address be a residence: a PO box or a mailbox service
  * satisfies it, which is what most solo operators use.
  *
- * Empty is not a crisis today -- the list has one confirmed address and no
- * sponsor -- but it should be filled in before the list is promoted or a
- * sponsored issue goes out. Set the string, deploy, and every send carries it.
+ * Set it before the list is promoted or a sponsored issue goes out. Line breaks
+ * in the secret are kept. Unset or blank leaves the footer as it is today.
  */
-const POSTAL_ADDRESS = ""
+export function postalAddress(env: Pick<Env, "NEWSLETTER_POSTAL_ADDRESS">): string {
+  return (env.NEWSLETTER_POSTAL_ADDRESS ?? "").replace(/\r\n?/g, "\n").trim().slice(0, 300)
+}
 
 const EMAIL_RE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/i
 
@@ -62,25 +68,18 @@ export function isValidEmail(v: unknown): v is string {
   return typeof v === "string" && v.length <= 254 && EMAIL_RE.test(v)
 }
 
-/**
- * Sign up for the daily question.
- *
- * Always answers 200 with the same body, whether the address is new, already
- * pending, or already confirmed. Anything else would turn this into an oracle
- * for "does this person use cert900".
- */
-export async function handleSubscribe(req: Request, env: Env): Promise<Response> {
-  if (req.method !== "POST") return json({ error: "method not allowed" }, 405)
-  if (!mailEnabled(env)) return json({ error: "unavailable" }, 503)
+type SubscribeOutcome = "ok" | "bad email" | "rate limited"
 
-  let body: { email?: unknown }
-  try {
-    body = await req.json()
-  } catch {
-    return json({ error: "bad json" }, 400)
-  }
-  if (!isValidEmail(body.email)) return json({ error: "bad email" }, 400)
-  const email = body.email.trim().toLowerCase()
+/**
+ * The signup itself, shared by the app's JSON request and the guides' plain form.
+ *
+ * The outcome is the same "ok" whether the address is new, already pending, or
+ * already confirmed. Anything else would turn this into an oracle for "does this
+ * person use cert900".
+ */
+async function subscribe(req: Request, env: Env, rawEmail: unknown, source: NewsletterSource): Promise<SubscribeOutcome> {
+  if (!isValidEmail(rawEmail)) return "bad email"
+  const email = rawEmail.trim().toLowerCase()
 
   const hash = await ipHash(req)
   const since = Date.now() - SIGNUP_LIMIT.windowMs
@@ -90,10 +89,9 @@ export async function handleSubscribe(req: Request, env: Env): Promise<Response>
     .bind(hash, since)
     .first<{ total: number; mine: number | null }>()
   if ((counts?.mine ?? 0) >= SIGNUP_LIMIT.perIp || (counts?.total ?? 0) >= SIGNUP_LIMIT.global) {
-    return json({ error: "rate limited" }, 429)
+    return "rate limited"
   }
 
-  const ok = json({ ok: true })
   const now = Date.now()
   const existing = await env.DB.prepare(
     "SELECT token, created_at, confirmed_at, unsubscribed_at FROM subscribers WHERE email = ?",
@@ -101,7 +99,7 @@ export async function handleSubscribe(req: Request, env: Env): Promise<Response>
     .bind(email)
     .first<{ token: string; created_at: number; confirmed_at: number | null; unsubscribed_at: number | null }>()
 
-  if (existing?.confirmed_at && !existing.unsubscribed_at) return ok
+  if (existing?.confirmed_at && !existing.unsubscribed_at) return "ok"
 
   let token = existing?.token ?? crypto.randomUUID()
   if (!existing) {
@@ -121,7 +119,7 @@ export async function handleSubscribe(req: Request, env: Env): Promise<Response>
   } else if (now - existing.created_at < RESEND_AFTER_MS) {
     // Pending and recent: a real person retrying can wait an hour, and this is
     // what stops the endpoint being used to mailbomb one address.
-    return ok
+    return "ok"
   }
 
   try {
@@ -129,7 +127,74 @@ export async function handleSubscribe(req: Request, env: Env): Promise<Response>
   } catch (e) {
     console.log(`newsletter: confirm send failed: ${String(e).slice(0, 200)}`)
   }
-  return ok
+  // One per confirmation email sent, by placement: the daily totals show which
+  // signup spots work. The row holds the placement only, nothing about the reader.
+  await addCount(env, "newsletter_signup", source, now)
+  return "ok"
+}
+
+/** Where a guide form may send the reader back to: a path on this site, never another host. */
+export function returnPath(v: unknown): string {
+  return typeof v === "string" && /^\/[a-z0-9-]{1,80}$/.test(v) ? v : "/"
+}
+
+/** Back to the guide, at the message for this outcome (shown by CSS :target, no script). */
+function backToGuide(path: string, ok: boolean): Response {
+  return new Response(null, {
+    status: 303,
+    // Relative on purpose: the same page on whichever host served the form.
+    headers: { Location: `${path}#${ok ? "newsletter-sent" : "newsletter-error"}`, "cache-control": "no-store" },
+  })
+}
+
+/**
+ * The static guides post a plain HTML form (they ship no JavaScript), so this
+ * answers with a redirect back to the page instead of JSON.
+ *
+ * Two guards the JSON path gets for free: a cross-site page could post this form
+ * without a preflight, so the Origin must be ours; and bots that fill every field
+ * trip the off-screen "nl_extra" field, then see the normal success redirect.
+ * (Not named "website" or "url": browsers autofill those, which would silently
+ * drop real signups.)
+ */
+async function handleFormSubscribe(req: Request, env: Env): Promise<Response> {
+  if (!originAllowed(req, env)) return new Response("forbidden", { status: 403 })
+  let form: FormData
+  try {
+    form = await req.formData()
+  } catch {
+    return backToGuide("/", false)
+  }
+  const path = returnPath(form.get("return"))
+  if (String(form.get("nl_extra") ?? "") !== "") return backToGuide(path, true)
+  if (!mailEnabled(env)) return backToGuide(path, false)
+  const outcome = await subscribe(req, env, form.get("email"), "guide")
+  return backToGuide(path, outcome === "ok")
+}
+
+/**
+ * Sign up for the daily question: JSON from the app (landing page and results),
+ * or a form post from a static guide.
+ */
+export async function handleSubscribe(req: Request, env: Env): Promise<Response> {
+  if (req.method !== "POST") return json({ error: "method not allowed" }, 405)
+  if ((req.headers.get("Content-Type") ?? "").startsWith("application/x-www-form-urlencoded")) {
+    return handleFormSubscribe(req, env)
+  }
+  if (!mailEnabled(env)) return json({ error: "unavailable" }, 503)
+
+  let body: { email?: unknown; source?: unknown }
+  try {
+    body = await req.json()
+  } catch {
+    return json({ error: "bad json" }, 400)
+  }
+  // Older clients send no source; they are the landing page's form.
+  const source: NewsletterSource = body.source === "results" ? "results" : "landing"
+  const outcome = await subscribe(req, env, body.email, source)
+  if (outcome === "bad email") return json({ error: "bad email" }, 400)
+  if (outcome === "rate limited") return json({ error: "rate limited" }, 429)
+  return json({ ok: true })
 }
 
 /** Double opt-in lands here. Idempotent: confirming twice is a no-op. */
@@ -185,7 +250,11 @@ const esc = (s: string) =>
  * pattern for its own sake: the explanation and the free video that covers the
  * topic are on the site, and one link is what turns a subscriber into a reader.
  */
-export function composeNewsletter(q: FeedEntry, unsubUrl: string): { subject: string; html: string; text: string } {
+export function composeNewsletter(
+  q: FeedEntry,
+  unsubUrl: string,
+  address = "",
+): { subject: string; html: string; text: string } {
   const link = `${SITE}/?utm_source=email&utm_medium=newsletter&utm_campaign=qotd`
   const subject = `${q.code} question of the day`
   const opts = q.options.map((o, i) => `${"ABCD"[i]}) ${o}`)
@@ -199,11 +268,11 @@ export function composeNewsletter(q: FeedEntry, unsubUrl: string): { subject: st
     <a href="${link}" style="display:inline-block;background:#f2b27c;color:#151b29;font-weight:600;font-size:15px;text-decoration:none;padding:12px 20px;border-radius:8px">See the answer</a>
     <p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#64748b">Every question links to the free video that covers its topic. No account needed, and nothing behind a paywall.</p>
     <p style="margin:16px 0 0;font-size:12px;line-height:1.6;color:#94a3b8">
-      <a href="${unsubUrl}" style="color:#94a3b8">Unsubscribe</a>${POSTAL_ADDRESS ? `<br>${esc(POSTAL_ADDRESS)}` : ""}
+      <a href="${unsubUrl}" style="color:#94a3b8">Unsubscribe</a>${address ? `<br>${esc(address).replace(/\n/g, "<br>")}` : ""}
     </p>
   </div>
 </body></html>`
-  const text = `${q.cert} · ${q.code}\n\n${q.stem}\n\n${opts.join("\n")}\n\nSee the answer: ${link}\n\nUnsubscribe: ${unsubUrl}${POSTAL_ADDRESS ? `\n${POSTAL_ADDRESS}` : ""}`
+  const text = `${q.cert} · ${q.code}\n\n${q.stem}\n\n${opts.join("\n")}\n\nSee the answer: ${link}\n\nUnsubscribe: ${unsubUrl}${address ? `\n${address}` : ""}`
   return { subject, html, text }
 }
 
@@ -238,9 +307,10 @@ export async function dailyNewsletter(env: Env, q: FeedEntry | null): Promise<vo
     console.log(`newsletter: CAP HIT -- ${all.length - DAILY_CAP}+ subscribers not sent to. Raise DAILY_CAP and the Resend plan.`)
   }
 
+  const address = postalAddress(env)
   const messages = list.map((s) => {
     const unsub = `${SITE}/api/newsletter/unsubscribe?t=${encodeURIComponent(s.token)}`
-    const { subject, html, text } = composeNewsletter(q, unsub)
+    const { subject, html, text } = composeNewsletter(q, unsub, address)
     return {
       to: s.email,
       subject,

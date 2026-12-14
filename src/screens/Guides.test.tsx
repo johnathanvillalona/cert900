@@ -52,6 +52,30 @@ describe("static guide instructional content", () => {
     })
   }
 
+  it("puts a no-script daily-question signup on every exam guide and nowhere else", () => {
+    for (const key of GUIDE_KEYS) {
+      const html = renderToStaticMarkup(createElement(pages[key]))
+      const forms = html.match(/<form[^>]*>/g) ?? []
+      if (!GUIDE_EXAMS[key][0]) {
+        expect(forms, `${key}: reference pages carry no signup`).toEqual([])
+        continue
+      }
+      expect(forms, key).toHaveLength(1)
+      expect(forms[0]).toContain('method="post"')
+      expect(forms[0]).toContain('action="/api/newsletter/subscribe"')
+      expect(html, key).toContain(`<input type="hidden" name="return" value="${GUIDE_META[key].path}"/>`)
+      const email = html.match(/<input[^>]*name="email"[^>]*\/>/)?.[0] ?? ""
+      expect(email).toContain('type="email"')
+      expect(email).toContain('required=""')
+      // The bot trap sits off-screen, out of the tab order and away from screen readers.
+      const trap = html.match(/<div class="absolute -left-\[9999px\][^"]*" aria-hidden="true"><label>Leave this field empty (<input[^>]*\/>)/)?.[1] ?? ""
+      expect(trap).toContain('name="nl_extra"')
+      expect(trap).toContain('tabindex="-1"')
+      // Without JavaScript, the Worker's redirect target reveals one of these through :target.
+      for (const id of ["newsletter-sent", "newsletter-error"]) expect(html).toMatch(new RegExp(`id="${id}"[^>]*class="[^"]*hidden[^"]*target:block`))
+    }
+  })
+
   it("showcases the four real PBQ workspaces without changing the six interaction types", () => {
     const html = renderToStaticMarkup(<Guides.PbqGuide />)
     for (const name of ["Windows DHCP Command Prompt", "Network+ Edge ACL", "Windows Defender Firewall", "Provision the Sales Workstation"]) {

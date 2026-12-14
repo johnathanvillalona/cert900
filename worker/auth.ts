@@ -57,6 +57,8 @@ export interface Env {
   EMAIL?: { send(msg: { to: string; from: { email: string; name?: string }; subject: string; html: string; text: string }): Promise<unknown> }
   RESEND_API_KEY?: string
   AUTH_EMAIL_FROM?: string
+  /** Postal address for the daily email footer (CAN-SPAM). A secret, so it stays out of the repository. */
+  NEWSLETTER_POSTAL_ADDRESS?: string
   // Sign in with Apple, native (iOS) only. Optional so a deploy without the
   // secrets still boots: the provider is simply not registered, exactly like
   // the social cron secrets.

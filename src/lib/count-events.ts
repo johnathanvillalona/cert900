@@ -7,7 +7,7 @@ import { EXAM_IDS } from "../data/exam-ids"
  */
 export const COUNT_PATH = "/api/count"
 
-export const COUNT_EVENTS = ["quiz_start", "quiz_finish", "assistant_open", "partner_click"] as const
+export const COUNT_EVENTS = ["quiz_start", "quiz_finish", "assistant_open", "partner_click", "newsletter_signup"] as const
 export type CountEvent = (typeof COUNT_EVENTS)[number]
 
 const QUIZ_MODES = ["exam", "practice", "pbq"]
@@ -15,6 +15,9 @@ const QUIZ_MODES = ["exam", "practice", "pbq"]
 export const ASSISTANT_SOURCES = ["launcher", "hint", "question"] as const
 /** Where a partner link sits. Set with data-partner-surface on the link's container. */
 export const PARTNER_SURFACES = ["guide", "results"] as const
+/** Where a newsletter signup came from. Counted by the Worker when it sends a confirmation email, never by the browser. */
+export const NEWSLETTER_SOURCES = ["landing", "results", "guide"] as const
+export type NewsletterSource = (typeof NEWSLETTER_SOURCES)[number]
 
 /** Partner programs by link host. src/lib/counts.test.ts checks every configured affiliate link maps here. */
 export const PARTNER_HOSTS: Record<string, readonly string[]> = {
@@ -38,6 +41,9 @@ export function validCount(event: unknown, key: unknown): event is CountEvent {
       return b === undefined && isOneOf(a, ASSISTANT_SOURCES)
     case "partner_click":
       return extra === undefined && Object.hasOwn(PARTNER_HOSTS, a) && b !== undefined && isOneOf(b, PARTNER_SURFACES)
+    case "newsletter_signup":
+      // Only the Worker writes this row (worker/newsletter.ts), so /api/count refuses it.
+      return false
     default:
       return false
   }

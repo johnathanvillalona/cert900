@@ -26,14 +26,28 @@ export function useNewsletterEnabled(): boolean {
   return enabled
 }
 
+/** What the form says in each place it appears. */
+const COPY = {
+  landing: {
+    frame: "mt-3 border-t pt-3",
+    label: "Get one of these by email each morning.",
+  },
+  results: {
+    frame: "mt-6 rounded-lg border bg-card p-5",
+    label: "Get a practice question by email each morning. Questions rotate across CompTIA, Cisco, AWS, and Microsoft exams.",
+  },
+} as const
+
 /**
  * One-field signup for the daily question.
  *
- * Deliberately placed only after someone has answered the question of the day,
- * i.e. once they have seen exactly what they would be subscribing to. No modal,
- * no interstitial, and nothing here gates a question.
+ * Placed only where someone has finished answering questions: under the question of
+ * the day on the home page, and on the results screen after a session. No modal,
+ * no interstitial, and nothing here gates a question. `source` goes to the Worker,
+ * which counts confirmation emails sent per placement.
  */
-export function NewsletterSignup() {
+export function NewsletterSignup({ source = "landing" }: { source?: keyof typeof COPY }) {
+  const copy = COPY[source]
   const enabled = useNewsletterEnabled()
   const [email, setEmail] = useState("")
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle")
@@ -41,7 +55,7 @@ export function NewsletterSignup() {
 
   if (state === "sent") {
     return (
-      <p className="text-muted-foreground mt-3 border-t pt-3 text-sm" data-testid="newsletter-sent">
+      <p className={`text-muted-foreground text-sm ${copy.frame}`} data-testid="newsletter-sent">
         Check your inbox and click the link to confirm. Nothing is sent until you do.
       </p>
     )
@@ -49,8 +63,9 @@ export function NewsletterSignup() {
 
   return (
     <form
-      className="mt-3 border-t pt-3"
+      className={copy.frame}
       data-testid="newsletter-form"
+      data-source={source}
       onSubmit={async (e) => {
         e.preventDefault()
         setState("sending")
@@ -58,7 +73,7 @@ export function NewsletterSignup() {
           const res = await fetch("/api/newsletter/subscribe", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email }),
+            body: JSON.stringify({ email, source }),
           })
           setState(res.ok ? "sent" : "error")
         } catch {
@@ -66,9 +81,9 @@ export function NewsletterSignup() {
         }
       }}
     >
-      <label htmlFor="nl-email" className="text-muted-foreground flex items-center gap-1.5 text-sm">
-        <Mail className="size-3.5" strokeWidth={2} />
-        Get one of these by email each morning.
+      <label htmlFor="nl-email" className="text-muted-foreground flex items-start gap-1.5 text-sm">
+        <Mail className="mt-[3px] size-3.5 shrink-0" strokeWidth={2} aria-hidden />
+        {copy.label}
       </label>
       <div className="mt-2 flex flex-wrap gap-2">
         <Input

@@ -41,7 +41,9 @@ describe("count event lists", () => {
       ["assistant_open", "a".repeat(41)],
     ]
     for (const [event, key] of bad) expect(validCount(event, key), `${String(event)} ${String(key)}`).toBe(false)
-    expect(COUNT_EVENTS).toEqual(["quiz_start", "quiz_finish", "assistant_open", "partner_click"])
+    // newsletter_signup is a known event, but only the Worker writes it, so the browser endpoint refuses every key.
+    for (const key of ["landing", "results", "guide"]) expect(validCount("newsletter_signup", key)).toBe(false)
+    expect(COUNT_EVENTS).toEqual(["quiz_start", "quiz_finish", "assistant_open", "partner_click", "newsletter_signup"])
   })
 
   it("maps partner links to programs by host, and nothing else", () => {
@@ -101,7 +103,7 @@ describe("site activity summary", () => {
     ]
     const s = summarizeCounts(rows, "2026-12-11", "2026-12-14")
     expect(s.days.map((d) => d.day)).toEqual(["2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11"])
-    expect(s.days[0].totals).toEqual({ quiz_start: 7, quiz_finish: 0, assistant_open: 0, partner_click: 0 })
+    expect(s.days[0].totals).toEqual({ quiz_start: 7, quiz_finish: 0, assistant_open: 0, partner_click: 0, newsletter_signup: 0 })
     expect(s.days[1].totals.quiz_start).toBe(0)
     expect(s.days[2].totals).toMatchObject({ quiz_start: 7, partner_click: 1 })
     const starts = s.top.find((t) => t.event === "quiz_start")!

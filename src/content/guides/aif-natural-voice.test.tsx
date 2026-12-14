@@ -19,7 +19,8 @@ describe('AWS natural-voice editorial boundaries', () => {
     expect(html.match(/data-testid="lesson-check"/g)).toHaveLength(9)
     expect(html.match(/data-testid="lesson-check-note"/g)).toHaveLength(9)
     expect(html.match(/It isn’t graded, and your answer isn’t collected or saved\./g)).toHaveLength(9)
-    expect(html).not.toMatch(/<form|<input|<textarea|onToggle=|onClick=/)
+    // Only the daily-question signup section has a form or inputs; the lesson checks have none.
+    expect(html.replace(/<section id="newsletter"[\s\S]*?<\/section>/, '')).not.toMatch(/<form|<input|<textarea|onToggle=|onClick=/)
   })
 
   it('changes wording without changing the accepted lesson bindings', () => {

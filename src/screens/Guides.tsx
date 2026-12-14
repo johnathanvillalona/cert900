@@ -9,6 +9,8 @@ import { GuideResources } from "@/components/GuideResources"
 import { StaticContentShell } from "@/components/StaticContentShell"
 import { STUDY_RESOURCES, studyHubsForPage } from "@/data/study-resources"
 import { Check, Plus } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { AifCurriculum, AifLessonContents } from "@/components/GuideLearningContent"
 import { AifLessons } from "@/content/guides/aif-c01"
 import { Az900Curriculum, Az900LessonContents } from "@/components/GuideLearningContent"
@@ -150,6 +152,46 @@ function StudyPath({ examId }: { examId: string }) {
 }
 
 /**
+ * Daily-question signup on the exam guides. These pages ship no JavaScript, so
+ * this is a plain form: the Worker answers with a redirect back to this page at
+ * #newsletter-sent or #newsletter-error, and CSS :target reveals that message.
+ * The off-screen "nl_extra" field is a bot trap the Worker checks.
+ */
+function GuideNewsletter({ path }: { path: string }) {
+  return (
+    <section id="newsletter" aria-labelledby="newsletter-heading" data-testid="guide-newsletter">
+      <h2 id="newsletter-heading" className="font-heading text-2xl font-semibold tracking-tight">Get a practice question each morning</h2>
+      <p className="mt-3 leading-relaxed">
+        One question by email each day, rotating across CompTIA, Cisco, AWS, and Microsoft exams. The answer and
+        the related video are on the site.
+      </p>
+      <form method="post" action="/api/newsletter/subscribe" className="relative mt-4 flex flex-wrap items-end gap-2" data-testid="guide-newsletter-form">
+        <input type="hidden" name="return" value={path} />
+        <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1.5 sm:max-w-80">
+          <label htmlFor="guide-nl-email" className="text-sm font-medium">Email address</label>
+          <Input id="guide-nl-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="h-11" />
+        </div>
+        <div className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden" aria-hidden="true">
+          <label>Leave this field empty <input type="text" name="nl_extra" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
+        </div>
+        <Button type="submit" className="h-11">Subscribe</Button>
+      </form>
+      <p className="text-muted-foreground mt-2 text-sm">
+        You confirm your address before anything is sent, and every email has a one-click unsubscribe.
+      </p>
+      <p id="newsletter-sent" role="status" data-testid="guide-newsletter-sent"
+        className="mt-3 hidden rounded-md border border-success bg-success/10 p-3 text-sm target:block">
+        Check your inbox and click the link to confirm. Nothing is sent until you do.
+      </p>
+      <p id="newsletter-error" role="alert" data-testid="guide-newsletter-error"
+        className="mt-3 hidden rounded-md border border-destructive bg-destructive/10 p-3 text-sm target:block">
+        That did not go through. Check the address and try again later.
+      </p>
+    </section>
+  )
+}
+
+/**
  * The full page for a guide, chrome included.
  *
  * These pages are served as static HTML with NO JavaScript: tools/prerender.tsx
@@ -179,6 +221,7 @@ function GuideArticle({ meta, children }: { meta: GuideMeta; children: React.Rea
         {children}
         {/* One closing study path per exam guide; overview/reference pages have no exam binding. */}
         {primaryExam && <StudyPath examId={primaryExam} />}
+        {primaryExam && <GuideNewsletter path={meta.path} />}
       </div>
       <section className="mt-12">
         <h2 className="font-heading text-2xl font-semibold tracking-tight">Frequently asked questions</h2>

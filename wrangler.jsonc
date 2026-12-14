@@ -68,6 +68,9 @@
     // record at the apex would break SPF for both. A subdomain is also Resend's
     // own recommendation, since it isolates sending reputation.
     "AUTH_EMAIL_FROM": "no-reply@send.cert900.com",
+    // The daily email's postal address footer (CAN-SPAM) is the
+    // NEWSLETTER_POSTAL_ADDRESS secret, set with `npx wrangler secret put`.
+    // Never commit it here: this repository is public.
     // Advertising runtime switch for the one allowlisted guide. "on" is the
     // only enabling value. Flip it in the dashboard (Settings > Variables) to
     // activate or to emergency-disable without a rebuild; every config upload

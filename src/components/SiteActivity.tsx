@@ -15,11 +15,13 @@ export const ACTIVITY_COLUMNS: { event: CountEvent; label: string }[] = [
   { event: "quiz_finish", label: "Sessions finished" },
   { event: "assistant_open", label: "Assistant opened" },
   { event: "partner_click", label: "Partner clicks" },
+  { event: "newsletter_signup", label: "Newsletter signups" },
 ]
 
 const SOURCE_LABELS: Record<string, string> = { launcher: "Robot button", hint: "One-time hint", question: "Ask about this question" }
 const PARTNER_LABELS: Record<string, string> = { measureup: "MeasureUp", tutorialsdojo: "Tutorials Dojo", pearson: "Pearson", amazon: "Amazon" }
 const SURFACE_LABELS: Record<string, string> = { guide: "guide page", results: "results" }
+const NEWSLETTER_LABELS: Record<string, string> = { landing: "Home page question", results: "Results", guide: "Guide page" }
 
 /** A readable name for a counter key, for example "SY0-701 practice" or "MeasureUp, guide page". */
 export function keyLabel(event: string, key: string): string {
@@ -27,6 +29,7 @@ export function keyLabel(event: string, key: string): string {
   if (event === "quiz_start" || event === "quiz_finish") return `${EXAM_META[a]?.code.toUpperCase() ?? a} ${b}`
   if (event === "assistant_open") return SOURCE_LABELS[a] ?? a
   if (event === "partner_click") return `${PARTNER_LABELS[a] ?? a}, ${SURFACE_LABELS[b] ?? b}`
+  if (event === "newsletter_signup") return NEWSLETTER_LABELS[a] ?? a
   return key
 }
 

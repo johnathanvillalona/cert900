@@ -9,6 +9,7 @@ import { VideoLink } from "@/components/VideoLink"
 import { ReportButton } from "@/components/ReportButton"
 import { StudyGuideLink } from "@/components/StudyGuideLink"
 import { AppPromo } from "@/components/AppPromo"
+import { NewsletterSignup } from "@/components/NewsletterSignup"
 import { ShareResult } from "@/components/ShareResult"
 import { DONATE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -18,7 +19,8 @@ import { missedQuestionPrompt } from "@/assistant/questions"
 
 /**
  * Everything below the score: one paid study recommendation (secondary to the
- * free video, invisible until an affiliate id is set) and the donate ask.
+ * free video, invisible until an affiliate id is set), the daily-question email
+ * signup (hidden when the deploy has no mail transport), and the donate ask.
  * Display ads are deliberately NOT here -- EthicalAds lives on the Dashboard
  * only, so a page never carries two monetization units.
  *
@@ -33,6 +35,7 @@ function ResultsSupport({ examId, celebrate }: { examId: string; celebrate: bool
   return (
     <>
       <StudyGuideLink examId={examId} />
+      <NewsletterSignup source="results" />
       {DONATE_URL && celebrate && (
         <div className="mt-6 rounded-lg border bg-card p-5 text-center" data-testid="results-donate-block">
           <p className="font-heading text-lg font-semibold">Did this get you there?</p>
