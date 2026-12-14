@@ -28,12 +28,15 @@ Jeremy's IT Lab per-topic "Day N" videos and CLI-sim PBQs; AWS AI Practitioner
 (SAA-C03)** with freeCodeCamp chapter-timestamp videos; Azure Fundamentals
 (AZ-900), **Administrator (AZ-104)**, and **Security, Compliance & Identity
 Fundamentals (SC-900)** with John Savill videos. Security+ scale.pass
-= 750 (its real cut score); SY0-701 is the practiced version. SY0-801 launched
-2026-11-17 and CompTIA now recommends it; English SY0-701 stays available until
-2027-06-11 (translated exams 2027-08-13). The Security+ guide's "SY0-701 or
-SY0-801?" section (`SecplusVersions` in Guides.tsx) carries both versions' official
-domain weights; never call the bank SY0-801 practice. An SY0-801 bank is a
-separate project that needs owner approval. Vendor-native formats per vendors.ts VENDOR_FORMATS
+= 750 (its real cut score) for both versions. SY0-801 launched 2026-11-17 and
+CompTIA now recommends it; English SY0-701 stays available until 2027-06-11
+(translated exams 2027-08-13). Both have banks: `sy0-801` covers every objective
+except 2.6 (AI) and has no PBQs yet; topics Professor Messer has not published
+for SY0-801 link the matching SY0-701 video, marked by the video's `s` field
+(swap them as his SY0-801 lessons appear). The objectives PDF is a blueprint
+only: never reproduce its bullets. The Security+ guide covers both versions;
+its "SY0-701 or SY0-801?" section (`SecplusVersions` in Guides.tsx) carries the
+official domain weights. Vendor-native formats per vendors.ts VENDOR_FORMATS
 (AWS: ordering/matching all-or-nothing weight-1 interleaved; Azure: drag-and-
 drop/build-list, 45-min fundamentals sims (Microsoft Learn 2026 duration; the
 85-min figure was pre-2021); CompTIA: PBQs, partial credit, 2x, fronted).

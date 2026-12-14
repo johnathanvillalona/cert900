@@ -23,15 +23,15 @@ function head(html?: string) {
   }
 }
 
-test('all 36 sitemap URLs have unique, self-canonical, coherent initial and rendered metadata', async ({ page, request }) => {
+test('all 37 sitemap URLs have unique, self-canonical, coherent initial and rendered metadata', async ({ page, request }) => {
   await page.goto('/')
   const xml = await (await request.get('/sitemap.xml')).text()
   const entries = await page.evaluate(xml => [...new DOMParser().parseFromString(xml, 'application/xml').querySelectorAll('url')].map(e => ({
     path: new URL(e.querySelector('loc')!.textContent!).pathname,
     lastmod: e.querySelector('lastmod')?.textContent ?? null,
   })), xml)
-  expect(entries).toHaveLength(36)
-  expect(entries.filter(e => e.path.startsWith('/study/'))).toHaveLength(11)
+  expect(entries).toHaveLength(37)
+  expect(entries.filter(e => e.path.startsWith('/study/'))).toHaveLength(12)
   const titles = new Set<string>()
   for (const { path, lastmod } of entries) {
     const response = await page.goto(path)

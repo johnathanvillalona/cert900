@@ -1,9 +1,11 @@
 import { Play } from "lucide-react"
 import type { ExamDef } from "@/data/types"
+import { standInLabel } from "@/lib/video-stand-in"
 
 export function VideoLink({ exam, topic, label = "Watch" }: { exam: ExamDef; topic: string; label?: string }) {
   const v = exam.videos[topic]
   if (!v) return null
+  const standIn = standInLabel(v)
   return (
     <a
       href={v.u}
@@ -18,6 +20,7 @@ export function VideoLink({ exam, topic, label = "Watch" }: { exam: ExamDef; top
       <span>
         {/* CompTIA video names don't carry a source prefix; AWS/Azure names do ("freeCodeCamp: ...", "John Savill: ..."). */}
         {label} <span className="text-brand">{exam.vendor === "comptia" ? `Professor Messer: ${v.n}` : v.n}</span>
+        {standIn && <span data-testid="video-stand-in" className="text-muted-foreground"> ({standIn})</span>}
       </span>
     </a>
   )

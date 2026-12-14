@@ -42,9 +42,9 @@ describe("simple learning destinations", () => {
     expect(header).not.toMatch(/<button|<script/)
   })
 
-  it("the study destination contains an existing canonical guide for all eleven exams", () => {
+  it("the study destination contains an existing canonical guide for all twelve exams", () => {
     const html = renderToStaticMarkup(<HubPage />)
-    expect(EXAM_IDS).toHaveLength(11)
+    expect(EXAM_IDS).toHaveLength(12)
     for (const examId of EXAM_IDS) {
       const guide = primaryGuideForExam(examId)
       expect(guide, examId).not.toBeNull()

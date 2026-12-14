@@ -5,12 +5,12 @@ import { GUIDE_PATHS, isKnownPath, type GuideKey } from "./routes"
 import { STUDY_RESOURCES, primaryGuideForExam, resolveStudyResource, studyResourcesForExam, studySearchLabel, validateStudyResources } from "./study-resources"
 
 const expected: Record<string, GuideKey> = {
-  "220-1201": "aplus1", "220-1202": "aplus2", "n10-009": "nplus", "sy0-701": "secplus",
+  "220-1201": "aplus1", "220-1202": "aplus2", "n10-009": "nplus", "sy0-701": "secplus", "sy0-801": "secplus",
   "ccna-200-301": "ccna", "aif-c01": "aif", "clf-c02": "clf", "saa-c03": "saa",
   "az-900": "az900", "sc-900": "sc900", "az-104": "az104",
 }
 const references: Record<string, readonly string[]> = {
-  "220-1201": ["cables"], "220-1202": [], "n10-009": ["ports"], "sy0-701": ["ports"],
+  "220-1201": ["cables"], "220-1202": [], "n10-009": ["ports"], "sy0-701": ["ports"], "sy0-801": ["ports"],
   "ccna-200-301": ["ccnacli"], "aif-c01": [], "clf-c02": ["cloudsvc"], "saa-c03": ["cloudsvc"],
   "az-900": ["cloudsvc"], "sc-900": [], "az-104": ["cloudsvc"],
 }

@@ -8,7 +8,7 @@ test.beforeEach(async ({ context }) => {
     ? route.continue() : route.abort())
 })
 
-test('homepage practice destination opens the existing eleven-exam picker', async ({ page }) => {
+test('homepage practice destination opens the existing twelve-exam picker', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
   await expect(page.getByTestId('theme-toggle')).toHaveCount(0)
@@ -20,7 +20,7 @@ test('homepage practice destination opens the existing eleven-exam picker', asyn
   await page.getByTestId('hero-cta').focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/exams$/)
-  await expect(page.getByTestId('certification-entry')).toHaveCount(11)
+  await expect(page.getByTestId('certification-entry')).toHaveCount(12)
   await page.goBack()
   await expect(page.getByTestId('hero-study-guides')).toBeVisible()
 })
@@ -34,7 +34,7 @@ test('homepage study destination exposes all existing primary guides', async ({ 
   }
   await page.goBack()
   await expect(page).toHaveURL(/\/$/)
-  await expect(page.getByTestId('certification-entry')).toHaveCount(11)
+  await expect(page.getByTestId('certification-entry')).toHaveCount(12)
 })
 
 test('static educational navigation works without JavaScript', async ({ browser, baseURL }) => {

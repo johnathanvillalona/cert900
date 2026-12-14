@@ -11,6 +11,9 @@ const EXPECTED = {
   "220-1201": { questions: 348, pbqs: 5, videos: 62, domains: 5 },
   "n10-009": { questions: 355, pbqs: 6, videos: 78, domains: 5 },
   "sy0-701": { questions: 433, pbqs: 16, videos: 120, domains: 5 },
+  // sy0-801 has no PBQs YET (unlike clf-c02/saa-c03, the real exam has them).
+  // Most of its videos are SY0-701 stand-ins until Messer's SY0-801 course is out.
+  "sy0-801": { questions: 243, pbqs: 0, videos: 112, domains: 5 },
   "aif-c01": { questions: 315, pbqs: 16, videos: 61, domains: 5 },
   // clf-c02 has no interactive items ON PURPOSE. The real CLF-C02 uses only
   // multiple choice and multiple response -- no ordering, matching, or labs --
@@ -47,6 +50,18 @@ const ALLOWED_PBQ_KINDS: Record<string, string[]> = {
 }
 
 describe("exam data integrity", () => {
+  it("marks every SY0-701 stand-in video in the SY0-801 bank, and nothing else", () => {
+    for (const [key, v] of Object.entries(EXAMS["sy0-801"].videos)) {
+      const standIn = v.u.includes("/sy0-701/")
+      expect(v.s, key).toBe(standIn ? "SY0-701" : undefined)
+      if (!standIn) expect(v.u, key).toMatch(/-sy0-801\/$/)
+    }
+    for (const id of EXAM_ORDER) {
+      if (id === "sy0-801") continue
+      for (const [key, v] of Object.entries(EXAMS[id].videos)) expect(v.s, `${id} ${key}`).toBeUndefined()
+    }
+  })
+
   it("has exactly the expected exams, all in EXAM_ORDER", () => {
     expect(Object.keys(EXAMS).sort()).toEqual(Object.keys(EXPECTED).sort())
     expect(EXAM_ORDER.slice().sort()).toEqual(Object.keys(EXPECTED).sort())

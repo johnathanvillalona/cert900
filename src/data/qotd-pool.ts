@@ -121,6 +121,29 @@ export const QOTD_POOL: QotdEntry[] = [
   }
  },
  {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "General Security Concepts",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/zero-trust-sy0-801/",
+  "videoName": "Zero Trust",
+  "q": {
+   "id": 4,
+   "t": "zero-trust",
+   "d": 1,
+   "x": "A company adopts Zero Trust principles. An employee whose laptop is already connected to the office network opens the internal finance application. How should the application handle this request?",
+   "o": [
+    "Verify the user and the device before granting this request",
+    "Allow it, because the request comes from inside the network",
+    "Allow it, because the laptop is a company-managed device",
+    "Deny it until a firewall rule lists the laptop's IP address"
+   ],
+   "a": 0,
+   "e": "Zero Trust removes trust based on network location: every request is evaluated on identity, device health, and context, even when it starts inside the office. Trusting a request because it comes from the internal network is the perimeter model that Zero Trust replaces."
+  }
+ },
+ {
   "code": "200-301",
   "cert": "Cisco",
   "vendor": "cisco",
@@ -371,6 +394,29 @@ export const QOTD_POOL: QotdEntry[] = [
    ],
    "a": 0,
    "e": "Vishing, or voice phishing, uses phone calls to trick a target into disclosing sensitive information. Smishing uses text messages, and pharming redirects users to fraudulent websites through DNS or hosts-file manipulation."
+  }
+ },
+ {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "General Security Concepts",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
+  "videoName": "Hashing and Digital Signatures",
+  "q": {
+   "id": 12,
+   "t": "hashing-and-digital-signatures",
+   "d": 1,
+   "x": "Two users chose the same password. An attacker who steals the password database finds that the stored hashes for the two accounts are different. What most likely explains the difference?",
+   "o": [
+    "The database used a different hash algorithm for each user",
+    "Each password was encrypted with the user's public key",
+    "Key escrow assigned each account its own recovery key",
+    "A unique salt was added to each password before hashing"
+   ],
+   "a": 3,
+   "e": "A salt is random data added to each password before it is hashed, so identical passwords produce different hashes and precomputed rainbow tables stop working. Passwords are hashed rather than encrypted with public keys, because the system only needs to compare hashes, never to recover the original password."
   }
  },
  {
@@ -627,6 +673,29 @@ export const QOTD_POOL: QotdEntry[] = [
   }
  },
  {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "Threats, Vulnerabilities & Attacks",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/threat-actors-sy0-801/",
+  "videoName": "Threat Actors",
+  "q": {
+   "id": 17,
+   "t": "threat-actors",
+   "d": 2,
+   "x": "Shortly before leaving for a job at a competitor, an employee copies the company's customer list to a personal cloud storage account. Which threat actor carried out this act?",
+   "o": [
+    "Accidental threat actor",
+    "Hacktivist",
+    "Competitor",
+    "Insider"
+   ],
+   "a": 3,
+   "e": "An insider is someone with legitimate access who misuses it, as this employee did with data they were trusted to handle. The competitor may benefit from the list, but the employee took it, and the copy was deliberate, so this is not an accidental threat actor."
+  }
+ },
+ {
   "code": "200-301",
   "cert": "Cisco",
   "vendor": "cisco",
@@ -877,6 +946,29 @@ export const QOTD_POOL: QotdEntry[] = [
    ],
    "a": 0,
    "e": "A next-generation firewall (NGFW) inspects traffic at the application layer, so it can identify and control the specific application in use rather than only ports and addresses. Packet-filtering and stateless firewalls decide at Layers 3 and 4, and a circuit-level gateway validates sessions without examining application content."
+  }
+ },
+ {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "General Security Concepts",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/public-key-infrastructure-sy0-801/",
+  "videoName": "Public Key Infrastructure",
+  "q": {
+   "id": 38,
+   "t": "public-key-infrastructure",
+   "d": 1,
+   "x": "A company must encrypt about 40 TB of backup data every night before it is copied to an offsite facility, and the job has to finish within a few hours. Which approach best fits this requirement?",
+   "o": [
+    "Symmetric encryption with AES",
+    "Asymmetric encryption with RSA",
+    "Asymmetric encryption with ECC",
+    "Diffie-Hellman key exchange"
+   ],
+   "a": 0,
+   "e": "Symmetric algorithms such as AES are fast and suit bulk data, which is why they are used to encrypt large volumes such as nightly backups. Asymmetric encryption with RSA or ECC is far slower and is used for small items such as key exchange and digital signatures, not for terabytes of data."
   }
  },
  {
@@ -1133,6 +1225,29 @@ export const QOTD_POOL: QotdEntry[] = [
   }
  },
  {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "General Security Concepts",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/key-exchange-sy0-801/",
+  "videoName": "Key Exchange",
+  "q": {
+   "id": 45,
+   "t": "key-exchange",
+   "d": 1,
+   "x": "An administrator emails a partner an encrypted ZIP archive of contract drafts. The partner needs the password that decrypts the archive. How should the administrator deliver that password?",
+   "o": [
+    "Encrypted with the administrator's own private key",
+    "In the subject line of the email that carries the file",
+    "In a second email sent right after the first one",
+    "By phone or another channel separate from the email"
+   ],
+   "a": 3,
+   "e": "Sending the key through a separate channel is an out-of-band key exchange, so someone who intercepts the email does not also get the password. A second email sent right after the first one travels the same path, so anyone reading the first message can read the password too."
+  }
+ },
+ {
   "code": "200-301",
   "cert": "Cisco",
   "vendor": "cisco",
@@ -1383,6 +1498,29 @@ export const QOTD_POOL: QotdEntry[] = [
    ],
    "a": 0,
    "e": "Qualitative risk analysis uses subjective ratings such as low, medium, and high rather than numeric values. Quantitative analysis assigns concrete monetary figures like single loss expectancy and annualized loss expectancy."
+  }
+ },
+ {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "General Security Concepts",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
+  "videoName": "Hashing and Digital Signatures",
+  "q": {
+   "id": 46,
+   "t": "hashing-and-digital-signatures",
+   "d": 1,
+   "x": "A purchasing clerk receives a digitally signed email asking her to change a supplier's bank details. Her email client reports that the signature is not valid. What does this result indicate?",
+   "o": [
+    "The message was encrypted with the wrong recipient's public key",
+    "The message was changed or not signed with the sender's private key",
+    "The clerk's private key has expired and must be renewed",
+    "The message was read by someone else while it was in transit"
+   ],
+   "a": 1,
+   "e": "Verification uses the sender's public key to check a hash that the sender's private key signed, so a failure means the content changed after signing or the claimed sender did not sign it. A signature provides integrity and proof of origin, not confidentiality, so it cannot reveal whether someone else read the message in transit."
   }
  },
  {
@@ -1639,6 +1777,29 @@ export const QOTD_POOL: QotdEntry[] = [
   }
  },
  {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "Security Operations",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/",
+  "videoName": "Monitoring Data",
+  "q": {
+   "id": 151,
+   "t": "monitoring-data",
+   "d": 4,
+   "x": "A clinic wants to stop staff from copying files that contain patient record numbers to USB drives, while still letting them copy other files. Which solution meets this requirement?",
+   "o": [
+    "Endpoint DLP on each workstation",
+    "Network DLP at the internet gateway",
+    "Blocking all USB storage devices",
+    "Full disk encryption on each workstation"
+   ],
+   "a": 0,
+   "e": "Endpoint DLP runs on the device, where it can inspect files as they are written to removable media and block only those that match sensitive patterns. Network DLP at the internet gateway sees data that crosses the network, so it never inspects a file copied straight to a USB drive."
+  }
+ },
+ {
   "code": "200-301",
   "cert": "Cisco",
   "vendor": "cisco",
@@ -1892,6 +2053,29 @@ export const QOTD_POOL: QotdEntry[] = [
   }
  },
  {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "Security Operations",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/asset-management-sy0-701/",
+  "videoName": "Asset Management",
+  "q": {
+   "id": 156,
+   "t": "asset-management-d4",
+   "d": 4,
+   "x": "When employees leave a company, IT often cannot tell which laptops, phones, and hardware tokens each person was given, so some devices are never returned. Which practice would close this gap?",
+   "o": [
+    "Enumerating the components inside each device",
+    "Recording each asset's assignment to a named user",
+    "Sanitizing devices before they are reissued",
+    "Classifying assets by hardware type"
+   ],
+   "a": 1,
+   "e": "Assignment records which person holds each asset, so offboarding can produce an exact list of devices to collect and accountability is clear. Enumeration lists the parts inside a device, such as its CPU, memory, and drives; it does not record who the device was given to."
+  }
+ },
+ {
   "code": "200-301",
   "cert": "Cisco",
   "vendor": "cisco",
@@ -2142,6 +2326,29 @@ export const QOTD_POOL: QotdEntry[] = [
    ],
    "a": 1,
    "e": "The CIA triad consists of confidentiality, integrity, and availability. Non-repudiation is an important security property but is not one of the three triad goals."
+  }
+ },
+ {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "Program Management & Oversight",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/",
+  "videoName": "Security Policies",
+  "q": {
+   "id": 211,
+   "t": "security-policies",
+   "d": 5,
+   "x": "An employee installs cryptocurrency mining software on a company laptop and leaves it running overnight on the corporate network. Which policy most directly forbids this activity?",
+   "o": [
+    "Access control policy",
+    "Bring your own device policy",
+    "Acceptable use policy",
+    "Data disposal policy"
+   ],
+   "a": 2,
+   "e": "An acceptable use policy defines what employees may and may not do with company computers, networks, and other technology, and it gives the company grounds for discipline when it is broken. A bring your own device policy governs personally owned devices used for work, and this laptop belongs to the company."
   }
  },
  {
@@ -2428,6 +2635,29 @@ export const QOTD_POOL: QotdEntry[] = [
      "a": 3
     }
    ]
+  }
+ },
+ {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "Program Management & Oversight",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/",
+  "videoName": "Risk Analysis",
+  "q": {
+   "id": 217,
+   "t": "risk-analysis",
+   "d": 5,
+   "x": "Each entry in a company's risk register names one manager who is accountable for deciding how that risk is treated and for reporting its status at every review. What is this manager's role?",
+   "o": [
+    "Risk analyst",
+    "Risk owner",
+    "Change advisory board member",
+    "Data custodian"
+   ],
+   "a": 1,
+   "e": "A risk owner is the person accountable for a specific risk, including choosing its treatment and keeping its status current in the risk register. A risk analyst rates likelihood and impact and may recommend treatments, but the decision and the accountability for it belong to the owner."
   }
  },
  {
@@ -2758,6 +2988,29 @@ export const QOTD_POOL: QotdEntry[] = [
      "a": 3
     }
    ]
+  }
+ },
+ {
+  "code": "SY0-801",
+  "cert": "CompTIA",
+  "vendor": "comptia",
+  "kind": "mc",
+  "domain": "Program Management & Oversight",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/",
+  "videoName": "Penetration Tests",
+  "q": {
+   "id": 235,
+   "t": "penetration-tests",
+   "d": 5,
+   "x": "A client asks its penetration testers which of their reconnaissance activities might appear in the client's firewall and intrusion detection logs. Which activity is most likely to be recorded there?",
+   "o": [
+    "Reviewing old copies of the company website on an archive service",
+    "Reading the company's job postings on a recruiting website",
+    "Scanning the public servers to fingerprint their operating systems",
+    "Reading employee profiles on a professional networking site"
+   ],
+   "a": 2,
+   "e": "Fingerprinting sends packets directly to the client's systems, which makes it active reconnaissance that firewalls and intrusion detection systems can log. Reading employee profiles, job postings, and archived web pages is passive reconnaissance, which gathers information from third-party sources without touching the client's network."
   }
  },
  {

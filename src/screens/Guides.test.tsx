@@ -125,10 +125,22 @@ describe("static guide instructional content", () => {
       "5.0 Security Program Management and Oversight20%14%",
     ])
     expect(section).toContain('href="https://www.comptia.org/en-us/certifications/security/v8/"')
-    // Cert900 practices SY0-701 only; the page must not claim SY0-801 practice.
+    // Both versions have practice; the page names both and says what SY0-801 practice lacks.
+    expect(GUIDE_META.secplus.title).toContain("SY0-801")
     expect(GUIDE_META.secplus.title).toContain("SY0-701")
-    expect(GUIDE_META.secplus.title).not.toContain("801")
     expect(GUIDE_META.secplus.faq[0][0]).toBe("Should I take SY0-701 or SY0-801?")
+    expect(body).toContain("Cert900's SY0-801 practice does not yet cover every topic new in V8")
+    expect(body).toContain("Cert900's SY0-701 practice includes PBQs.")
+  })
+
+  it("links practice for both Security+ versions and explains the SY0-701 stand-in videos", () => {
+    const html = renderToStaticMarkup(<Guides.SecplusGuide />)
+    expect(html).toMatch(/href="\/exam\/sy0-801"[^>]*data-testid="guide-cta"/)
+    expect(html).toMatch(/href="\/exam\/sy0-701"[^>]*data-testid="guide-cta-701"/)
+    const v8 = decode(text(html.match(/<p[^>]*data-testid="secplus-v8-practice"[\s\S]*?<\/p>/)?.[0] ?? ""))
+    expect(v8).toContain(`${EXAM_META["sy0-801"].examMC} questions in ${EXAM_META["sy0-801"].examMinutes} minutes`)
+    expect(v8).toContain("link the matching SY0-701 video until the new one is published")
+    expect(GUIDE_EXAMS.secplus).toEqual(["sy0-801", "sy0-701"])
   })
 
   it("gives the A+ overview its own exam rules and samples, apart from the Core 1 and Core 2 pages", () => {

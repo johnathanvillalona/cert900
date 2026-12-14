@@ -822,12 +822,12 @@ function SecplusVersions() {
       <ul className="mt-2 flex list-disc flex-col gap-2 pl-5 leading-relaxed">
         <li>
           <span className="font-semibold">SY0-701</span> suits candidates who have already prepared for it and can test
-          before June 11, 2027. Cert900's practice questions and PBQs follow the SY0-701 objectives.
+          before June 11, 2027. Cert900's SY0-701 practice includes PBQs.
         </li>
         <li>
           <span className="font-semibold">SY0-801</span> suits candidates starting now, and it is the only English
-          version after June 11, 2027. SY0-701 practice still builds the shared foundation; review the official SY0-801
-          objectives for topics it does not cover, such as the AI-related risks CompTIA lists among the V8 skills.
+          version after June 11, 2027. Cert900's SY0-801 practice does not yet cover every topic new in V8, including
+          the AI-related skills, and has no PBQs yet. Review the official SY0-801 objectives for those topics.
         </li>
       </ul>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -841,43 +841,53 @@ function SecplusVersions() {
 
 export function SecplusGuide() {
   const meta = GUIDE_META.secplus
-  const sx = EXAM_META["sy0-701"]
+  const v8 = EXAM_META["sy0-801"]
+  const v7 = EXAM_META["sy0-701"]
   return (
     <GuideShell meta={meta}>
       <section className="flex flex-col gap-4">
         <p className="leading-relaxed">
-          CompTIA Security+ (SY0-701) is a widely recognized entry-level security certification. It covers general
-          security concepts, threats and mitigations, security architecture, security operations, and security program
-          management.
+          CompTIA Security+ is a widely recognized entry-level security certification. It covers general security
+          concepts, threats and attacks, security architecture, security operations, and security program management.
+          Cert900 has practice for both current versions: SY0-801 (V8) and SY0-701 (V7).
+        </p>
+        <p className="leading-relaxed" data-testid="secplus-v8-practice">
+          The SY0-801 timed practice exam has {v8.examMC} questions in {v8.examMinutes} minutes. Each topic links to
+          Professor Messer's free video. His SY0-801 course is still being released, so topics without an SY0-801
+          lesson link the matching SY0-701 video until the new one is published.
         </p>
         <p className="leading-relaxed">
-          The timed practice exam has {sx.examMC} questions and {sx.examPBQ} performance-based questions in{" "}
-          {sx.examMinutes} minutes. The PBQ lab includes hardening configuration panels, incident response ordering,
+          The SY0-701 timed practice exam has {v7.examMC} questions and {v7.examPBQ} performance-based questions in{" "}
+          {v7.examMinutes} minutes. Its PBQ lab includes hardening configuration panels, incident response ordering,
           and network diagrams; the{" "}
           <PbqLink anchor="security-plus">Security+ PBQ practice</PbqLink>{" "}
-          list shows every scenario. Each topic links to Professor Messer's free SY0-701 video.
+          list shows every scenario.
         </p>
-        <Cta label="Start practicing" examId="sy0-701" testid="guide-cta" />
+        <div className="flex flex-wrap gap-3">
+          <Cta label="Practice SY0-801" examId="sy0-801" testid="guide-cta" />
+          <Cta label="Practice SY0-701" examId="sy0-701" testid="guide-cta-701" />
+        </div>
       </section>
 
       <SecplusVersions />
 
       <section>
-        <h2 className="font-heading text-2xl font-semibold tracking-tight">What SY0-701 covers</h2>
-        <DomainTable examId="sy0-701" />
+        <h2 className="font-heading text-2xl font-semibold tracking-tight">What SY0-801 covers</h2>
+        <DomainTable examId="sy0-801" />
         <ExamFacts rows={[
           ["Number of questions", "Maximum of 90, multiple choice and performance-based"],
           ["Duration", "90 minutes"],
           ["Passing score", "750 (on a scale of 100-900)"],
-          ["Recommended experience", "Network+ and about two years of security-focused IT administration"],
+          ["Recommended experience", "SY0-801: two years of hands-on experience as a security administrator. SY0-701: Network+ and about two years of security-focused IT administration."],
         ]} />
       </section>
 
       <section className="flex flex-col gap-4">
         <h2 className="font-heading text-2xl font-semibold tracking-tight">Sample questions</h2>
+        <p className="leading-relaxed">These questions alternate between SY0-801 and SY0-701.</p>
         <Samples examIds={GUIDE_EXAMS.secplus} />
         
-        <Cta label="Practice more SY0-701 questions" examId="sy0-701" testid="guide-cta-2" />
+        <Cta label="Practice more SY0-801 questions" examId="sy0-801" testid="guide-cta-2" />
       </section>
     </GuideShell>
   )

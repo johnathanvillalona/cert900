@@ -82,10 +82,14 @@ describe("shared public guide sample selection", () => {
   it("never repeats a single-exam guide's question on a combined guide", () => {
     const combined = Object.entries(GUIDE_EXAMS).filter(([, ids]) => ids.length > 1)
     expect(combined.map(([key]) => key)).toContain("aplus")
+    // Only exams that also have their own single-exam guide can be repeated.
+    // Security+ has one guide for both versions, so its samples appear nowhere else.
+    const ownGuide = new Set(Object.values(GUIDE_EXAMS).filter((ids) => ids.length === 1).flat())
     for (const [key, ids] of combined) {
       const shown = new Set(selectGuideSamples(ids).map(({ examId, sample }) => `${examId}:${sample.id}`))
       expect(shown.size, key).toBe(SINGLE_EXAM_SAMPLES)
       for (const examId of ids) {
+        if (!ownGuide.has(examId)) continue
         // tools/gen-meta.mjs COMBINED_GUIDE_EXTRA must cover every exam on a combined guide.
         expect(GUIDE_SAMPLES[examId].length, `${key}: ${examId} has no extra samples`).toBeGreaterThan(SINGLE_EXAM_SAMPLES)
         for (const { sample } of selectGuideSamples([examId])) {

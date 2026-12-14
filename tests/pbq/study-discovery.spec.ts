@@ -5,12 +5,12 @@ import { settled } from './helpers'
 
 // Independent expectations: do not use the registry as its own navigation oracle.
 const guides: Record<string, GuideKey> = {
-  '220-1201': 'aplus1', '220-1202': 'aplus2', 'n10-009': 'nplus', 'sy0-701': 'secplus',
+  '220-1201': 'aplus1', '220-1202': 'aplus2', 'n10-009': 'nplus', 'sy0-701': 'secplus', 'sy0-801': 'secplus',
   'ccna-200-301': 'ccna', 'aif-c01': 'aif', 'clf-c02': 'clf', 'saa-c03': 'saa',
   'az-900': 'az900', 'sc-900': 'sc900', 'az-104': 'az104',
 }
 const references: Record<string, GuideKey[]> = {
-  '220-1201': ['cables'], '220-1202': [], 'n10-009': ['ports'], 'sy0-701': ['ports'],
+  '220-1201': ['cables'], '220-1202': [], 'n10-009': ['ports'], 'sy0-701': ['ports'], 'sy0-801': ['ports'],
   'ccna-200-301': ['ccnacli'], 'aif-c01': [], 'clf-c02': ['cloudsvc'], 'saa-c03': ['cloudsvc'],
   'az-900': ['cloudsvc'], 'sc-900': [], 'az-104': ['cloudsvc'],
 }
@@ -35,12 +35,12 @@ async function checkMenu(page: Page, id: string) {
 }
 
 for (const [path, practiceId] of [['/', 'exam-row'], ['/exams', 'exam-card']]) {
-  test(`${path}: all 11 cards expose Study Hub and unchanged Practice actions`, async ({ page }) => {
+  test(`${path}: all 12 cards expose Study Hub and unchanged Practice actions`, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', e => errors.push(e.message))
     for (const id of Object.keys(guides)) {
       await page.goto(path)
-      await expect(page.getByTestId('certification-entry')).toHaveCount(11)
+      await expect(page.getByTestId('certification-entry')).toHaveCount(12)
       const card = page.locator(`[data-testid="certification-entry"][data-exam-id="${id}"]`)
       const study = card.getByTestId('study-guide-action')
       await expect(study).toHaveAccessibleName(`${EXAM_META[id].code} Study Hub`)
@@ -148,7 +148,7 @@ for (const width of [320, 375, 390, 768, 1440]) {
     for (const theme of ['light']) {
       for (const path of ['/', '/exams']) {
         await page.goto(path)
-        await expect(page.getByTestId('certification-entry')).toHaveCount(11)
+        await expect(page.getByTestId('certification-entry')).toHaveCount(12)
         for (const card of await page.getByTestId('certification-entry').all()) {
           const study = card.getByTestId('study-guide-action')
           await study.focus()

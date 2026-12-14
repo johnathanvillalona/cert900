@@ -5,12 +5,12 @@ import { settled } from './helpers'
 
 // Independent resource oracle: a mistaken registry binding must fail the browser test.
 const guides: Record<string, GuideKey> = {
-  '220-1201': 'aplus1', '220-1202': 'aplus2', 'n10-009': 'nplus', 'sy0-701': 'secplus',
+  '220-1201': 'aplus1', '220-1202': 'aplus2', 'n10-009': 'nplus', 'sy0-701': 'secplus', 'sy0-801': 'secplus',
   'ccna-200-301': 'ccna', 'aif-c01': 'aif', 'clf-c02': 'clf', 'saa-c03': 'saa',
   'az-900': 'az900', 'sc-900': 'sc900', 'az-104': 'az104',
 }
 const references: Record<string, GuideKey[]> = {
-  '220-1201': ['cables'], '220-1202': [], 'n10-009': ['ports'], 'sy0-701': ['ports'],
+  '220-1201': ['cables'], '220-1202': [], 'n10-009': ['ports'], 'sy0-701': ['ports'], 'sy0-801': ['ports'],
   'ccna-200-301': ['ccnacli'], 'aif-c01': [], 'clf-c02': ['cloudsvc'], 'saa-c03': ['cloudsvc'],
   'az-900': ['cloudsvc'], 'sc-900': [], 'az-104': ['cloudsvc'],
 }
@@ -46,7 +46,7 @@ async function assertHub(page: Page, id: string) {
   await expect(page.locator('script[src*="adsbygoogle"], ins.adsbygoogle')).toHaveCount(0)
 }
 
-test('all 11 hubs cold-load, refresh, link natively to canonical guides and return without duplication', async ({ page }) => {
+test('all 12 hubs cold-load, refresh, link natively to canonical guides and return without duplication', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
   for (const [id, key] of Object.entries(guides)) {
@@ -96,7 +96,7 @@ test('all hub HTML, canonical URLs, sitemap and internal resource destinations a
     expect(xml.match(new RegExp(`<loc>https://cert900\\.com${path}</loc>`, 'g')), path).toHaveLength(1)
     for (const href of info.links) if (href.startsWith('/')) internal.add(href.split(/[?#]/, 1)[0])
   }
-  expect(descriptions.size).toBe(11)
+  expect(descriptions.size).toBe(12)
   for (const path of internal) expect((await request.get(path)).status(), path).toBe(200)
 })
 
@@ -120,7 +120,7 @@ test('topic videos remain exactly the existing domain mappings with safe externa
   }
 })
 
-test('all 11 hubs and guide backlinks remain usable without JavaScript', async ({ browser, baseURL }) => {
+test('all 12 hubs and guide backlinks remain usable without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
   try {
     await context.route('**/*', r => local(r.request().url()) ? r.continue() : r.abort())

@@ -26,14 +26,14 @@ export interface GuideMeta {
 const EXAM_GUIDE_META: Record<Exclude<GuideKey, InfoKey>, GuideMeta> = {
   secplus: {
     path: GUIDE_PATHS.secplus,
-    title: "Free CompTIA Security+ Practice Test (SY0-701) | Cert900",
+    title: "Free CompTIA Security+ Practice Test (SY0-801, SY0-701) | Cert900",
     description:
-      "Practice for CompTIA Security+ (SY0-701) with original questions, PBQs, and a timed 90-minute exam, and compare SY0-701 with the new SY0-801 before you book.",
-    h1: "Free CompTIA Security+ (SY0-701) practice test",
+      "Practice for CompTIA Security+ SY0-801 or SY0-701 with original questions, a timed 90-minute exam, and PBQs for SY0-701. Compare the versions before you book.",
+    h1: "Free CompTIA Security+ practice test (SY0-801 and SY0-701)",
     faq: [
       [
         "Should I take SY0-701 or SY0-801?",
-        "CompTIA recommends SY0-801, which launched on November 17, 2026. SY0-701 remains available until the English exam retires on June 11, 2027, so it still suits candidates who have prepared for it. Cert900's practice follows the SY0-701 objectives.",
+        "CompTIA recommends SY0-801, which launched on November 17, 2026. SY0-701 remains available until the English exam retires on June 11, 2027, so it still suits candidates who have prepared for it. Cert900 has practice questions for both versions.",
       ],
       [
         "How many questions are on the Security+ exam?",
@@ -41,11 +41,11 @@ const EXAM_GUIDE_META: Record<Exclude<GuideKey, InfoKey>, GuideMeta> = {
       ],
       [
         "Do I need Network+ before Security+?",
-        "No. CompTIA recommends Network+ and about two years of IT administration with a security focus. Security+ builds on networking fundamentals, so knowing ports, protocols, and topologies helps.",
+        "No. For SY0-801, CompTIA recommends two years of hands-on experience as a security administrator. For SY0-701, it recommends Network+ and about two years of IT administration with a security focus. Either way, knowing ports, protocols, and topologies helps.",
       ],
       [
-        "What does SY0-701 cover?",
-        "Five domains: General Security Concepts (12%), Threats, Vulnerabilities & Mitigations (22%), Security Architecture (18%), Security Operations (28%), and Security Program Management & Oversight (20%). Cert900 reports your accuracy for each domain.",
+        "What does SY0-801 cover?",
+        "Five domains: General Security Concepts (16%), Threats, Vulnerabilities, and Attacks (24%), Security Architecture (19%), Security Operations (27%), and Security Program Management and Oversight (14%). Cert900 reports your accuracy for each domain.",
       ],
       [
         "How long is the Security+ certification valid?",
@@ -357,7 +357,7 @@ const EXAM_GUIDE_EXAMS = {
   aplus1: ["220-1201"],
   aplus2: ["220-1202"],
   nplus: ["n10-009"],
-  secplus: ["sy0-701"],
+  secplus: ["sy0-801", "sy0-701"],
   pbq: [],
   ccna: ["ccna-200-301"],
   aif: ["aif-c01"],

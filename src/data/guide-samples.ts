@@ -580,6 +580,120 @@ export const GUIDE_SAMPLES: Record<string, GuideSample[]> = {
    "topic": "Intrusion Prevention"
   }
  ],
+ "sy0-801": [
+  {
+   "id": 3,
+   "x": "After users sign in to the company VPN, the VPN concentrator sends each session's start time, duration, and amount of data transferred to a central logging server. Which part of the AAA framework do these records support?",
+   "o": [
+    "Authentication",
+    "Accounting",
+    "Attestation",
+    "Authorization"
+   ],
+   "a": 1,
+   "e": "Accounting records what authenticated users did, such as session times and data volumes, for auditing, reporting, and billing. Authorization decides what a user is allowed to reach after signing in; it grants or denies access but does not record usage.",
+   "domain": "General Security Concepts",
+   "topic": "Authentication, Authorization, and Accounting"
+  },
+  {
+   "id": 13,
+   "x": "A security team subscribes to an automated service that delivers lists of known malicious IP addresses, domains, and file hashes, which its firewall and SIEM import several times a day. What is this service?",
+   "o": [
+    "A vulnerability scan",
+    "A threat feed",
+    "A penetration test",
+    "A CVSS score"
+   ],
+   "a": 1,
+   "e": "A threat feed is a continuously updated stream of indicators, such as malicious IP addresses, domains, and file hashes, that security tools can ingest automatically. A vulnerability scan looks for weaknesses in your own systems; it does not supply information about outside attackers.",
+   "domain": "Threats, Vulnerabilities & Attacks",
+   "topic": "Threat Intelligence"
+  },
+  {
+   "id": 99,
+   "x": "A retailer rewrites its photo-resizing feature as small functions that its cloud provider runs only when a customer uploads an image. The security team asks how this serverless design changes its own responsibilities. Which statement is most accurate?",
+   "o": [
+    "The provider becomes responsible for logic flaws in the function code",
+    "The team must now patch the operating system under each function",
+    "The provider runs the servers; the team secures the code and its permissions",
+    "The team must install endpoint protection inside each function instance"
+   ],
+   "a": 2,
+   "e": "In a serverless model the provider runs and patches the servers and operating systems, so the customer's security work shifts to the function code, its configuration and the permissions it is granted. The provider does not take on flaws in the customer's own code, so an injection bug in a function remains the retailer's to find and fix.",
+   "domain": "Security Architecture",
+   "topic": "Cloud Infrastructures"
+  },
+  {
+   "id": 143,
+   "x": "A sales manager's laptop, which holds customer contracts, is stolen from a car while powered off. The thief removes the drive and connects it to another computer. Which hardening measure, applied in advance, would keep the contracts unreadable?",
+   "o": [
+    "A host-based firewall",
+    "Current operating system patches",
+    "Full disk encryption",
+    "Removal of unneeded applications"
+   ],
+   "a": 2,
+   "e": "Full disk encryption protects every file on the drive at rest, so a drive moved to another computer cannot be read without the key. A host-based firewall filters network traffic to a running system; it does nothing for a drive that has been removed and read offline.",
+   "domain": "Security Operations",
+   "topic": "Hardening Techniques"
+  },
+  {
+   "id": 209,
+   "x": "When an employee leaves, the help desk follows a document that lists, in order, how to disable the person's accounts, recover the laptop and badge, and hand the mailbox over to the manager. What type of artifact is this document?",
+   "o": [
+    "A policy",
+    "A guideline",
+    "A standard",
+    "A procedure"
+   ],
+   "a": 3,
+   "e": "A procedure gives ordered, step-by-step instructions for completing a specific task, so every technician handles a departure the same way. A policy states what the organization requires and why, but it does not walk staff through each action in sequence.",
+   "domain": "Program Management & Oversight",
+   "topic": "Security Procedures"
+  },
+  {
+   "id": 6,
+   "x": "Before approving a firewall rule change, the change advisory board asks which business units depend on the affected traffic and what would happen to them if the change caused an outage. Which part of the change process answers these questions?",
+   "o": [
+    "Maintenance window",
+    "Version control",
+    "Backout planning",
+    "Impact analysis"
+   ],
+   "a": 3,
+   "e": "Impact analysis identifies who and what a change affects and what happens if it fails, and the board uses it to approve or reject the request. Backout planning describes how to undo the change; it does not identify who depends on the affected service.",
+   "domain": "General Security Concepts",
+   "topic": "Change Management"
+  },
+  {
+   "id": 17,
+   "x": "Shortly before leaving for a job at a competitor, an employee copies the company's customer list to a personal cloud storage account. Which threat actor carried out this act?",
+   "o": [
+    "Accidental threat actor",
+    "Hacktivist",
+    "Competitor",
+    "Insider"
+   ],
+   "a": 3,
+   "e": "An insider is someone with legitimate access who misuses it, as this employee did with data they were trusted to handle. The competitor may benefit from the list, but the employee took it, and the copy was deliberate, so this is not an accidental threat actor.",
+   "domain": "Threats, Vulnerabilities & Attacks",
+   "topic": "Threat Actors"
+  },
+  {
+   "id": 104,
+   "x": "A company consolidates twelve physical servers, each with its own operating system, onto one hypervisor host as twelve virtual machines. Which security task still applies to each of the twelve systems after the move?",
+   "o": [
+    "Replacing endpoint protection with hypervisor snapshots",
+    "Patching only the hypervisor, which updates every guest",
+    "Patching and hardening each guest operating system",
+    "Relying on the hypervisor in place of host-based firewalls"
+   ],
+   "a": 2,
+   "e": "Each virtual machine runs its own guest operating system, so every guest still needs its own patches, hardening and endpoint controls in addition to a secured hypervisor. Patching only the hypervisor protects the virtualization layer but leaves the vulnerabilities in each guest operating system untouched.",
+   "domain": "Security Architecture",
+   "topic": "Other Infrastructure Concepts"
+  }
+ ],
  "ccna-200-301": [
   {
    "id": 1,

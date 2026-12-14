@@ -13,7 +13,7 @@ export interface StudyResource {
 }
 
 const primaryGuides: Readonly<Record<string, GuideKey>> = {
-  "220-1201": "aplus1", "220-1202": "aplus2", "n10-009": "nplus", "sy0-701": "secplus",
+  "220-1201": "aplus1", "220-1202": "aplus2", "n10-009": "nplus", "sy0-701": "secplus", "sy0-801": "secplus",
   "ccna-200-301": "ccna", "aif-c01": "aif", "clf-c02": "clf", "saa-c03": "saa",
   "az-900": "az900", "sc-900": "sc900", "az-104": "az104",
 }
@@ -25,7 +25,7 @@ export const STUDY_RESOURCES: readonly StudyResource[] = Object.freeze(([
   { id: "guide:aplus", kind: "guide", page: "aplus", examIds: ["220-1201", "220-1202"] },
   // The current PBQ overview explicitly covers these three exams.
   { id: "guide:pbq", kind: "guide", page: "pbq", examIds: ["220-1201", "220-1202", "n10-009"] },
-  { id: "reference:ports", kind: "reference", page: "ports", examIds: ["n10-009", "sy0-701"] },
+  { id: "reference:ports", kind: "reference", page: "ports", examIds: ["n10-009", "sy0-701", "sy0-801"] },
   { id: "reference:ccnacli", kind: "reference", page: "ccnacli", examIds: ["ccna-200-301"] },
   { id: "reference:cables", kind: "reference", page: "cables", examIds: ["220-1201"] },
   { id: "reference:cloudsvc", kind: "reference", page: "cloudsvc", examIds: ["clf-c02", "saa-c03", "az-900", "az-104"] },

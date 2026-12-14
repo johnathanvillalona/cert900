@@ -7,6 +7,7 @@ import { primaryGuideForExam, relatedGuidesForExam, resolveStudyResource, studyH
 import { StaticContentShell } from "@/components/StaticContentShell"
 import { AIF_LESSONS } from "@/data/guide-lessons"
 import { AZ900_LESSONS } from "@/data/az900-lessons"
+import { standInLabel, standInNote } from "@/lib/video-stand-in"
 
 const linkStyle = "flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
 
@@ -38,6 +39,7 @@ export function StudyHub({ examId }: { examId: string }) {
   const domains = Object.entries(exam.domains)
   const icon = "size-5 shrink-0"
   const lessons = examId === "aif-c01" ? AIF_LESSONS : examId === "az-900" ? AZ900_LESSONS : []
+  const standIns = standInNote(exam.videos, exam.code)
   return <StaticContentShell>
     <main id="main" data-testid="study-hub" data-exam-id={examId} className="guide-prose min-w-0">
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -77,7 +79,7 @@ export function StudyHub({ examId }: { examId: string }) {
 
       <section id="domains" aria-labelledby="domains-title" className="mt-10 scroll-mt-4">
         <h2 id="domains-title" className="font-heading text-2xl font-semibold tracking-tight">Study by exam domain</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">Expand a domain for its existing topic video links. Percentages show Cert900's configured practice allocation. Published exam weight ranges may differ; these figures do not measure your progress. Videos open on an external site in a new tab; some topics share a lesson or course chapter.</p>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">Expand a domain for its existing topic video links. Percentages show Cert900's configured practice allocation. Published exam weight ranges may differ; these figures do not measure your progress. Videos open on an external site in a new tab; some topics share a lesson or course chapter.{standIns && ` ${standIns}`}</p>
         <div className="mt-5 flex flex-col gap-3">
           {domains.map(([key, label]) => {
             const topics = Object.entries(exam.videos).filter(([, video]) => video.d === Number(key))
@@ -91,7 +93,7 @@ export function StudyHub({ examId }: { examId: string }) {
                 <a href={video.u} data-testid="hub-video" target="_blank" rel="noopener noreferrer"
                   className="flex min-h-16 h-full items-start gap-3 rounded-md border px-3 py-3 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2">
                   <Play className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-                  <span className="min-w-0 flex-1"><span className="block break-words text-sm font-medium">{video.n}</span><span className="mt-1 block text-sm text-muted-foreground">{videoProvider(video.u)} · External video<span className="sr-only">, opens in a new tab</span></span></span>
+                  <span className="min-w-0 flex-1"><span className="block break-words text-sm font-medium">{video.n}</span><span className="mt-1 block text-sm text-muted-foreground">{videoProvider(video.u)} · {standInLabel(video) ?? "External video"}<span className="sr-only">, opens in a new tab</span></span></span>
                   <ExternalLink className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                 </a>
               </li>)}</ul>

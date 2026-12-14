@@ -91,9 +91,10 @@ export function ExamEmblem({ examId, className }: { examId: string; className?: 
         </svg>
       )
 
-    // Security+ — shield with a keyhole. Kept distinct from pbq-art's plain
-    // `shield` glyph by the keyhole and the flatter shoulder line.
+    // Security+ (both versions) — shield with a keyhole. Kept distinct from
+    // pbq-art's plain `shield` glyph by the keyhole and the flatter shoulder line.
     case "sy0-701":
+    case "sy0-801":
       return (
         <svg viewBox="0 0 24 24" className={cls} aria-hidden>
           <path {...stroke} fill={body} d="M12 3l7 2.5v6c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5v-6z" />

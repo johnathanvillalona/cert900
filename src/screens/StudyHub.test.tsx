@@ -36,8 +36,8 @@ describe("static certification Study Hubs", () => {
     }
   })
   it("provides unique metadata and no guessed resources for unknown exams", () => {
-    expect(new Set(EXAM_IDS.map(id => studyHubForExam(id)!.title)).size).toBe(11)
-    expect(new Set(EXAM_IDS.map(id => studyHubForExam(id)!.description)).size).toBe(11)
+    expect(new Set(EXAM_IDS.map(id => studyHubForExam(id)!.title)).size).toBe(12)
+    expect(new Set(EXAM_IDS.map(id => studyHubForExam(id)!.description)).size).toBe(12)
     for (const id of ["unknown", "__proto__", "../../privacy"]) {
       expect(studyHubForExam(id)).toBeNull()
       expect(relatedGuidesForExam(id)).toEqual([])
@@ -46,7 +46,7 @@ describe("static certification Study Hubs", () => {
   })
   it("links multi-exam guides and references only to their registered hubs", () => {
     expect(studyHubsForPage("aplus").map(hub => hub.examId)).toEqual(["220-1201", "220-1202"])
-    expect(studyHubsForPage("ports").map(hub => hub.examId)).toEqual(["n10-009", "sy0-701"])
+    expect(studyHubsForPage("ports").map(hub => hub.examId)).toEqual(["n10-009", "sy0-701", "sy0-801"])
     expect(studyHubsForPage("cloudsvc").map(hub => hub.examId)).toEqual(["clf-c02", "saa-c03", "az-900", "az-104"])
     expect(studyHubsForPage("method")).toEqual([])
     expect(studyHubsForPage("aplus1")[0].path).not.toBe(GUIDE_PATHS.aplus1)

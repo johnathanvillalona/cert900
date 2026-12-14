@@ -50,7 +50,7 @@ describe("route table", () => {
 describe("static study hub paths", () => {
   it("covers each supported certification once and preserves canonical guide paths", () => {
     expect(STUDY_PATHS).toEqual(EXAM_IDS.map(id => `/study/${id}`))
-    expect(STUDY_PATHS).toHaveLength(11)
+    expect(STUDY_PATHS).toHaveLength(12)
     expect(new Set(STUDY_PATHS).size).toBe(EXAM_IDS.length)
     for (const id of EXAM_IDS) {
       const path = studyPath(id)

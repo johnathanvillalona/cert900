@@ -5,6 +5,12 @@ export interface Video {
   u: string
   /** domain number (1-based) */
   d: number
+  /**
+   * Stand-in: the exam code this video was made for, when it covers a topic
+   * whose lesson for this exam is not published yet (SY0-801 topics linking
+   * an SY0-701 video). Shown next to the link; absent for regular videos.
+   */
+  s?: string
 }
 
 export interface Question {

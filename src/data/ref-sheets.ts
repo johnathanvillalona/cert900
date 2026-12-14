@@ -18,7 +18,7 @@ export interface RefSheet {
 
 export const REF_SHEETS: Record<"ports" | "ccnacli" | "cables" | "cloudsvc", RefSheet> = {
  "ports": {
-  "intro": "Both CompTIA Network+ (N10-009) and CompTIA Security+ (SY0-701) expect instant recall of common ports: the number, the transport, and which secure service replaces which insecure one. Drill the main table until the port number alone triggers the service name, then spend your remaining time on the secure/insecure pairs and the handful of lookalike ports the exams use as distractors. Transports shown are the ones the exams grade; several services are registered for both TCP and UDP.",
+  "intro": "CompTIA Network+ (N10-009) and CompTIA Security+ (SY0-701 and SY0-801) both expect instant recall of common ports: the number, the transport, and which secure service replaces which insecure one. Drill the main table until the port number alone triggers the service name, then spend your remaining time on the secure/insecure pairs and the handful of lookalike ports the exams use as distractors. Transports shown are the ones the exams grade; several services are registered for both TCP and UDP.",
   "sections": [
    {
     "heading": "Ports to know cold",

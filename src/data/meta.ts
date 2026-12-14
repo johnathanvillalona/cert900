@@ -1807,6 +1807,687 @@ export const EXAM_META: Record<string, ExamMeta> = {
   "questionCount": 433,
   "pbqCount": 16
  },
+ "sy0-801": {
+  "id": "sy0-801",
+  "vendor": "comptia",
+  "scale": {
+   "max": 900,
+   "pass": 750
+  },
+  "cert": "CompTIA",
+  "name": "Security+",
+  "code": "SY0-801",
+  "blurb": "Security concepts, threats and attacks, architecture, operations, and program management. The newest version, which CompTIA recommends.",
+  "domains": {
+   "1": "General Security Concepts",
+   "2": "Threats, Vulnerabilities & Attacks",
+   "3": "Security Architecture",
+   "4": "Security Operations",
+   "5": "Program Management & Oversight"
+  },
+  "examSplit": {
+   "1": 0.16,
+   "2": 0.24,
+   "3": 0.19,
+   "4": 0.27,
+   "5": 0.14
+  },
+  "examMC": 64,
+  "examPBQ": 0,
+  "examMinutes": 90,
+  "videos": {
+   "defense-in-depth": {
+    "n": "Defense in Depth",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/defense-in-depth-sy0-801/",
+    "d": 1
+   },
+   "the-cia-triad": {
+    "n": "The CIA Triad",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/the-cia-triad-sy0-801/",
+    "d": 1
+   },
+   "authentication-authorization-and-accounting": {
+    "n": "Authentication, Authorization, and Accounting",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/authentication-authorization-and-accounting-sy0-801/",
+    "d": 1
+   },
+   "non-repudiation": {
+    "n": "Non-repudiation",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/non-repudiation-sy0-801/",
+    "d": 1
+   },
+   "zero-trust": {
+    "n": "Zero Trust",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/zero-trust-sy0-801/",
+    "d": 1
+   },
+   "security-controls": {
+    "n": "Security Controls",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/security-controls-sy0-801/",
+    "d": 1
+   },
+   "change-management": {
+    "n": "Change Management",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/change-management-sy0-801/",
+    "d": 1
+   },
+   "technical-change-management": {
+    "n": "Technical Change Management",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/technical-change-management-sy0-801/",
+    "d": 1
+   },
+   "public-key-infrastructure": {
+    "n": "Public Key Infrastructure",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/public-key-infrastructure-sy0-801/",
+    "d": 1
+   },
+   "certificates": {
+    "n": "Certificates",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/certificates-sy0-801/",
+    "d": 1
+   },
+   "encrypting-data": {
+    "n": "Encrypting Data",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/encrypting-data-sy0-801/",
+    "d": 1
+   },
+   "key-exchange": {
+    "n": "Key Exchange",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/key-exchange-sy0-801/",
+    "d": 1
+   },
+   "hashing-and-digital-signatures": {
+    "n": "Hashing and Digital Signatures",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
+    "d": 1
+   },
+   "obfuscation": {
+    "n": "Obfuscation",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/obfuscation-sy0-801/",
+    "d": 1
+   },
+   "threat-intelligence": {
+    "n": "Threat Intelligence",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/threat-intelligence-sy0-801/",
+    "d": 2
+   },
+   "analyzing-vulnerabilities": {
+    "n": "Analyzing Vulnerabilities",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/analyzing-vulnerabilities-sy0-801/",
+    "d": 2
+   },
+   "threat-actors": {
+    "n": "Threat Actors",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/threat-actors-sy0-801/",
+    "d": 2
+   },
+   "advanced-persistent-threats": {
+    "n": "Advanced Persistent Threats",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/advanced-persistent-threats-sy0-801/",
+    "d": 2
+   },
+   "message-threat-vectors": {
+    "n": "Message Threat Vectors",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/message-threat-vectors-sy0-801/",
+    "d": 2
+   },
+   "image-threat-vectors": {
+    "n": "Image Threat Vectors",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/image-threat-vectors-sy0-801/",
+    "d": 2
+   },
+   "attachment-threat-vectors": {
+    "n": "Attachment Threat Vectors",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/attachment-threat-vectors-sy0-801/",
+    "d": 2
+   },
+   "hardware-vulnerabilities": {
+    "n": "Hardware Vulnerabilities",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardware-vulnerabilities-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "operating-system-vulnerabilities": {
+    "n": "Operating System Vulnerabilities",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/operating-system-vulnerabilities-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "misconfiguration-vulnerabilities": {
+    "n": "Misconfiguration Vulnerabilities",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/misconfiguration-vulnerabilities-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "race-conditions": {
+    "n": "Race Conditions",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/race-conditions-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "malicious-updates": {
+    "n": "Malicious Updates",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/malicious-updates-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "cryptographic-attacks": {
+    "n": "Cryptographic Attacks",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cryptographic-attacks-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "identity-and-access-management-d2": {
+    "n": "Identity and Access Management",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "common-threat-vectors": {
+    "n": "Common Threat Vectors",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/common-threat-vectors-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "securing-wireless-and-mobile-d2": {
+    "n": "Securing Wireless and Mobile",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/securing-wireless-and-mobile-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "viruses-and-worms": {
+    "n": "Viruses and Worms",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/viruses-and-worms-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "other-malware-types": {
+    "n": "Other Malware Types",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-malware-types-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "an-overview-of-malware": {
+    "n": "An Overview of Malware",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/an-overview-of-malware-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "physical-attacks": {
+    "n": "Physical Attacks",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/physical-attacks-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "on-path-attacks": {
+    "n": "On-path Attacks",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/on-path-attacks-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "dns-attacks": {
+    "n": "DNS Attacks",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/dns-attacks-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "phishing": {
+    "n": "Phishing",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "impersonation-d2": {
+    "n": "Impersonation",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "indicators-of-compromise": {
+    "n": "Indicators of Compromise",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/indicators-of-compromise-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "application-attacks": {
+    "n": "Application Attacks",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-attacks-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "password-attacks": {
+    "n": "Password Attacks",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-attacks-sy0-701/",
+    "d": 2,
+    "s": "SY0-701"
+   },
+   "cloud-infrastructures": {
+    "n": "Cloud Infrastructures",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "network-infrastructure-concepts": {
+    "n": "Network Infrastructure Concepts",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-infrastructure-concepts-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "other-infrastructure-concepts": {
+    "n": "Other Infrastructure Concepts",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "states-of-data": {
+    "n": "States of Data",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/states-of-data-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "infrastructure-considerations": {
+    "n": "Infrastructure Considerations",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/infrastructure-considerations-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "secure-infrastructures": {
+    "n": "Secure Infrastructures",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "firewall-types-d3": {
+    "n": "Firewall Types",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewall-types-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "network-appliances": {
+    "n": "Network Appliances",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-appliances-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "intrusion-prevention": {
+    "n": "Intrusion Prevention",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/intrusion-prevention-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "port-security": {
+    "n": "Port Security",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/port-security-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "secure-communication": {
+    "n": "Secure Communication",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "secure-protocols": {
+    "n": "Secure Protocols",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-protocols-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "access-controls-d3": {
+    "n": "Access Controls",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/access-controls-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "data-types-and-classifications": {
+    "n": "Data Types and Classifications",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "protecting-data": {
+    "n": "Protecting Data",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "obfuscation-d3": {
+    "n": "Obfuscation",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/obfuscation-sy0-801/",
+    "d": 3
+   },
+   "hashing-and-digital-signatures-d3": {
+    "n": "Hashing and Digital Signatures",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
+    "d": 3
+   },
+   "data-roles-and-responsibilities": {
+    "n": "Data Roles and Responsibilities",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-roles-and-responsibilities-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "resiliency": {
+    "n": "Resiliency",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "backups": {
+    "n": "Backups",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "recovery-testing": {
+    "n": "Recovery Testing",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/recovery-testing-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "power-resiliency": {
+    "n": "Power Resiliency",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/power-resiliency-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "business-impact-analysis-d3": {
+    "n": "Business Impact Analysis",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "capacity-planning": {
+    "n": "Capacity Planning",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/capacity-planning-sy0-701/",
+    "d": 3,
+    "s": "SY0-701"
+   },
+   "hardening-techniques": {
+    "n": "Hardening Techniques",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-techniques-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "mitigation-techniques": {
+    "n": "Mitigation Techniques",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mitigation-techniques-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "segmentation-and-access-control": {
+    "n": "Segmentation and Access Control",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/segmentation-and-access-control-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "deception-and-disruption": {
+    "n": "Deception and Disruption",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/deception-and-disruption-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "endpoint-security": {
+    "n": "Endpoint Security",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "wireless-security-settings": {
+    "n": "Wireless Security Settings",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/wireless-security-settings-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "monitoring-data": {
+    "n": "Monitoring Data",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "web-filtering": {
+    "n": "Web Filtering",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/web-filtering-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "email-security": {
+    "n": "Email Security",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/email-security-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "firewall-types-d4": {
+    "n": "Firewall Types",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewall-types-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "asset-management-d4": {
+    "n": "Asset Management",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/asset-management-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "vulnerability-scanning": {
+    "n": "Vulnerability Scanning",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-scanning-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "analyzing-vulnerabilities-d4": {
+    "n": "Analyzing Vulnerabilities",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/analyzing-vulnerabilities-sy0-801/",
+    "d": 4
+   },
+   "penetration-testing-d4": {
+    "n": "Penetration Testing",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-testing-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "vulnerability-remediation": {
+    "n": "Vulnerability Remediation",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "security-monitoring": {
+    "n": "Security Monitoring",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-monitoring-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "security-tools": {
+    "n": "Security Tools",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "log-data": {
+    "n": "Log Data",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "identity-and-access-management-d4": {
+    "n": "Identity and Access Management",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "access-controls-d4": {
+    "n": "Access Controls",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/access-controls-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "multifactor-authentication": {
+    "n": "Multifactor Authentication",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "password-security": {
+    "n": "Password Security",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-security-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "scripting-and-automation": {
+    "n": "Scripting and Automation",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/scripting-and-automation-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "incident-response": {
+    "n": "Incident Response",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "incident-planning": {
+    "n": "Incident Planning",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "digital-forensics": {
+    "n": "Digital Forensics",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/",
+    "d": 4,
+    "s": "SY0-701"
+   },
+   "security-standards": {
+    "n": "Security Standards",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-standards-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "security-procedures": {
+    "n": "Security Procedures",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-procedures-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "security-policies": {
+    "n": "Security Policies",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "penetration-testing-d5": {
+    "n": "Penetration Testing",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-testing-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "securing-wireless-and-mobile-d5": {
+    "n": "Securing Wireless and Mobile",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/securing-wireless-and-mobile-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "asset-management-d5": {
+    "n": "Asset Management",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/asset-management-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "risk-analysis": {
+    "n": "Risk Analysis",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "risk-management-strategies": {
+    "n": "Risk Management Strategies",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-strategies-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "business-impact-analysis-d5": {
+    "n": "Business Impact Analysis",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "risk-management": {
+    "n": "Risk Management",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "third-party-risk-assessment": {
+    "n": "Third-party Risk Assessment",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "agreement-types": {
+    "n": "Agreement Types",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/agreement-types-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "compliance": {
+    "n": "Compliance",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/compliance-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "privacy": {
+    "n": "Privacy",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "security-considerations": {
+    "n": "Security Considerations",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-considerations-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "penetration-tests": {
+    "n": "Penetration Tests",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "audits-and-assessments": {
+    "n": "Audits and Assessments",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "gap-analysis": {
+    "n": "Gap Analysis",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/gap-analysis-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "security-awareness": {
+    "n": "Security Awareness",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "user-training": {
+    "n": "User Training",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/user-training-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   },
+   "impersonation-d5": {
+    "n": "Impersonation",
+    "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/",
+    "d": 5,
+    "s": "SY0-701"
+   }
+  },
+  "questionCount": 243,
+  "pbqCount": 0
+ },
  "ccna-200-301": {
   "id": "ccna-200-301",
   "vendor": "cisco",
@@ -4278,4 +4959,4 @@ export const EXAM_META: Record<string, ExamMeta> = {
 }
 
 /** Display order: grouped by vendor (see vendors.ts VENDOR_ORDER). */
-export const EXAM_ORDER: string[] = ["220-1201","220-1202","n10-009","sy0-701","ccna-200-301","aif-c01","clf-c02","saa-c03","az-900","sc-900","az-104"]
+export const EXAM_ORDER: string[] = ["220-1201","220-1202","n10-009","sy0-701","sy0-801","ccna-200-301","aif-c01","clf-c02","saa-c03","az-900","sc-900","az-104"]

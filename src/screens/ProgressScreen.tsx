@@ -9,6 +9,7 @@ import { AccuracyTrendChart, DomainAccuracyChart, ExamScoreChart } from "@/compo
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { VideoLink } from "@/components/VideoLink"
+import { standInLabel } from "@/lib/video-stand-in"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
@@ -205,6 +206,9 @@ export function ProgressScreen({ exam, onHome }: { exam: ExamDef; onHome: () => 
                         ))}
                       </span>
                       <span className="mt-1.5 block text-xs font-medium leading-tight">{exam.videos[t].n}</span>
+                      {standInLabel(exam.videos[t]) && (
+                        <span className="text-muted-foreground block text-[10px]">{standInLabel(exam.videos[t])}</span>
+                      )}
                       <span className="text-muted-foreground block font-mono text-[10px]">
                         {s.t ? `${Math.round((s.c / s.t) * 100)}% · ${s.t} tries` : "not attempted"}
                       </span>
