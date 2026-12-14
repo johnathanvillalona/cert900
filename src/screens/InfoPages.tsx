@@ -236,10 +236,11 @@ export function OrderPage() {
           </li>
           <li>
             <a href={GUIDE_PATHS.secplus} className="font-semibold text-brand underline-offset-4 hover:underline">
-              Security+ ({e("sy0-701").code})
+              Security+ ({e("sy0-801").code} or {e("sy0-701").code})
             </a>{" "}
             is the baseline security certification and meets the US DoD 8140 baseline for many roles. It
-            builds on networking, which is why it follows Network+.
+            builds on networking, which is why it follows Network+. {e("sy0-801").code} is the newest
+            version. The English {e("sy0-701").code} exam remains available until June 11, 2027.
           </li>
         </ol>
       </section>

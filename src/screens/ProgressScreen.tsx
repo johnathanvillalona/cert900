@@ -97,13 +97,13 @@ export function ProgressScreen({ exam, onHome }: { exam: ExamDef; onHome: () => 
             </p>
             <p className="text-muted-foreground mt-1 text-sm">
               estimated scaled score, pass line {exam.scale.pass}. Based on{" "}
-              <span className="font-mono tabular-nums">{ready.answers}</span> answers covering{" "}
+              <span className="font-mono tabular-nums">{ready.answers}</span> {ready.answers === 1 ? "answer" : "answers"} covering{" "}
               <span className="font-mono tabular-nums">{Math.round(ready.coverage * 100)}%</span> of the exam weight.
             </p>
           </>
         ) : (
           <p className="text-muted-foreground mt-2 text-sm">
-            <span className="font-mono tabular-nums">{ready.answers}</span> answers so far, covering{" "}
+            <span className="font-mono tabular-nums">{ready.answers}</span> {ready.answers === 1 ? "answer" : "answers"} so far, covering{" "}
             <span className="font-mono tabular-nums">{Math.round(ready.coverage * 100)}%</span> of the exam weight.
           </p>
         )}

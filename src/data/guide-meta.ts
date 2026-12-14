@@ -449,6 +449,10 @@ const INFO_META: Record<InfoKey, GuideMeta> = {
         "It is the cheapest way to find out whether the vocabulary is there. Cloud Practitioner and AZ-900 are inexpensive, do not expire, and cover the terminology the associate exams assume. If you already administer that cloud daily, going straight to the associate exam is reasonable.",
       ],
       [
+        "Should I take Security+ SY0-801 or SY0-701?",
+        "SY0-801 for most candidates. It is the newest version and the one CompTIA recommends. SY0-701 suits candidates who have already prepared for it and can test before the English exam retires on June 11, 2027.",
+      ],
+      [
         "Does Security+ expire?",
         "CompTIA certifications are valid for three years and renew through continuing education or a higher certification. Microsoft fundamentals certifications such as AZ-900 and SC-900 do not expire; role-based ones such as AZ-104 renew annually through a free online assessment.",
       ],
@@ -482,7 +486,7 @@ const INFO_META: Record<InfoKey, GuideMeta> = {
     path: GUIDE_PATHS.ports,
     title: "Common Network Ports & Protocols Cheat Sheet | Cert900",
     description:
-      "Every port CompTIA Network+ (N10-009) and Security+ (SY0-701) expect you to know cold: the number, TCP or UDP, what the service does, and the secure replacement for each insecure protocol. With the lookalike ports the exams use as traps.",
+      "Every port CompTIA Network+ (N10-009) and Security+ (SY0-801 and SY0-701) expect you to know cold: the number, TCP or UDP, what the service does, and the secure replacement for each insecure protocol. With the lookalike ports the exams use as traps.",
     h1: "Common network ports and protocols",
     faq: REF_SHEETS.ports.faq,
   },
