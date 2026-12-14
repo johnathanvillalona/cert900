@@ -44,8 +44,9 @@ describe("POST /api/count", () => {
     expect(res.status).toBe(204)
     expect(calls).toHaveLength(1)
     expect(calls[0].sql).toContain("INSERT INTO daily_counts")
-    expect(calls[0].sql).toContain("ON CONFLICT (day, event, key) DO UPDATE SET count = count + 1 WHERE count < ?4")
-    expect(calls[0].args).toEqual(["2026-12-14", "quiz_start", "sy0-701:exam", COUNT_LIMITS.perRowDaily])
+    expect(calls[0].sql).toContain("ON CONFLICT (day, event, key) DO UPDATE SET count = MIN(count + ?5, ?4) WHERE count < ?4")
+    // A browser count always adds exactly one; only Worker callers pass a larger n.
+    expect(calls[0].args).toEqual(["2026-12-14", "quiz_start", "sy0-701:exam", COUNT_LIMITS.perRowDaily, 1])
     const stored = JSON.stringify(calls[0].args)
     for (const secret of ["203.0.113.9", "test-agent", "abc"]) expect(stored).not.toContain(secret)
   })

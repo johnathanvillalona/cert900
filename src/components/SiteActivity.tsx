@@ -16,12 +16,15 @@ export const ACTIVITY_COLUMNS: { event: CountEvent; label: string }[] = [
   { event: "assistant_open", label: "Assistant opened" },
   { event: "partner_click", label: "Partner clicks" },
   { event: "newsletter_signup", label: "Newsletter signups" },
+  { event: "reminder_optin", label: "Reminders turned on" },
+  { event: "reminder_sent", label: "Reminders sent" },
 ]
 
 const SOURCE_LABELS: Record<string, string> = { launcher: "Robot button", hint: "One-time hint", question: "Ask about this question" }
 const PARTNER_LABELS: Record<string, string> = { measureup: "MeasureUp", tutorialsdojo: "Tutorials Dojo", pearson: "Pearson", amazon: "Amazon" }
 const SURFACE_LABELS: Record<string, string> = { guide: "guide page", results: "results" }
 const NEWSLETTER_LABELS: Record<string, string> = { landing: "Home page question", results: "Results", guide: "Guide page" }
+const REMINDER_LABELS: Record<string, string> = { plan: "Exam plan", plans: "Plans page", weekly: "Weekly email" }
 
 /** A readable name for a counter key, for example "SY0-701 practice" or "MeasureUp, guide page". */
 export function keyLabel(event: string, key: string): string {
@@ -30,6 +33,7 @@ export function keyLabel(event: string, key: string): string {
   if (event === "assistant_open") return SOURCE_LABELS[a] ?? a
   if (event === "partner_click") return `${PARTNER_LABELS[a] ?? a}, ${SURFACE_LABELS[b] ?? b}`
   if (event === "newsletter_signup") return NEWSLETTER_LABELS[a] ?? a
+  if (event === "reminder_optin" || event === "reminder_sent") return REMINDER_LABELS[a] ?? a
   return key
 }
 

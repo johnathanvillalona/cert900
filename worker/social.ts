@@ -1,4 +1,4 @@
-// Cron-driven marketing automation: daily question-of-the-day posts to X and
+// Cron-driven marketing automation: a daily question-of-the-day post to
 // Bluesky, a weekly read-only Reddit opportunity scan into D1, and a weekly
 // IndexNow ping. All platform credentials are optional secrets; anything
 // unconfigured is skipped with a log line so one platform never blocks another.

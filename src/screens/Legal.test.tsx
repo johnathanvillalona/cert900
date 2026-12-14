@@ -66,9 +66,19 @@ describe("rendered legal pages", () => {
     expect(text).toContain("after you confirm your subscription")
     expect(text).toContain("subscription record remains to honor that choice")
     expect(text).toContain("When email features are enabled")
-    expect(text).toContain("verification, password-reset, and newsletter messages")
+    expect(text).toContain("verification, password-reset, newsletter, and study plan reminder messages")
     expect(text).toContain("sent through Resend or Cloudflare")
     expect(text).toContain("email addresses and message contents")
+  })
+
+  it("discloses what weekly plan reminders store and that turning them off or deleting the account removes it", () => {
+    const text = visibleText(renderToStaticMarkup(<Privacy />))
+    expect(text).toContain("Study plan reminders: if you turn on weekly reminders while signed in")
+    expect(text).toContain("a random token for the turn-off link")
+    expect(text).toContain("built from your account email address and the study plan and practice progress synced to your account")
+    expect(text).toContain("deletes this record")
+    expect(text).toContain("account, synced progress, and reminder settings from the application database")
+    expect(visibleText(renderToStaticMarkup(<DeleteAccount />))).toContain("Weekly study plan reminder settings, which stops any further reminders.")
   })
 
   it("describes authentication storage by purpose rather than promising a fixed cookie count", () => {

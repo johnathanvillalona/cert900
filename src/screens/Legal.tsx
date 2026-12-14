@@ -120,7 +120,8 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
         <p className="mt-2">
           You can use everything here without an account, and in that case your practice progress
           stays on your device. With an account, we store your profile and synced progress so you
-          can study across devices. Newsletter signup is optional and separate from an account.{" "}
+          can study across devices, and you can choose to get weekly study plan reminders.
+          Newsletter signup is optional and separate from an account.{" "}
           {advertising.summary}
         </p>
       </section>
@@ -155,6 +156,14 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
             token, and an IP-address hash for abuse prevention. The daily question emails start
             after you confirm your subscription. The unsubscribe link stops future newsletter
             emails; the subscription record remains to honor that choice.
+          </li>
+          <li>
+            <b className="text-foreground">Study plan reminders:</b> if you turn on weekly reminders
+            while signed in, we store that choice, when you made it, when the last reminder was sent,
+            and a random token for the turn-off link. Each reminder is built from your account email
+            address and the study plan and practice progress synced to your account. Turning
+            reminders off, on the study plan page or with the link in any reminder, deletes this
+            record.
           </li>
         </ul>
       </section>
@@ -216,7 +225,7 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
           {" "}or, in our iOS app,{" "}
           <a className="text-brand underline underline-offset-2" href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple</a>
           . Their privacy policies apply to those interactions. When email features are enabled,
-          verification, password-reset, and newsletter messages are sent through Resend or
+          verification, password-reset, newsletter, and study plan reminder messages are sent through Resend or
           Cloudflare's email service, depending on the configured transport. The delivery provider
           processes recipients' email addresses and message contents. See{" "}
           <a className="text-brand underline underline-offset-2" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend's privacy policy</a>
@@ -253,7 +262,7 @@ export function Privacy({ policy = ADVERTISING }: { policy?: AdvertisingPolicy }
         <h2>Deleting your data</h2>
         <p className="mt-2">
           Open the account menu and choose Delete account. A successful deletion removes your
-          account and synced progress from the application database. Provider-managed backups and
+          account, synced progress, and reminder settings from the application database. Provider-managed backups and
           logs have separate retention controls. Progress stored locally is removed by clearing
           that browser's site data, or, in the app, with Erase progress on this device.
           Full instructions, including the mobile app and what to do if you cannot sign in, are on
@@ -318,6 +327,7 @@ export function DeleteAccount() {
           <li>Your account profile and stored sign-in credentials.</li>
           <li>Practice progress synced to the application database, including scores, exam history, and review progress.</li>
           <li>Server-side sign-in sessions associated with your account.</li>
+          <li>Weekly study plan reminder settings, which stops any further reminders.</li>
         </ul>
         <p className="mt-2">
           The application has no account-restore feature. Provider-managed backups and operational

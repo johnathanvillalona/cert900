@@ -3,6 +3,7 @@ import { Plus } from "lucide-react"
 import { EXAM_ORDER } from "@/data/meta"
 import { Button } from "@/components/ui/button"
 import { PlanCard } from "@/components/PlanCard"
+import { PlanReminder } from "@/components/PlanReminder"
 import { useProgress } from "@/hooks/useProgress"
 import { activePlans } from "@/lib/plan"
 import { PlanWizard } from "@/screens/PlanWizard"
@@ -53,6 +54,7 @@ export function Plans({ onOpenPlan, onFinish, onCancel }: {
           New study plan
         </Button>
       </div>
+      <PlanReminder from="plans" />
 
       <div className="mt-6 flex flex-col gap-3">
         {plans.map((id, i) => (

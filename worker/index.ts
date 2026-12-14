@@ -1,6 +1,7 @@
 import { createAuth, type Env } from "./auth"
 import { dailySocialPost, todaysQuestion, weeklyRedditScan, weeklyIndexNow } from "./social"
-import { dailyNewsletter, handleConfirm, handleSubscribe, handleUnsubscribe } from "./newsletter"
+import { DAILY_CAP, dailyNewsletter, handleConfirm, handleSubscribe, handleUnsubscribe } from "./newsletter"
+import { handleReminders, handleRemindersOff, planReminders } from "./reminders"
 import { mailEnabled } from "./mail"
 import { handleChat } from "./chat"
 import { countsSince, handleCount } from "./counts"
@@ -70,7 +71,11 @@ async function handleProgress(req: Request, env: Env): Promise<Response> {
   }
 
   if (req.method === "DELETE") {
-    await env.DB.prepare("DELETE FROM progress WHERE user_id = ?").bind(userId).run()
+    // Reminders read this progress, so clearing synced data turns them off too.
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM progress WHERE user_id = ?").bind(userId),
+      env.DB.prepare("DELETE FROM plan_reminders WHERE user_id = ?").bind(userId),
+    ])
     return json({ ok: true })
   }
 
@@ -386,13 +391,19 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (url.pathname === "/api/newsletter/unsubscribe") {
     return handleUnsubscribe(req, env)
   }
+  if (url.pathname === "/api/plan-reminders") {
+    return handleReminders(req, env)
+  }
+  if (url.pathname === "/api/plan-reminders/off") {
+    return handleRemindersOff(req, env)
+  }
   // Which optional auth methods this deploy actually offers, so the clients can
   // render the right buttons instead of showing a form that would 400. Cached
   // briefly: it only changes on deploy.
   if (url.pathname === "/api/config") {
     // Both ride on the same flag: no transport means no confirmation mail, and
     // a signup form that silently drops addresses is worse than no form.
-    const res = json({ emailAuth: mailEnabled(env), newsletter: mailEnabled(env) })
+    const res = json({ emailAuth: mailEnabled(env), newsletter: mailEnabled(env), reminders: mailEnabled(env) })
     res.headers.set("cache-control", "public, max-age=300")
     return res
   }
@@ -454,16 +465,24 @@ export default {
     return withSecurityHeaders(await route(req, env), new URL(req.url).pathname, env)
   },
 
-  // Marketing automation. "30 14 * * *" = daily question-of-the-day post;
+  // Daily "30 14 * * *": question-of-the-day post, newsletter, then plan reminders;
   // "0 15 * * 1" = Monday lead scan + IndexNow ping.
   async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     if (controller.cron === "30 14 * * *") {
       // One feed read, two destinations. allSettled so a dead social token
       // never costs the mailing list its send, or the other way round.
+      // Plan reminders run after the newsletter because both draw on one daily
+      // mail allowance (worker/reminders.ts MAIL_DAILY_BUDGET). If the
+      // newsletter step failed, assume it used its whole cap.
       ctx.waitUntil(
-        todaysQuestion(env).then((q) =>
-          Promise.allSettled([dailySocialPost(env, q), dailyNewsletter(env, q)]),
-        ),
+        todaysQuestion(env)
+          .catch(() => null)
+          .then(async (q) => {
+            const [, newsletter] = await Promise.allSettled([dailySocialPost(env, q), dailyNewsletter(env, q)])
+            await planReminders(env, newsletter.status === "fulfilled" ? newsletter.value : DAILY_CAP).catch((e) =>
+              console.log(`reminders: failed: ${String(e).slice(0, 200)}`),
+            )
+          }),
       )
     } else {
       ctx.waitUntil(Promise.allSettled([weeklyRedditScan(env), weeklyIndexNow()]))

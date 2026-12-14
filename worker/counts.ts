@@ -45,16 +45,18 @@ export async function handleCount(req: Request, env: Pick<Env, "DB" | "BETTER_AU
 }
 
 /**
- * Adds one to today's row. Also used directly by Worker code that counts its own
- * events (newsletter signups), which never pass through POST /api/count.
+ * Adds `n` (default one) to today's row. Also used directly by Worker code that
+ * counts its own events (newsletter signups, plan reminders), which never pass
+ * through POST /api/count.
  */
-export async function addCount(env: Pick<Env, "DB">, event: CountEvent, key: string, now = Date.now()): Promise<void> {
+export async function addCount(env: Pick<Env, "DB">, event: CountEvent, key: string, now = Date.now(), n = 1): Promise<void> {
+  const add = Math.max(1, Math.floor(n))
   try {
     await env.DB.prepare(
-      `INSERT INTO daily_counts (day, event, key, count) VALUES (?1, ?2, ?3, 1)
-       ON CONFLICT (day, event, key) DO UPDATE SET count = count + 1 WHERE count < ?4`,
+      `INSERT INTO daily_counts (day, event, key, count) VALUES (?1, ?2, ?3, MIN(?5, ?4))
+       ON CONFLICT (day, event, key) DO UPDATE SET count = MIN(count + ?5, ?4) WHERE count < ?4`,
     )
-      .bind(utcDay(now), event, key, COUNT_LIMITS.perRowDaily)
+      .bind(utcDay(now), event, key, COUNT_LIMITS.perRowDaily, add)
       .run()
   } catch {
     // Table not migrated yet, or D1 unavailable: the count is lost, the page is not.

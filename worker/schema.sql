@@ -117,6 +117,24 @@ CREATE TABLE IF NOT EXISTS "subscribers" (
 CREATE INDEX IF NOT EXISTS "subscribers_token_idx" ON "subscribers" ("token");
 CREATE INDEX IF NOT EXISTS "subscribers_confirmed_idx" ON "subscribers" ("confirmed_at");
 
+-- Weekly study plan reminders (worker/reminders.ts). Opt-in from the plan
+-- screen, signed-in accounts with a verified email only. A row exists only
+-- while reminders are on: turning them off, from the app or from the link in
+-- any reminder, deletes it, and deleting the account cascades. The token is
+-- the turn-off link, so the link works without a session. Nothing else is
+-- stored: the address comes from "user" and the plan from "progress" at send
+-- time.
+--
+-- MIGRATION: run this statement against remote D1 BEFORE the worker that
+-- reads it deploys:
+--   npx wrangler d1 execute comptia-trainer --remote --command "CREATE TABLE IF NOT EXISTS plan_reminders (user_id text NOT NULL PRIMARY KEY REFERENCES user (id) ON DELETE CASCADE, token text NOT NULL UNIQUE, enabled_at integer NOT NULL, last_sent_at integer)"
+CREATE TABLE IF NOT EXISTS "plan_reminders" (
+  "user_id" text NOT NULL PRIMARY KEY REFERENCES "user" ("id") ON DELETE CASCADE,
+  "token" text NOT NULL UNIQUE,
+  "enabled_at" integer NOT NULL,
+  "last_sent_at" integer
+);
+
 -- Weekly Reddit scanner output: threads asking about practice tests/PBQs.
 -- Read: npx wrangler d1 execute comptia-trainer --remote \
 --   --command "SELECT subreddit, title, url FROM leads ORDER BY created_at DESC LIMIT 20"

@@ -1,5 +1,5 @@
-import type { ExamDef, ExamTopics } from "@/data/types"
-import type { ExamProgress, ProgressAll, SessionRecord } from "./progress"
+import type { ExamDef, ExamTopics } from "../data/types"
+import type { ExamProgress, ProgressAll, SessionRecord } from "./progress-model"
 import { domainNumbers, scaledScore } from "./engine"
 
 /** All sessions across every exam, for cross-exam streaks. */

@@ -1,8 +1,8 @@
 import type { ScenarioRuntime, SimulationAnswer } from "../simulations/core/contracts"
 import { hasSimulationKind } from "../simulations/core/transition"
 import { simulationBlank, simulationScore } from "../simulations/core/grading"
-import type { ExamDef, ExamTopics, PBQ, Question } from "@/data/types"
-import type { ExamProgress } from "./progress"
+import type { ExamDef, ExamTopics, PBQ, Question } from "../data/types"
+import type { ExamProgress } from "./progress-model"
 
 export type Rng = () => number
 

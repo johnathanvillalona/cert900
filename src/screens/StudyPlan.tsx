@@ -4,6 +4,7 @@ import { buildPlan, planExam } from "@/lib/plan"
 import { countdownCopy, dayNumber } from "@/lib/progress"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { PlanReminder } from "@/components/PlanReminder"
 import { ArrowLeft, CalendarDays, Target } from "lucide-react"
 
 /**
@@ -52,6 +53,13 @@ export function StudyPlan({ exam, onBack, onDrillDomain, onFullExam }: {
           ~{plan.weeklyQ} questions/week over {plan.weeks} {plan.weeks === 1 ? "week" : "weeks"}
         </span>
       </Card>
+      <PlanReminder
+        from="plan"
+        // A reminder needs a plan on record; opening this page alone does not make one.
+        onEnable={() => {
+          if (!p.examDate && !p.planStartedOn) store.startPlan(exam.id, null)
+        }}
+      />
 
       <section className="mt-8">
         <h2 className="font-heading text-xl font-semibold tracking-tight">Where the time should go</h2>

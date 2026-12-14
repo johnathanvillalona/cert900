@@ -134,9 +134,9 @@ React 19 + Vite 7 + TypeScript + Tailwind v4 + shadcn (radix-vega style), deploy
 as a **Cloudflare Worker with static assets**: `worker/index.ts` serves `/api/*`
 (Better Auth at `/api/auth/*`, progress sync at `/api/progress`, anonymous
 question reports at `/api/report`, the study assistant at `/api/chat`, owner-only triage at `/api/admin/*`,
-newsletter at `/api/newsletter/*`) and falls through to `dist/` assets (SPA
-mode). D1 (`comptia-trainer`) stores auth + synced progress + reports +
-subscribers.
+newsletter at `/api/newsletter/*`, weekly plan reminders at `/api/plan-reminders`)
+and falls through to `dist/` assets (SPA mode). D1 (`comptia-trainer`) stores
+auth + synced progress + reports + subscribers + plan reminder opt-ins.
 Every response gets security headers (HSTS 1y incl. subdomains, nosniff,
 X-Frame DENY, Referrer-Policy, Permissions-Policy; CSP on HTML only -
 allows self + inline scripts + static.cloudflareinsights.com; update CSP if
@@ -437,7 +437,18 @@ beginners with short explanations, useful visuals and optional technical depth.
   hour (anti-mailbomb). `DAILY_CAP = 90` because Resend free is 3,000/mo and
   100/day; the cap logs when it bites. Cron reads the feed once and hands it to
   both `dailySocialPost` and `dailyNewsletter`. Capture renders under the QOTD
-  card **after** it is answered, gated on `/api/config` → `newsletter`.
+  card **after** it is answered, on Results, and as a no-JS form on every exam
+  guide, gated on `/api/config` → `newsletter`. The footer postal address is
+  the `NEWSLETTER_POSTAL_ADDRESS` secret, never committed.
+- **Plan reminders** (`worker/reminders.ts`): opt-in switch on `/plan` and
+  `/exam/:id/plan` for signed-in, verified accounts. A `plan_reminders` row
+  exists only while on (off = DELETE; account deletion cascades; clearing
+  synced progress deletes it too). The daily cron runs them after the
+  newsletter: each account is due 6.5 days after its last reminder, and the
+  newsletter and reminders share `MAIL_DAILY_BUDGET = 95`, so overflow waits a
+  day instead of breaking Resend's 100/day. The email is built at send time
+  from synced progress with the same `buildPlan` as the plan screen, which is
+  why `src/lib/progress-model.ts` (types + day math, no DOM) exists.
 - **`X_*` posting is dead**: the API returns `402 credits depleted` (free tier
   can no longer post). Bluesky works. `allSettled` hid this.
 - **Do not run `/__scheduled` locally** unless you mean it: `.dev.vars` carries

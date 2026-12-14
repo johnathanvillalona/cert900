@@ -1,6 +1,6 @@
-import type { ExamDef, ExamTopics } from "@/data/types"
-import type { ExamProgress, ProgressAll } from "./progress"
-import { dateToDay } from "./progress"
+import type { ExamDef, ExamTopics } from "../data/types"
+import type { ExamProgress, ProgressAll } from "./progress-model"
+import { dateToDay } from "./progress-model"
 import { domainAccuracy } from "./stats"
 
 /**

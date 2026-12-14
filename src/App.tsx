@@ -186,9 +186,10 @@ export default function App() {
   }, [screen, examId])
 
   /**
-   * Newsletter confirm and unsubscribe are plain links in an email, so they hit
-   * the worker and bounce back here with ?nl=. Report the outcome, then strip
-   * the param so a refresh or a shared URL does not repeat the message.
+   * Newsletter confirm and unsubscribe, and the plan reminder turn-off link,
+   * are plain links in an email, so they hit the worker and bounce back here
+   * with ?nl=. Report the outcome, then strip the param so a refresh or a
+   * shared URL does not repeat the message.
    */
   useEffect(() => {
     const nl = new URLSearchParams(window.location.search).get("nl")
@@ -196,6 +197,7 @@ export default function App() {
     const said: Record<string, string> = {
       confirmed: "You are on the list. First question lands tomorrow morning.",
       unsubscribed: "Unsubscribed. No more emails.",
+      "reminders-off": "Weekly plan reminders are off.",
       badlink: "That link has expired or was already used.",
     }
     if (said[nl]) toast(said[nl])

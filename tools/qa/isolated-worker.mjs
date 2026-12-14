@@ -193,9 +193,9 @@ if (process.argv[2] !== '--isolated-child') {
     record('advertising runtime off: config disabled and uncached, pilot guide served without advertising hosts or inventory');
     result = await req('/api/config');
     assert.equal(result.response.status, 200);
-    assert.deepEqual(result.data, { emailAuth: false, newsletter: false });
+    assert.deepEqual(result.data, { emailAuth: false, newsletter: false, reminders: false });
     assert.equal(result.response.headers.get('cache-control'), 'public, max-age=300');
-    record('/api/config reports email/newsletter integrations disabled');
+    record('/api/config reports email, newsletter and reminder integrations disabled');
     result = await req('/api/security-smoke-unknown');
     assert.equal(result.response.status, 404);
     assert.deepEqual(result.data, { error: 'not found' });

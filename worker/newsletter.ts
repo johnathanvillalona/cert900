@@ -1,5 +1,5 @@
 // Question-of-the-day email list: signup, double opt-in, one-click unsubscribe,
-// and the daily send off the same cron that posts to X and Bluesky.
+// and the daily send off the same cron that posts to Bluesky.
 //
 // Why this exists at all: the site already generates a question a day, already
 // writes dist/qotd-feed.json, and already has a working mail transport. The list
@@ -20,7 +20,7 @@ const SITE = "https://cert900.com"
  * is hit visibly, in a log line, rather than as silently dropped subscribers.
  * Raise it after moving to a paid plan ($20/mo for 50,000).
  */
-const DAILY_CAP = 90
+export const DAILY_CAP = 90
 
 /**
  * Postal address printed at the foot of the daily email, read from the
@@ -276,15 +276,15 @@ export function composeNewsletter(
   return { subject, html, text }
 }
 
-/** Sends today's question to every confirmed subscriber. */
-export async function dailyNewsletter(env: Env, q: FeedEntry | null): Promise<void> {
+/** Sends today's question to every confirmed subscriber. Returns how many emails went out, for the shared daily mail budget. */
+export async function dailyNewsletter(env: Env, q: FeedEntry | null): Promise<number> {
   if (!mailEnabled(env)) {
     console.log("newsletter: skipped (no mail transport configured)")
-    return
+    return 0
   }
   if (!q) {
     console.log("newsletter: no feed entry")
-    return
+    return 0
   }
 
   const rows = await env.DB.prepare(
@@ -298,7 +298,7 @@ export async function dailyNewsletter(env: Env, q: FeedEntry | null): Promise<vo
   const all = rows.results
   if (all.length === 0) {
     console.log("newsletter: no confirmed subscribers")
-    return
+    return 0
   }
   // Never truncate silently. Oldest-first ordering at least makes the cut
   // stable rather than arbitrary.
@@ -328,4 +328,5 @@ export async function dailyNewsletter(env: Env, q: FeedEntry | null): Promise<vo
 
   const { sent, failed } = await sendBatch(env, messages)
   console.log(`newsletter: ${sent} sent, ${failed} failed, of ${all.length} confirmed`)
+  return sent
 }
