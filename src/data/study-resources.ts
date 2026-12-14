@@ -29,6 +29,8 @@ export const STUDY_RESOURCES: readonly StudyResource[] = Object.freeze(([
   { id: "reference:ccnacli", kind: "reference", page: "ccnacli", examIds: ["ccna-200-301"] },
   { id: "reference:cables", kind: "reference", page: "cables", examIds: ["220-1201"] },
   { id: "reference:cloudsvc", kind: "reference", page: "cloudsvc", examIds: ["clf-c02", "saa-c03", "az-900", "az-104"] },
+  { id: "reference:subnet", kind: "reference", page: "subnet", examIds: ["220-1201", "n10-009", "ccna-200-301"] },
+  { id: "reference:secacronyms", kind: "reference", page: "secacronyms", examIds: ["sy0-701", "sy0-801"] },
 ] satisfies StudyResource[]).map(resource => Object.freeze({ ...resource, examIds: Object.freeze(resource.examIds) })))
 
 /** Fail a build on invalid authoring rather than publish a misleading Study link. */

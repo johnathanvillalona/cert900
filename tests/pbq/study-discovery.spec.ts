@@ -10,8 +10,8 @@ const guides: Record<string, GuideKey> = {
   'az-900': 'az900', 'sc-900': 'sc900', 'az-104': 'az104',
 }
 const references: Record<string, GuideKey[]> = {
-  '220-1201': ['cables'], '220-1202': [], 'n10-009': ['ports'], 'sy0-701': ['ports'], 'sy0-801': ['ports'],
-  'ccna-200-301': ['ccnacli'], 'aif-c01': [], 'clf-c02': ['cloudsvc'], 'saa-c03': ['cloudsvc'],
+  '220-1201': ['cables', 'subnet'], '220-1202': [], 'n10-009': ['ports', 'subnet'], 'sy0-701': ['ports', 'secacronyms'], 'sy0-801': ['ports', 'secacronyms'],
+  'ccna-200-301': ['ccnacli', 'subnet'], 'aif-c01': [], 'clf-c02': ['cloudsvc'], 'saa-c03': ['cloudsvc'],
   'az-900': ['cloudsvc'], 'sc-900': [], 'az-104': ['cloudsvc'],
 }
 
@@ -202,7 +202,7 @@ test('320px touch follows Study Hub without starting practice and preserves cons
     await page.goBack()
     await page.locator('[data-testid="certification-entry"][data-exam-id="220-1201"]').getByTestId('exam-row').tap()
     await checkMenu(page, '220-1201')
-    await page.getByTestId('study-reference').tap()
+    await page.getByTestId('study-reference').first().tap()
     await expect(page).toHaveURL(new RegExp(`${GUIDE_PATHS.cables}$`))
     await expect(page.getByRole('heading', { name: 'Prepare for the exam', exact: true })).toHaveCount(0)
     expect(google).toEqual([])

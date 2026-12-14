@@ -379,7 +379,7 @@ const EXAM_GUIDE_EXAMS = {
  * doorway pages restating the guides.
  */
 
-type InfoKey = "hub" | "scores" | "order" | "method" | "ports" | "ccnacli" | "cables" | "cloudsvc"
+type InfoKey = "hub" | "scores" | "order" | "method" | "ports" | "ccnacli" | "cables" | "cloudsvc" | "subnet" | "secacronyms"
 
 const INFO_META: Record<InfoKey, GuideMeta> = {
   hub: {
@@ -514,6 +514,22 @@ const INFO_META: Record<InfoKey, GuideMeta> = {
     h1: "AWS and Azure services, side by side",
     faq: REF_SHEETS.cloudsvc.faq,
   },
+  subnet: {
+    path: GUIDE_PATHS.subnet,
+    title: "Subnetting Cheat Sheet: CIDR, Masks & Host Counts | Cert900",
+    description:
+      "Every IPv4 prefix from /8 to /32 with its subnet mask, wildcard mask, and usable hosts, plus block sizes for fast subnetting and the IPv4 and IPv6 ranges Network+ and CCNA test.",
+    h1: "Subnetting cheat sheet",
+    faq: REF_SHEETS.subnet.faq,
+  },
+  secacronyms: {
+    path: GUIDE_PATHS.secacronyms,
+    title: "Security+ Acronyms Cheat Sheet (SY0-801, SY0-701) | Cert900",
+    description:
+      "Common Security+ acronyms grouped by topic, with what each stands for and the detail that sets it apart from look-alikes. Covers SY0-801 and SY0-701 terms.",
+    h1: "Security+ acronyms by topic",
+    faq: REF_SHEETS.secacronyms.faq,
+  },
 }
 
 /** Every guide and informational page, keyed exactly like GUIDE_PATHS. */
@@ -530,6 +546,8 @@ export const GUIDE_EXAMS: Record<GuideKey, string[]> = {
   ccnacli: [],
   cables: [],
   cloudsvc: [],
+  subnet: [],
+  secacronyms: [],
 }
 
 /**

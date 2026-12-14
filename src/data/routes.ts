@@ -40,6 +40,8 @@ export const GUIDE_PATHS = {
   ccnacli: "/ccna-cli-commands",
   cables: "/a-plus-cables-and-connectors",
   cloudsvc: "/aws-azure-service-comparison",
+  subnet: "/subnetting-cheat-sheet",
+  secacronyms: "/security-plus-acronyms",
 } as const
 
 export type GuideKey = keyof typeof GUIDE_PATHS
@@ -67,6 +69,8 @@ export const GUIDE_LABELS: Record<GuideKey, string> = {
   ccnacli: "CCNA CLI commands",
   cables: "Cables & connectors",
   cloudsvc: "AWS vs Azure services",
+  subnet: "Subnetting cheat sheet",
+  secacronyms: "Security+ acronyms",
 }
 
 export const GUIDE_KEYS = Object.keys(GUIDE_PATHS) as GuideKey[]

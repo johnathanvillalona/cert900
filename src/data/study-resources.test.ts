@@ -10,8 +10,8 @@ const expected: Record<string, GuideKey> = {
   "az-900": "az900", "sc-900": "sc900", "az-104": "az104",
 }
 const references: Record<string, readonly string[]> = {
-  "220-1201": ["cables"], "220-1202": [], "n10-009": ["ports"], "sy0-701": ["ports"], "sy0-801": ["ports"],
-  "ccna-200-301": ["ccnacli"], "aif-c01": [], "clf-c02": ["cloudsvc"], "saa-c03": ["cloudsvc"],
+  "220-1201": ["cables", "subnet"], "220-1202": [], "n10-009": ["ports", "subnet"], "sy0-701": ["ports", "secacronyms"], "sy0-801": ["ports", "secacronyms"],
+  "ccna-200-301": ["ccnacli", "subnet"], "aif-c01": [], "clf-c02": ["cloudsvc"], "saa-c03": ["cloudsvc"],
   "az-900": ["cloudsvc"], "sc-900": [], "az-104": ["cloudsvc"],
 }
 

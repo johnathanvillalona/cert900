@@ -7,7 +7,7 @@ import { resolve } from "node:path"
 import * as React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { AifGuide, APlusGuide, APlusCore1Guide, APlusCore2Guide, Az900Guide, ClfGuide, NPlusGuide, PbqGuide, SecplusGuide, Sc900Guide, CcnaGuide, Az104Guide, SaaGuide} from "../src/screens/Guides"
-import { HubPage, ScoresPage, OrderPage, MethodPage, PortsPage, CcnaCliPage, CablesPage, CloudSvcPage } from "../src/screens/InfoPages"
+import { HubPage, ScoresPage, OrderPage, MethodPage, PortsPage, CcnaCliPage, CablesPage, CloudSvcPage, SubnetPage, SecAcronymsPage } from "../src/screens/InfoPages"
 import { StudyHub } from "../src/screens/StudyHub"
 import { GUIDE_EXAMS, GUIDE_META, type GuideMeta } from "../src/data/guide-meta"
 import { studyHubForExam } from "../src/data/study-resources"
@@ -345,6 +345,8 @@ const pages: [GuideKey, GuideMeta, React.ReactElement][] = [
   ["ccnacli", GUIDE_META.ccnacli, <CcnaCliPage />],
   ["cables", GUIDE_META.cables, <CablesPage />],
   ["cloudsvc", GUIDE_META.cloudsvc, <CloudSvcPage />],
+  ["subnet", GUIDE_META.subnet, <SubnetPage />],
+  ["secacronyms", GUIDE_META.secacronyms, <SecAcronymsPage />],
 ]
 
 for (const [key, meta, el] of pages) {

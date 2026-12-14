@@ -492,3 +492,19 @@ export function CloudSvcPage() {
     </GuideShell>
   )
 }
+
+export function SubnetPage() {
+  return (
+    <GuideShell meta={GUIDE_META.subnet}>
+      <RefSheetBody sheetKey="subnet" ctaLabel="Practice Network+ questions" ctaExam="n10-009" testid="subnet-cta" />
+    </GuideShell>
+  )
+}
+
+export function SecAcronymsPage() {
+  return (
+    <GuideShell meta={GUIDE_META.secacronyms}>
+      <RefSheetBody sheetKey="secacronyms" ctaLabel="Practice Security+ questions" ctaExam="sy0-801" testid="secacronyms-cta" />
+    </GuideShell>
+  )
+}

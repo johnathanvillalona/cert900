@@ -1,6 +1,8 @@
-// Reference-sheet content, authored 2026-08 by SME agents and adversarially
-// fact-checked (ports sheet formally verified; the other three row-by-row
-// reviewed at integration). Rendered by the RefSheet pages in InfoPages.tsx;
+// Reference-sheet content. The first four sheets were authored 2026-08 and
+// adversarially fact-checked (ports sheet formally verified; the other three
+// row-by-row reviewed at integration). The subnetting and Security+ acronym
+// sheets were added 2026-12 and checked by an independent review pass; the
+// CIDR table is generated, not typed. Rendered by the RefSheet pages in InfoPages.tsx;
 // meta/FAQ for each page lives in guide-meta.ts and reads the faq here.
 
 export interface RefSheetSection {
@@ -16,7 +18,7 @@ export interface RefSheet {
   faq: [string, string][]
 }
 
-export const REF_SHEETS: Record<"ports" | "ccnacli" | "cables" | "cloudsvc", RefSheet> = {
+export const REF_SHEETS: Record<"ports" | "ccnacli" | "cables" | "cloudsvc" | "subnet" | "secacronyms", RefSheet> = {
  "ports": {
   "intro": "CompTIA Network+ (N10-009) and CompTIA Security+ (SY0-701 and SY0-801) both expect instant recall of common ports: the number, the transport, and which secure service replaces which insecure one. Drill the main table until the port number alone triggers the service name, then spend your remaining time on the secure/insecure pairs and the handful of lookalike ports the exams use as distractors. Transports shown are the ones the exams grade; several services are registered for both TCP and UDP.",
   "sections": [
@@ -865,7 +867,7 @@ export const REF_SHEETS: Record<"ports" | "ccnacli" | "cables" | "cloudsvc", Ref
   ]
  },
  "cloudsvc": {
-  "intro": "AWS and Azure sell the same building blocks under different names, and the AWS Certified Cloud Practitioner (CLF-C02), AWS Certified Solutions Architect - Associate (SAA-C03), Microsoft Azure Fundamentals (AZ-900), and Microsoft Azure Administrator (AZ-104) exams each expect their own vendor's names cold. This sheet pairs the services those exams actually test, using names current as of 2026 (Microsoft Entra ID, not Azure AD; Azure Front Door, not the retiring classic CDN). The pairs are functional equivalents, not identical products; the notes flag where the analogy breaks.",
+  "intro": "AWS and Azure sell the same building blocks under different names, and the AWS Certified Cloud Practitioner (CLF-C02), AWS Certified Solutions Architect - Associate (SAA-C03), Microsoft Azure Fundamentals (AZ-900), and Microsoft Azure Administrator (AZ-104) exams each expect their own vendor's names cold. This sheet pairs the services those exams test, using names current as of 2026 (Microsoft Entra ID, not Azure AD; Azure Front Door, not the retiring classic CDN). The pairs are functional equivalents, not identical products; the notes flag where the analogy breaks.",
   "sections": [
    {
     "heading": "Compute",
@@ -1094,6 +1096,1134 @@ export const REF_SHEETS: Record<"ports" | "ccnacli" | "cables" | "cloudsvc", Ref
    [
     "Is Azure Cache for Redis being retired?",
     "Yes. Microsoft has named Azure Managed Redis as the successor; the Basic, Standard, and Premium tiers of Azure Cache for Redis retire on September 30, 2028, and the Enterprise tiers on March 31, 2027. The 2026 exams still reference Azure Cache for Redis, so know both names."
+   ]
+  ]
+ },
+ "subnet": {
+  "intro": "CompTIA Network+ (N10-009) and Cisco CCNA (200-301) expect you to subnet IPv4 networks by hand: convert a prefix to a mask, count usable hosts, and find the network and broadcast address for a given host. CompTIA A+ Core 1 (220-1201) expects you to recognize private and APIPA addresses. Use the prefix table to check your work, learn the block sizes until the math is quick, and keep the special ranges for troubleshooting scenarios.",
+  "sections": [
+   {
+    "heading": "Prefix, mask, and host count",
+    "columns": [
+     "Prefix",
+     "Subnet mask",
+     "Wildcard mask",
+     "Total addresses",
+     "Usable hosts"
+    ],
+    "rows": [
+     [
+      "/8",
+      "255.0.0.0",
+      "0.255.255.255",
+      "16,777,216",
+      "16,777,214"
+     ],
+     [
+      "/9",
+      "255.128.0.0",
+      "0.127.255.255",
+      "8,388,608",
+      "8,388,606"
+     ],
+     [
+      "/10",
+      "255.192.0.0",
+      "0.63.255.255",
+      "4,194,304",
+      "4,194,302"
+     ],
+     [
+      "/11",
+      "255.224.0.0",
+      "0.31.255.255",
+      "2,097,152",
+      "2,097,150"
+     ],
+     [
+      "/12",
+      "255.240.0.0",
+      "0.15.255.255",
+      "1,048,576",
+      "1,048,574"
+     ],
+     [
+      "/13",
+      "255.248.0.0",
+      "0.7.255.255",
+      "524,288",
+      "524,286"
+     ],
+     [
+      "/14",
+      "255.252.0.0",
+      "0.3.255.255",
+      "262,144",
+      "262,142"
+     ],
+     [
+      "/15",
+      "255.254.0.0",
+      "0.1.255.255",
+      "131,072",
+      "131,070"
+     ],
+     [
+      "/16",
+      "255.255.0.0",
+      "0.0.255.255",
+      "65,536",
+      "65,534"
+     ],
+     [
+      "/17",
+      "255.255.128.0",
+      "0.0.127.255",
+      "32,768",
+      "32,766"
+     ],
+     [
+      "/18",
+      "255.255.192.0",
+      "0.0.63.255",
+      "16,384",
+      "16,382"
+     ],
+     [
+      "/19",
+      "255.255.224.0",
+      "0.0.31.255",
+      "8,192",
+      "8,190"
+     ],
+     [
+      "/20",
+      "255.255.240.0",
+      "0.0.15.255",
+      "4,096",
+      "4,094"
+     ],
+     [
+      "/21",
+      "255.255.248.0",
+      "0.0.7.255",
+      "2,048",
+      "2,046"
+     ],
+     [
+      "/22",
+      "255.255.252.0",
+      "0.0.3.255",
+      "1,024",
+      "1,022"
+     ],
+     [
+      "/23",
+      "255.255.254.0",
+      "0.0.1.255",
+      "512",
+      "510"
+     ],
+     [
+      "/24",
+      "255.255.255.0",
+      "0.0.0.255",
+      "256",
+      "254"
+     ],
+     [
+      "/25",
+      "255.255.255.128",
+      "0.0.0.127",
+      "128",
+      "126"
+     ],
+     [
+      "/26",
+      "255.255.255.192",
+      "0.0.0.63",
+      "64",
+      "62"
+     ],
+     [
+      "/27",
+      "255.255.255.224",
+      "0.0.0.31",
+      "32",
+      "30"
+     ],
+     [
+      "/28",
+      "255.255.255.240",
+      "0.0.0.15",
+      "16",
+      "14"
+     ],
+     [
+      "/29",
+      "255.255.255.248",
+      "0.0.0.7",
+      "8",
+      "6"
+     ],
+     [
+      "/30",
+      "255.255.255.252",
+      "0.0.0.3",
+      "4",
+      "2"
+     ],
+     [
+      "/31",
+      "255.255.255.254",
+      "0.0.0.1",
+      "2",
+      "2 (point-to-point links only)"
+     ],
+     [
+      "/32",
+      "255.255.255.255",
+      "0.0.0.0",
+      "1",
+      "1 (single host route)"
+     ]
+    ],
+    "note": "Usable hosts are total addresses minus two, because the first address identifies the network and the last is the broadcast. A /31 has no network or broadcast address when used on a point-to-point link (RFC 3021), and a /32 identifies one host, such as a loopback interface or a host route. The wildcard mask is the inverse of the subnet mask; Cisco ACLs and OSPF network statements use it."
+   },
+   {
+    "heading": "Block sizes for fast subnetting",
+    "columns": [
+     "Prefix",
+     "Mask value in the last octet",
+     "Block size",
+     "Network addresses in that octet"
+    ],
+    "rows": [
+     [
+      "/25",
+      "128",
+      "128",
+      "0, 128"
+     ],
+     [
+      "/26",
+      "192",
+      "64",
+      "0, 64, 128, 192"
+     ],
+     [
+      "/27",
+      "224",
+      "32",
+      "0, 32, 64, 96, 128, 160, 192, 224"
+     ],
+     [
+      "/28",
+      "240",
+      "16",
+      "0, 16, 32, 48 ... 240 (every 16)"
+     ],
+     [
+      "/29",
+      "248",
+      "8",
+      "0, 8, 16, 24 ... 248 (every 8)"
+     ],
+     [
+      "/30",
+      "252",
+      "4",
+      "0, 4, 8, 12 ... 252 (every 4)"
+     ]
+    ],
+    "note": "The block size is 256 minus the mask value in the octet where the mask stops. The same pattern applies one octet to the left for /17 to /23 and two octets to the left for /9 to /15: a /20 has a mask of 255.255.240.0 and a block size of 16 in the third octet."
+   },
+   {
+    "heading": "IPv4 ranges to recognize",
+    "columns": [
+     "Range",
+     "Name",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "10.0.0.0/8",
+      "Private (RFC 1918)",
+      "10.0.0.0 to 10.255.255.255, the largest private block"
+     ],
+     [
+      "172.16.0.0/12",
+      "Private (RFC 1918)",
+      "172.16.0.0 to 172.31.255.255; an address such as 172.32.0.1 is public"
+     ],
+     [
+      "192.168.0.0/16",
+      "Private (RFC 1918)",
+      "192.168.0.0 to 192.168.255.255, the usual home and small office range"
+     ],
+     [
+      "127.0.0.0/8",
+      "Loopback",
+      "127.0.0.1 tests the host's own TCP/IP stack; the traffic never leaves the device"
+     ],
+     [
+      "169.254.0.0/16",
+      "APIPA (link-local)",
+      "A host assigns itself one when no DHCP server answers, so check DHCP first"
+     ],
+     [
+      "100.64.0.0/10",
+      "Shared address space",
+      "Carrier-grade NAT between an ISP and its customers (RFC 6598); not an RFC 1918 range"
+     ],
+     [
+      "224.0.0.0/4",
+      "Multicast (class D)",
+      "224.0.0.0 to 239.255.255.255; one sender to a group of receivers"
+     ],
+     [
+      "240.0.0.0/4",
+      "Reserved (class E)",
+      "Experimental; never assigned to hosts"
+     ],
+     [
+      "255.255.255.255",
+      "Limited broadcast",
+      "Reaches every host on the local segment; routers do not forward it"
+     ],
+     [
+      "0.0.0.0/0",
+      "Default route",
+      "Matches every destination; used when no more specific route exists"
+     ],
+     [
+      "192.0.2.0/24",
+      "Documentation",
+      "Reserved for examples, along with 198.51.100.0/24 and 203.0.113.0/24"
+     ]
+    ]
+   },
+   {
+    "heading": "Classful ranges",
+    "columns": [
+     "Class",
+     "First octet",
+     "Default mask",
+     "Use"
+    ],
+    "rows": [
+     [
+      "A",
+      "1 to 126",
+      "255.0.0.0 (/8)",
+      "Unicast; 127 is reserved for loopback"
+     ],
+     [
+      "B",
+      "128 to 191",
+      "255.255.0.0 (/16)",
+      "Unicast"
+     ],
+     [
+      "C",
+      "192 to 223",
+      "255.255.255.0 (/24)",
+      "Unicast"
+     ],
+     [
+      "D",
+      "224 to 239",
+      "None",
+      "Multicast"
+     ],
+     [
+      "E",
+      "240 to 255",
+      "None",
+      "Reserved and experimental"
+     ]
+    ],
+    "note": "CIDR replaced classful addressing in 1993, but exam questions still use the class names and default masks."
+   },
+   {
+    "heading": "IPv6 prefixes and rules",
+    "columns": [
+     "Prefix or rule",
+     "Meaning",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "::1/128",
+      "Loopback",
+      "The IPv6 equivalent of 127.0.0.1"
+     ],
+     [
+      "::/128",
+      "Unspecified address",
+      "Used as a source address before a host has one of its own"
+     ],
+     [
+      "fe80::/10",
+      "Link-local unicast",
+      "Every IPv6 interface has one, and routers never forward it"
+     ],
+     [
+      "fc00::/7",
+      "Unique local (ULA)",
+      "Private addressing similar to RFC 1918; in practice these addresses start with fd"
+     ],
+     [
+      "2000::/3",
+      "Global unicast",
+      "Publicly routable; these addresses start with 2 or 3"
+     ],
+     [
+      "ff00::/8",
+      "Multicast",
+      "IPv6 has no broadcast; ff02::1 reaches all nodes on the local link"
+     ],
+     [
+      "2001:db8::/32",
+      "Documentation",
+      "Reserved for examples, along with 3fff::/20 (RFC 9637)"
+     ],
+     [
+      "/64",
+      "Standard LAN subnet",
+      "SLAAC builds a 64-bit interface ID, so LAN subnets use a /64 prefix"
+     ],
+     [
+      "Shortening",
+      "Writing addresses in short form",
+      "Drop leading zeros in any group, and replace one run of all-zero groups with :: once per address"
+     ],
+     [
+      "EUI-64",
+      "Interface ID from a MAC address",
+      "Insert FFFE in the middle of the 48-bit MAC address and flip the seventh bit of the first byte"
+     ]
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "How do you find the network and broadcast address for a host?",
+    "Find the block size in the octet where the mask stops, then take the largest multiple of it that is not above the host's value in that octet. For 192.168.10.77/27, the block size is 32, so the network address is 192.168.10.64, the broadcast address is 192.168.10.95, and the usable hosts are .65 to .94."
+   ],
+   [
+    "How many subnets and hosts does a prefix give you?",
+    "Borrowed bits set the number of subnets, and the remaining host bits set the hosts in each. Splitting a /24 into /27 subnets borrows 3 bits, which gives 2^3 = 8 subnets with 2^5 - 2 = 30 usable hosts each. Modern routers allow the first and last subnets, so count all 2^n subnets unless a question says otherwise."
+   ],
+   [
+    "Which prefix do you need for a given number of hosts?",
+    "Choose the smallest block whose usable host count covers the requirement. A segment with 50 hosts needs a /26, which has 62 usable addresses. A segment with 63 hosts no longer fits a /26 and needs a /25, which has 126."
+   ],
+   [
+    "Why does a host have a 169.254.x.x address?",
+    "The host asked for a DHCP lease, received no answer, and assigned itself a link-local (APIPA) address. It can reach other hosts with APIPA addresses on the same segment, but not the default gateway or the internet. Troubleshoot the DHCP server, the DHCP relay, or the physical connection."
+   ]
+  ]
+ },
+ "secacronyms": {
+  "intro": "CompTIA Security+ (SY0-801 and SY0-701) uses acronyms throughout, and look-alike pairs such as IDS and IPS, MAC and DAC, or RTO and RPO are easy to confuse. This sheet groups common security acronyms by topic, with what each stands for and the detail that separates it from its neighbors. Learn each group together, because related acronyms are the easiest to mix up.",
+  "sections": [
+   {
+    "heading": "Cryptography and PKI",
+    "columns": [
+     "Acronym",
+     "Stands for",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "AES",
+      "Advanced Encryption Standard",
+      "Symmetric block cipher with 128-bit blocks and 128-, 192-, or 256-bit keys"
+     ],
+     [
+      "RSA",
+      "Rivest-Shamir-Adleman",
+      "Asymmetric algorithm used for key exchange and digital signatures"
+     ],
+     [
+      "ECC",
+      "Elliptic-curve cryptography",
+      "Asymmetric, with much smaller keys than RSA for the same strength; suits mobile and IoT devices"
+     ],
+     [
+      "DHE / ECDHE",
+      "Diffie-Hellman Ephemeral / Elliptic-curve DHE",
+      "Key agreement that creates a new key for every session, which provides perfect forward secrecy"
+     ],
+     [
+      "PFS",
+      "Perfect forward secrecy",
+      "A stolen long-term private key cannot decrypt sessions recorded earlier"
+     ],
+     [
+      "SHA",
+      "Secure Hash Algorithm",
+      "Hashing for integrity; SHA-256 and SHA-3 are current, and SHA-1 is deprecated"
+     ],
+     [
+      "HMAC",
+      "Hash-based message authentication code",
+      "A hash keyed with a shared secret; proves integrity and authenticity, but not non-repudiation"
+     ],
+     [
+      "PBKDF2",
+      "Password-Based Key Derivation Function 2",
+      "Key stretching: repeats hashing many times to slow down brute-force attacks on passwords"
+     ],
+     [
+      "PKI",
+      "Public key infrastructure",
+      "The certificate authorities, certificates, and policies that bind public keys to identities"
+     ],
+     [
+      "CA",
+      "Certificate authority",
+      "Signs certificates; a compromised root CA breaks trust in every certificate beneath it"
+     ],
+     [
+      "CSR",
+      "Certificate signing request",
+      "Carries the public key to the CA; the private key never leaves the requester"
+     ],
+     [
+      "CRL",
+      "Certificate revocation list",
+      "A list of revoked certificates the CA publishes on a schedule, so it can be out of date"
+     ],
+     [
+      "OCSP",
+      "Online Certificate Status Protocol",
+      "Checks one certificate's status in real time; OCSP stapling lets the web server attach the response"
+     ],
+     [
+      "TPM",
+      "Trusted Platform Module",
+      "Chip that stores keys and boot measurements; supports measured boot, attestation, and full-disk encryption"
+     ],
+     [
+      "HSM",
+      "Hardware security module",
+      "Dedicated, tamper-resistant appliance that generates and stores keys for many systems"
+     ]
+    ]
+   },
+   {
+    "heading": "Identity and access",
+    "columns": [
+     "Acronym",
+     "Stands for",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "IAM",
+      "Identity and access management",
+      "The processes and tools that create, manage, and remove identities and their access"
+     ],
+     [
+      "AAA",
+      "Authentication, authorization, and accounting",
+      "Who you are, what you are allowed to do, and a record of what you did"
+     ],
+     [
+      "MFA",
+      "Multifactor authentication",
+      "Factors from different categories, such as something you know and something you have; two passwords are not MFA"
+     ],
+     [
+      "SSO",
+      "Single sign-on",
+      "One authentication grants access to many applications"
+     ],
+     [
+      "SAML",
+      "Security Assertion Markup Language",
+      "XML-based federation: an identity provider sends signed assertions to a service provider"
+     ],
+     [
+      "OAuth",
+      "Open Authorization",
+      "Delegated authorization: issues access tokens so an app can act for a user without the user's password"
+     ],
+     [
+      "OIDC",
+      "OpenID Connect",
+      "Authentication layer on top of OAuth 2.0 that adds an ID token"
+     ],
+     [
+      "LDAP",
+      "Lightweight Directory Access Protocol",
+      "Queries directories such as Active Directory on port 389; LDAPS uses port 636"
+     ],
+     [
+      "RADIUS",
+      "Remote Authentication Dial-In User Service",
+      "Centralized AAA over UDP that encrypts only the password; common with 802.1X and VPNs"
+     ],
+     [
+      "TACACS+",
+      "Terminal Access Controller Access-Control System Plus",
+      "AAA over TCP port 49 that encrypts the whole payload; used for network device administration"
+     ],
+     [
+      "RBAC",
+      "Role-based access control",
+      "Permissions are assigned to roles, and users are assigned to roles"
+     ],
+     [
+      "ABAC",
+      "Attribute-based access control",
+      "Decisions based on attributes such as department, location, device, and time of day"
+     ],
+     [
+      "MAC",
+      "Mandatory access control",
+      "The system enforces labels and clearances that users cannot change; not a MAC address"
+     ],
+     [
+      "DAC",
+      "Discretionary access control",
+      "The owner of a resource decides who can access it"
+     ],
+     [
+      "PAM",
+      "Privileged access management",
+      "Vaults, controls, and records administrator access, often granting it only for the time a task needs"
+     ],
+     [
+      "TOTP",
+      "Time-based one-time password",
+      "Authenticator app code that changes on a fixed interval, usually 30 seconds"
+     ],
+     [
+      "HOTP",
+      "HMAC-based one-time password",
+      "Counter-based code that stays valid until it is used"
+     ]
+    ]
+   },
+   {
+    "heading": "Network and wireless security",
+    "columns": [
+     "Acronym",
+     "Stands for",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "IDS / IPS",
+      "Intrusion detection system / intrusion prevention system",
+      "An IDS watches a copy of traffic and alerts; an IPS sits inline and can block"
+     ],
+     [
+      "NGFW",
+      "Next-generation firewall",
+      "Application-aware firewall with deep packet inspection, often with IPS features built in"
+     ],
+     [
+      "WAF",
+      "Web application firewall",
+      "Inspects HTTP traffic to block attacks such as SQL injection and XSS"
+     ],
+     [
+      "UTM",
+      "Unified threat management",
+      "One appliance combining firewall, IPS, antivirus, and content filtering; common in small offices"
+     ],
+     [
+      "NAC",
+      "Network access control",
+      "Checks a device's identity and health before it joins the network"
+     ],
+     [
+      "VPN",
+      "Virtual private network",
+      "Encrypted tunnel across an untrusted network"
+     ],
+     [
+      "IPsec",
+      "Internet Protocol Security",
+      "Secures IP traffic with AH and ESP; tunnel mode protects the entire original packet"
+     ],
+     [
+      "AH",
+      "Authentication Header",
+      "IPsec protocol that provides integrity and origin authentication but no encryption"
+     ],
+     [
+      "ESP",
+      "Encapsulating Security Payload",
+      "IPsec protocol that adds encryption, which is why VPNs use it"
+     ],
+     [
+      "TLS",
+      "Transport Layer Security",
+      "Encrypts application traffic such as HTTPS; it replaced SSL, and versions 1.2 and 1.3 are current"
+     ],
+     [
+      "DNSSEC",
+      "Domain Name System Security Extensions",
+      "Signs DNS records so resolvers can detect tampering; it does not encrypt queries"
+     ],
+     [
+      "VLAN",
+      "Virtual local area network",
+      "Layer 2 segmentation; traffic between VLANs needs a router or layer 3 switch"
+     ],
+     [
+      "ZTNA",
+      "Zero trust network access",
+      "Grants access to one application at a time after checking the user and device, not to the whole network"
+     ],
+     [
+      "SASE",
+      "Secure access service edge",
+      "Cloud-delivered networking and security services, such as SD-WAN, CASB, and ZTNA, combined in one service"
+     ],
+     [
+      "SD-WAN",
+      "Software-defined wide area network",
+      "Centrally managed WAN that steers traffic across links such as broadband, LTE, and MPLS"
+     ],
+     [
+      "EAP",
+      "Extensible Authentication Protocol",
+      "Authentication framework used by 802.1X; EAP-TLS requires certificates on both client and server"
+     ],
+     [
+      "PEAP",
+      "Protected EAP",
+      "Wraps EAP in a TLS tunnel and needs only a server certificate"
+     ],
+     [
+      "WPA3",
+      "Wi-Fi Protected Access 3",
+      "Current Wi-Fi security; the Personal mode uses SAE instead of the WPA2 pre-shared key handshake"
+     ],
+     [
+      "SAE",
+      "Simultaneous Authentication of Equals",
+      "WPA3-Personal key exchange that resists offline dictionary attacks"
+     ],
+     [
+      "WPS",
+      "Wi-Fi Protected Setup",
+      "The PIN method can be brute-forced; disable it"
+     ]
+    ]
+   },
+   {
+    "heading": "Security operations and monitoring",
+    "columns": [
+     "Acronym",
+     "Stands for",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "SIEM",
+      "Security information and event management",
+      "Collects and correlates logs from many sources and raises alerts"
+     ],
+     [
+      "SOAR",
+      "Security orchestration, automation, and response",
+      "Runs playbooks that automate response steps across tools"
+     ],
+     [
+      "EDR",
+      "Endpoint detection and response",
+      "Agent that records endpoint activity, detects threats, and can isolate a host"
+     ],
+     [
+      "XDR",
+      "Extended detection and response",
+      "Correlates detection across endpoints, network, email, and cloud"
+     ],
+     [
+      "DLP",
+      "Data loss prevention",
+      "Detects and blocks sensitive data leaving through email, uploads, or removable media"
+     ],
+     [
+      "FIM",
+      "File integrity monitoring",
+      "Alerts when critical files change by comparing hashes against a baseline"
+     ],
+     [
+      "IoC",
+      "Indicator of compromise",
+      "Evidence of a breach, such as a known malicious file hash, domain, or IP address"
+     ],
+     [
+      "TTP",
+      "Tactics, techniques, and procedures",
+      "How an attacker operates; the MITRE ATT&CK framework catalogs them"
+     ],
+     [
+      "CVE",
+      "Common Vulnerabilities and Exposures",
+      "A public identifier for one specific vulnerability"
+     ],
+     [
+      "CVSS",
+      "Common Vulnerability Scoring System",
+      "Rates severity from 0.0 to 10.0; scores of 9.0 and above are critical"
+     ],
+     [
+      "SCAP",
+      "Security Content Automation Protocol",
+      "Standards that let tools check configurations and vulnerabilities against benchmarks automatically"
+     ],
+     [
+      "OSINT",
+      "Open-source intelligence",
+      "Information gathered from public sources such as websites, social media, and DNS records"
+     ],
+     [
+      "STIX / TAXII",
+      "Structured Threat Information Expression / Trusted Automated Exchange of Intelligence Information",
+      "STIX is the format for threat intelligence, and TAXII is the protocol that shares it"
+     ],
+     [
+      "SNMP",
+      "Simple Network Management Protocol",
+      "Device monitoring on UDP 161 with traps on 162; SNMPv3 adds authentication and encryption"
+     ]
+    ]
+   },
+   {
+    "heading": "Incident response and resilience",
+    "columns": [
+     "Acronym",
+     "Stands for",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "IR",
+      "Incident response",
+      "SY0-701 steps: preparation, detection, analysis, containment, eradication, recovery, and lessons learned. SY0-801 adds investigation, negotiation, and external notification"
+     ],
+     [
+      "CSIRT",
+      "Computer security incident response team",
+      "The team that handles security incidents under the incident response plan"
+     ],
+     [
+      "BIA",
+      "Business impact analysis",
+      "Identifies critical functions and sets their RTO and RPO"
+     ],
+     [
+      "RTO",
+      "Recovery time objective",
+      "The longest a system can be down before the impact is unacceptable"
+     ],
+     [
+      "RPO",
+      "Recovery point objective",
+      "The most data, measured in time, the business can afford to lose"
+     ],
+     [
+      "MTTR",
+      "Mean time to repair",
+      "Average time to restore a failed component; lower is better"
+     ],
+     [
+      "MTBF",
+      "Mean time between failures",
+      "Average operating time between failures of a repairable system; higher is better"
+     ],
+     [
+      "BCP",
+      "Business continuity plan",
+      "Keeps essential business functions running during a disruption"
+     ],
+     [
+      "DRP",
+      "Disaster recovery plan",
+      "Restores IT systems after a disaster; part of business continuity"
+     ],
+     [
+      "COOP",
+      "Continuity of operations plan",
+      "Keeps essential functions running; the term is used mainly in government"
+     ],
+     [
+      "RAID",
+      "Redundant array of independent disks",
+      "RAID 1 mirrors, RAID 5 survives one failed disk, and RAID 6 survives two; RAID is not a backup"
+     ],
+     [
+      "UPS",
+      "Uninterruptible power supply",
+      "Battery power that bridges short outages and allows a clean shutdown or generator start"
+     ]
+    ]
+   },
+   {
+    "heading": "Governance, risk, and compliance",
+    "columns": [
+     "Acronym",
+     "Stands for",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "SLE",
+      "Single loss expectancy",
+      "Asset value multiplied by the exposure factor: the cost of one incident"
+     ],
+     [
+      "EF",
+      "Exposure factor",
+      "The percentage of an asset's value lost in one incident"
+     ],
+     [
+      "ARO",
+      "Annualized rate of occurrence",
+      "How many times a year the incident is expected to happen"
+     ],
+     [
+      "ALE",
+      "Annualized loss expectancy",
+      "SLE multiplied by ARO; compare it with the yearly cost of a control"
+     ],
+     [
+      "SLA",
+      "Service-level agreement",
+      "Measurable commitments such as uptime and response times, often with penalties"
+     ],
+     [
+      "MOU / MOA",
+      "Memorandum of understanding / memorandum of agreement",
+      "An MOU states shared intent and is usually not binding; an MOA spells out each party's responsibilities"
+     ],
+     [
+      "MSA",
+      "Master service agreement",
+      "Sets the terms that govern future work between two parties"
+     ],
+     [
+      "SOW",
+      "Statement of work",
+      "Defines the deliverables, timeline, and cost of one project"
+     ],
+     [
+      "NDA",
+      "Non-disclosure agreement",
+      "Legally restricts sharing confidential information"
+     ],
+     [
+      "BPA",
+      "Business partners agreement",
+      "Defines how partners share responsibilities, profits, and losses"
+     ],
+     [
+      "PII",
+      "Personally identifiable information",
+      "Data that identifies a person, such as a name together with a date of birth"
+     ],
+     [
+      "PHI",
+      "Protected health information",
+      "Health data about an individual, regulated by HIPAA in the US"
+     ],
+     [
+      "HIPAA",
+      "Health Insurance Portability and Accountability Act",
+      "US law that protects health information"
+     ],
+     [
+      "GDPR",
+      "General Data Protection Regulation",
+      "EU law for personal data of people in the EU; breaches are reported to the regulator within 72 hours"
+     ],
+     [
+      "PCI DSS",
+      "Payment Card Industry Data Security Standard",
+      "Required by the card brands for anyone who stores, processes, or transmits cardholder data"
+     ],
+     [
+      "SOC 2",
+      "System and Organization Controls 2",
+      "Audit report on a service provider's controls; Type II covers a period of time, Type I a single date"
+     ]
+    ]
+   },
+   {
+    "heading": "Cloud, architecture, and devices",
+    "columns": [
+     "Acronym",
+     "Stands for",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "IaaS",
+      "Infrastructure as a service",
+      "The customer manages the operating system and everything above it"
+     ],
+     [
+      "PaaS",
+      "Platform as a service",
+      "The provider runs the platform; the customer manages applications and data"
+     ],
+     [
+      "SaaS",
+      "Software as a service",
+      "The provider runs the application; the customer manages users, access, and data"
+     ],
+     [
+      "CASB",
+      "Cloud access security broker",
+      "Enforces policy between users and cloud services and finds shadow IT"
+     ],
+     [
+      "IaC",
+      "Infrastructure as code",
+      "Infrastructure defined in versioned templates, so every build is repeatable"
+     ],
+     [
+      "SDN",
+      "Software-defined networking",
+      "Separates the control plane from the data plane for central management"
+     ],
+     [
+      "ICS / SCADA",
+      "Industrial control system / supervisory control and data acquisition",
+      "Controls physical processes; availability comes first and patching is difficult, so segment these networks"
+     ],
+     [
+      "RTOS",
+      "Real-time operating system",
+      "Embedded OS with strict timing, found in vehicles, medical devices, and industrial equipment"
+     ],
+     [
+      "IoT",
+      "Internet of things",
+      "Connected devices that often ship with weak defaults and receive few updates"
+     ],
+     [
+      "MDM",
+      "Mobile device management",
+      "Enforces policy, deploys apps, and can remotely wipe phones and tablets"
+     ],
+     [
+      "BYOD",
+      "Bring your own device",
+      "Employee-owned devices; MDM containers separate company data from personal data"
+     ],
+     [
+      "COPE",
+      "Corporate-owned, personally enabled",
+      "The company owns the device and allows personal use"
+     ],
+     [
+      "CYOD",
+      "Choose your own device",
+      "The employee picks from a list of approved, company-owned devices"
+     ],
+     [
+      "VDI",
+      "Virtual desktop infrastructure",
+      "Desktops run on central servers, so data stays off the endpoint"
+     ]
+    ]
+   },
+   {
+    "heading": "Attacks and vulnerabilities",
+    "columns": [
+     "Acronym",
+     "Stands for",
+     "Remember for the exam"
+    ],
+    "rows": [
+     [
+      "XSS",
+      "Cross-site scripting",
+      "Injected script runs in other users' browsers; output encoding and input validation prevent it"
+     ],
+     [
+      "CSRF",
+      "Cross-site request forgery",
+      "Makes a signed-in user's browser send an unwanted request; anti-CSRF tokens prevent it"
+     ],
+     [
+      "SQLi",
+      "SQL injection",
+      "Untrusted input changes a database query; parameterized queries prevent it"
+     ],
+     [
+      "SSRF",
+      "Server-side request forgery",
+      "Makes a server send requests to internal resources, such as a cloud metadata service"
+     ],
+     [
+      "RCE",
+      "Remote code execution",
+      "An attacker runs code on the target over the network"
+     ],
+     [
+      "DoS / DDoS",
+      "Denial of service / distributed denial of service",
+      "Overwhelms a service; a DDoS uses many sources, often a botnet"
+     ],
+     [
+      "APT",
+      "Advanced persistent threat",
+      "Well-funded attacker, often state-sponsored, that stays hidden in a network for a long time"
+     ],
+     [
+      "RAT",
+      "Remote access Trojan",
+      "Malware that gives an attacker hidden remote control of a host"
+     ],
+     [
+      "BEC",
+      "Business email compromise",
+      "Impersonates an executive or supplier by email to redirect payments or data"
+     ],
+     [
+      "ARP",
+      "Address Resolution Protocol",
+      "ARP poisoning links the attacker's MAC address to another host's IP address to intercept traffic"
+     ],
+     [
+      "TOCTOU",
+      "Time-of-check to time-of-use",
+      "Race condition where a resource changes between the moment it is checked and the moment it is used"
+     ]
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Do you need to know every acronym in the Security+ objectives?",
+    "CompTIA publishes an acronym list with the objectives for each exam version and encourages candidates to have a working knowledge of all of them. This sheet covers common terms from both SY0-801 and SY0-701, so also check the official list for the version you are taking."
+   ],
+   [
+    "What is the difference between SAML, OAuth, and OIDC?",
+    "SAML and OIDC handle authentication for single sign-on, and OAuth handles authorization. SAML passes XML assertions and is common for enterprise web applications. OAuth 2.0 issues access tokens so an app can act for a user without the password, and OIDC adds an ID token on top of OAuth to confirm who the user is."
+   ],
+   [
+    "What is the difference between RTO and RPO?",
+    "RTO is how long a system can be down. RPO is how much data, measured in time, the business can afford to lose, so a four-hour RPO means backups must run at least every four hours. Both come from the business impact analysis."
+   ],
+   [
+    "How do you calculate ALE?",
+    "Multiply the single loss expectancy by the annualized rate of occurrence. If each stolen laptop costs $2,000 and three are stolen a year, the ALE is $6,000, so a control that costs less than that each year is worth considering."
+   ],
+   [
+    "Is MAC in access control the same as a MAC address?",
+    "No. In access control, MAC means mandatory access control, where the system enforces classification labels. A MAC address is the hardware address of a network interface."
    ]
   ]
  }
