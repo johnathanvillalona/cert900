@@ -11,9 +11,9 @@ const EXPECTED = {
   "220-1201": { questions: 348, pbqs: 5, videos: 62, domains: 5 },
   "n10-009": { questions: 355, pbqs: 6, videos: 78, domains: 5 },
   "sy0-701": { questions: 433, pbqs: 16, videos: 120, domains: 5 },
-  // sy0-801 has no PBQs YET (unlike clf-c02/saa-c03, the real exam has them).
+  // sy0-801 PBQs are written to SY0-801 terms, not copied from sy0-701.
   // Most of its videos are SY0-701 stand-ins until Messer's SY0-801 course is out.
-  "sy0-801": { questions: 243, pbqs: 14, videos: 112, domains: 5 },
+  "sy0-801": { questions: 251, pbqs: 14, videos: 116, domains: 5 },
   "aif-c01": { questions: 315, pbqs: 16, videos: 61, domains: 5 },
   // clf-c02 has no interactive items ON PURPOSE. The real CLF-C02 uses only
   // multiple choice and multiple response -- no ordering, matching, or labs --

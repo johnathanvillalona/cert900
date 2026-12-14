@@ -666,18 +666,18 @@ export const GUIDE_SAMPLES: Record<string, GuideSample[]> = {
    "topic": "Change Management"
   },
   {
-   "id": 17,
-   "x": "Shortly before leaving for a job at a competitor, an employee copies the company's customer list to a personal cloud storage account. Which threat actor carried out this act?",
+   "id": 18,
+   "x": "Investigators find that an attacker has had quiet access to a defense contractor's network for 14 months, moving slowly between systems and copying design documents a few at a time. Which term best describes this threat?",
    "o": [
-    "Accidental threat actor",
-    "Hacktivist",
-    "Competitor",
-    "Insider"
+    "Advanced persistent threat",
+    "Unskilled attacker",
+    "Watering hole attack",
+    "Ransomware outbreak"
    ],
-   "a": 3,
-   "e": "An insider is someone with legitimate access who misuses it, as this employee did with data they were trusted to handle. The competitor may benefit from the list, but the employee took it, and the copy was deliberate, so this is not an accidental threat actor.",
+   "a": 0,
+   "e": "An advanced persistent threat is a well-resourced attacker, often state-sponsored, that keeps long-term, hidden access to a target in order to steal information. Ransomware is loud by design, because it needs the victim to notice the attack and pay.",
    "domain": "Threats, Vulnerabilities & Attacks",
-   "topic": "Threat Actors"
+   "topic": "Advanced Persistent Threats"
   },
   {
    "id": 104,

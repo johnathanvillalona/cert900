@@ -1941,6 +1941,26 @@ export const EXAM_META: Record<string, ExamMeta> = {
     "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/attachment-threat-vectors-sy0-801/",
     "d": 2
    },
+   "browser-threat-vectors": {
+    "n": "Browser Threat Vectors",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/browser-threat-vectors-sy0-801/",
+    "d": 2
+   },
+   "network-threat-vectors": {
+    "n": "Network Threat Vectors",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/network-threat-vectors-sy0-801/",
+    "d": 2
+   },
+   "remote-access-threat-vectors": {
+    "n": "Remote Access Threat Vectors",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/remote-access-threat-vectors-sy0-801/",
+    "d": 2
+   },
+   "endpoint-threat-vectors": {
+    "n": "Endpoint Threat Vectors",
+    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/endpoint-threat-vectors-sy0-801/",
+    "d": 2
+   },
    "hardware-vulnerabilities": {
     "n": "Hardware Vulnerabilities",
     "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardware-vulnerabilities-sy0-701/",
@@ -2485,7 +2505,7 @@ export const EXAM_META: Record<string, ExamMeta> = {
     "s": "SY0-701"
    }
   },
-  "questionCount": 243,
+  "questionCount": 251,
   "pbqCount": 14
  },
  "ccna-200-301": {

@@ -1,8 +1,8 @@
 # SY0-801 questions for review
 
-243 original questions written against CompTIA's SY0-801 objectives. 72 link to a Professor Messer SY0-801 video. 171 link to the matching SY0-701 video, marked "SY0-701 stand-in", until Messer releases the SY0-801 lesson. Options appear in stored order; the site shuffles them for every session.
+251 original questions written against CompTIA's SY0-801 objectives. 80 link to a Professor Messer SY0-801 video. 171 link to the matching SY0-701 video, marked "SY0-701 stand-in", until Messer releases the SY0-801 lesson. Options appear in stored order; the site shuffles them for every session.
 
-How they were checked: every question passed the site's content rules (four options, no answer that stands out by length or wording, no near-copy of an SY0-701 question or of another SY0-801 question). Independent reviewers then answered all 243 without the answer keys and agreed with every key. Ten pilot questions and 17 of the newer ones were revised after that review, to fix one technical error, one unclear stem and one repeated topic, and to remove answers that were too easy to spot.
+How they were checked: every question passed the site's content rules (four options, no answer that stands out by length or wording, no near-copy of an SY0-701 question or of another SY0-801 question). Independent reviewers then answered all 251 without the answer keys and agreed with every key. Ten pilot questions and 20 of the newer ones were revised after that review, to fix one technical error, one unclear stem, one repeated topic and one scenario that belonged to a different threat vector, and to remove answers that were too easy to spot.
 
 Every objective has questions except 2.6, the AI objective added in SY0-801, which waits for Professor Messer's lessons. Within the other objectives, topics that are new in SY0-801 and not yet taught in any listed video are left for later. The bank has been live on cert900.com since December 14, 2026.
 
@@ -3182,6 +3182,112 @@ An employee gets a call from someone who says he works for the company's IT help
 **Explanation:** Caller ID can be spoofed, and a legitimate help desk does not need a user's one-time code, so she should refuse, verify the request by calling the help desk at its published number, and report the attempt. Trusting the matching caller ID is the mistake the attacker counts on, because the number shown on the screen is easy to fake.
 
 Video: [Impersonation](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/) (SY0-701 stand-in)
+
+## Domain 2: Threats, Vulnerabilities & Attacks
+
+### 244. Objective 2.3: Browser Threat Vectors
+
+A user installs a free coupon extension that asks for permission to read and change data on every website. A week later, the user's webmail account sends messages the user never wrote. The password was not changed and MFA is enabled. What most likely gave the attacker access?
+
+- A. The attacker guessed the password and then bypassed MFA by brute force
+- B. The extension turned off the browser's certificate warnings
+- C. The extension hijacked the signed-in webmail session **(correct)**
+- D. The browser's saved form data was sent to the webmail provider
+
+**Explanation:** An extension allowed to read and change data on every site can act inside the signed-in webmail tab or take its session token, so the attacker works within the user's session without the password or the MFA prompt. Guessing the password would still leave MFA in the way, and turning off certificate warnings does not give anyone access to the account.
+
+Video: [Browser Threat Vectors](https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/browser-threat-vectors-sy0-801/)
+
+### 245. Objective 2.3: Browser Threat Vectors
+
+A web team wants to stop malicious JavaScript injected into its pages from reading users' session cookies. Which cookie attribute should the team set?
+
+- A. Secure
+- B. HttpOnly **(correct)**
+- C. Max-Age
+- D. Domain
+
+**Explanation:** HttpOnly keeps a cookie out of reach of client-side scripts, so injected JavaScript cannot read the session cookie through document.cookie. Secure only makes the browser send the cookie over HTTPS, which does not stop a script running in the page from reading it.
+
+Video: [Browser Threat Vectors](https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/browser-threat-vectors-sy0-801/)
+
+### 246. Objective 2.3: Network Threat Vectors
+
+Attackers break into a company through the management interface of its internet-facing VPN concentrator, which has not received a firmware update in two years. How should the security team classify the vector the attackers used?
+
+- A. An unpatched network infrastructure device **(correct)**
+- B. A message-based phishing campaign
+- C. A compromised third-party software update
+- D. A malicious removable media device
+
+**Explanation:** Routers, firewalls, and VPN concentrators are network infrastructure devices, and an exposed management interface running outdated firmware is a common way in. Nothing in the scenario involves a message, a vendor's update, or removable media.
+
+Video: [Network Threat Vectors](https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/network-threat-vectors-sy0-801/)
+
+### 247. Objective 2.3: Network Threat Vectors
+
+An attacker compromises a company's load balancer, which terminates TLS for its web servers, and copies the TLS session keys from the device's memory. What can the attacker do with those keys?
+
+- A. Sign new certificates for the company's domain names
+- B. Reset user passwords in the company's directory
+- C. Disable the host firewalls on the web servers
+- D. Decrypt the traffic of those sessions and read users' data **(correct)**
+
+**Explanation:** Session keys encrypt the traffic of the sessions they belong to, so anyone holding them can decrypt that traffic, which makes TLS-terminating devices valuable targets on the network. Signing certificates needs a CA's private key, and the keys give no control over the directory or the web servers' firewalls.
+
+Video: [Network Threat Vectors](https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/network-threat-vectors-sy0-801/)
+
+### 248. Objective 2.3: Remote Access Threat Vectors
+
+A scan of a company's public IP addresses finds TCP port 3389 open on an accounting server. Which action best reduces the risk this creates?
+
+- A. Turn on detailed Remote Desktop logging and review the logs weekly
+- B. Require users to change their passwords every 30 days
+- C. Close the port and allow Remote Desktop only through the company VPN **(correct)**
+- D. Move Remote Desktop to a different TCP port above 10000
+
+**Explanation:** Port 3389 is Remote Desktop, and exposing it to the internet invites password attacks and exploits, so the fix is to stop exposing it and reach it only through a VPN. A different port is found by scans within minutes, and password changes or logging do not remove the exposure.
+
+Video: [Remote Access Threat Vectors](https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/remote-access-threat-vectors-sy0-801/)
+
+### 249. Objective 2.3: Remote Access Threat Vectors
+
+A help desk supports remote users with VNC. A review finds that every VNC server uses the same shared password and that sessions are not encrypted. Which change best addresses both findings?
+
+- A. Tunnel VNC through SSH or a VPN and require individual accounts **(correct)**
+- B. Rotate the shared password monthly and limit VNC to business hours
+- C. Run VNC on a nonstandard port and hide it from scans
+- D. Allow VNC connections only from the help desk's own subnet
+
+**Explanation:** Tunneling VNC through SSH or a VPN encrypts the sessions, and individual accounts remove the shared password and make each session traceable to a person. Rotating the shared password, changing the port, or limiting where connections come from leaves the traffic unencrypted or the password shared.
+
+Video: [Remote Access Threat Vectors](https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/remote-access-threat-vectors-sy0-801/)
+
+### 250. Objective 2.3: Endpoint Threat Vectors
+
+An EDR alert shows PowerShell running a Base64-encoded command that downloads a script from an unfamiliar domain and runs it in memory. No new executable files were written to disk. Which technique does this describe?
+
+- A. A logic bomb in a scheduled task
+- B. Living off the land with built-in tools **(correct)**
+- C. A macro virus in an Office attachment
+- D. A rootkit in the boot sector
+
+**Explanation:** Living off the land uses tools that already exist on the endpoint, such as PowerShell, so the attack leaves few new files for antivirus to find. A logic bomb, a macro virus, and a boot sector rootkit all depend on malicious code stored on the system, which this alert does not show.
+
+Video: [Endpoint Threat Vectors](https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/endpoint-threat-vectors-sy0-801/)
+
+### 251. Objective 2.3: Endpoint Threat Vectors
+
+A laptop registered as a trusted device in the company's identity platform is stolen. Sign-ins from trusted devices skip the MFA prompt. What should the security team do first after the theft is reported?
+
+- A. Reimage the laptop as soon as it is recovered
+- B. Reset the passwords of every employee in the company right away
+- C. Turn off MFA until the investigation is complete
+- D. Remove the laptop from the trusted devices and revoke its sessions **(correct)**
+
+**Explanation:** A trusted device is a way in without MFA, so the first step is to remove its trust and end any sessions it holds. Resetting every password is broader than needed, the laptop may never be recovered, and turning off MFA would weaken every other account.
+
+Video: [Endpoint Threat Vectors](https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/endpoint-threat-vectors-sy0-801/)
 
 ## Performance-based questions
 

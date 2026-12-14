@@ -1,5 +1,5 @@
 // SY0-801 Security+ (V8) bank -- hand-maintained (authored via the content pipeline).
-// Video map: Professor Messer SY0-801 course, still being released (21 videos,
+// Video map: Professor Messer SY0-801 course, still being released (25 videos,
 // objectives 1.1-2.3, as of 2026-12-14). Questions for later objectives link the
 // matching SY0-701 video as a stand-in (URL contains /sy0-701/), keyed under the
 // question's SY0-801 domain; swap each one when the SY0-801 lesson is published.
@@ -142,6 +142,26 @@ export const exam: ExamDef = {
   "attachment-threat-vectors": {
    "n": "Attachment Threat Vectors",
    "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/attachment-threat-vectors-sy0-801/",
+   "d": 2
+  },
+  "browser-threat-vectors": {
+   "n": "Browser Threat Vectors",
+   "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/browser-threat-vectors-sy0-801/",
+   "d": 2
+  },
+  "network-threat-vectors": {
+   "n": "Network Threat Vectors",
+   "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/network-threat-vectors-sy0-801/",
+   "d": 2
+  },
+  "remote-access-threat-vectors": {
+   "n": "Remote Access Threat Vectors",
+   "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/remote-access-threat-vectors-sy0-801/",
+   "d": 2
+  },
+  "endpoint-threat-vectors": {
+   "n": "Endpoint Threat Vectors",
+   "u": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/endpoint-threat-vectors-sy0-801/",
    "d": 2
   },
   "hardware-vulnerabilities": {
@@ -4090,6 +4110,118 @@ export const exam: ExamDef = {
    "a": 1,
    "e": "Caller ID can be spoofed, and a legitimate help desk does not need a user's one-time code, so she should refuse, verify the request by calling the help desk at its published number, and report the attempt. Trusting the matching caller ID is the mistake the attacker counts on, because the number shown on the screen is easy to fake.",
    "d": 5
+  },
+  {
+   "id": 244,
+   "t": "browser-threat-vectors",
+   "x": "A user installs a free coupon extension that asks for permission to read and change data on every website. A week later, the user's webmail account sends messages the user never wrote. The password was not changed and MFA is enabled. What most likely gave the attacker access?",
+   "o": [
+    "The attacker guessed the password and then bypassed MFA by brute force",
+    "The extension turned off the browser's certificate warnings",
+    "The extension hijacked the signed-in webmail session",
+    "The browser's saved form data was sent to the webmail provider"
+   ],
+   "a": 2,
+   "e": "An extension allowed to read and change data on every site can act inside the signed-in webmail tab or take its session token, so the attacker works within the user's session without the password or the MFA prompt. Guessing the password would still leave MFA in the way, and turning off certificate warnings does not give anyone access to the account.",
+   "d": 2
+  },
+  {
+   "id": 245,
+   "t": "browser-threat-vectors",
+   "x": "A web team wants to stop malicious JavaScript injected into its pages from reading users' session cookies. Which cookie attribute should the team set?",
+   "o": [
+    "Secure",
+    "HttpOnly",
+    "Max-Age",
+    "Domain"
+   ],
+   "a": 1,
+   "e": "HttpOnly keeps a cookie out of reach of client-side scripts, so injected JavaScript cannot read the session cookie through document.cookie. Secure only makes the browser send the cookie over HTTPS, which does not stop a script running in the page from reading it.",
+   "d": 2
+  },
+  {
+   "id": 246,
+   "t": "network-threat-vectors",
+   "x": "Attackers break into a company through the management interface of its internet-facing VPN concentrator, which has not received a firmware update in two years. How should the security team classify the vector the attackers used?",
+   "o": [
+    "An unpatched network infrastructure device",
+    "A message-based phishing campaign",
+    "A compromised third-party software update",
+    "A malicious removable media device"
+   ],
+   "a": 0,
+   "e": "Routers, firewalls, and VPN concentrators are network infrastructure devices, and an exposed management interface running outdated firmware is a common way in. Nothing in the scenario involves a message, a vendor's update, or removable media.",
+   "d": 2
+  },
+  {
+   "id": 247,
+   "t": "network-threat-vectors",
+   "x": "An attacker compromises a company's load balancer, which terminates TLS for its web servers, and copies the TLS session keys from the device's memory. What can the attacker do with those keys?",
+   "o": [
+    "Sign new certificates for the company's domain names",
+    "Reset user passwords in the company's directory",
+    "Disable the host firewalls on the web servers",
+    "Decrypt the traffic of those sessions and read users' data"
+   ],
+   "a": 3,
+   "e": "Session keys encrypt the traffic of the sessions they belong to, so anyone holding them can decrypt that traffic, which makes TLS-terminating devices valuable targets on the network. Signing certificates needs a CA's private key, and the keys give no control over the directory or the web servers' firewalls.",
+   "d": 2
+  },
+  {
+   "id": 248,
+   "t": "remote-access-threat-vectors",
+   "x": "A scan of a company's public IP addresses finds TCP port 3389 open on an accounting server. Which action best reduces the risk this creates?",
+   "o": [
+    "Turn on detailed Remote Desktop logging and review the logs weekly",
+    "Require users to change their passwords every 30 days",
+    "Close the port and allow Remote Desktop only through the company VPN",
+    "Move Remote Desktop to a different TCP port above 10000"
+   ],
+   "a": 2,
+   "e": "Port 3389 is Remote Desktop, and exposing it to the internet invites password attacks and exploits, so the fix is to stop exposing it and reach it only through a VPN. A different port is found by scans within minutes, and password changes or logging do not remove the exposure.",
+   "d": 2
+  },
+  {
+   "id": 249,
+   "t": "remote-access-threat-vectors",
+   "x": "A help desk supports remote users with VNC. A review finds that every VNC server uses the same shared password and that sessions are not encrypted. Which change best addresses both findings?",
+   "o": [
+    "Tunnel VNC through SSH or a VPN and require individual accounts",
+    "Rotate the shared password monthly and limit VNC to business hours",
+    "Run VNC on a nonstandard port and hide it from scans",
+    "Allow VNC connections only from the help desk's own subnet"
+   ],
+   "a": 0,
+   "e": "Tunneling VNC through SSH or a VPN encrypts the sessions, and individual accounts remove the shared password and make each session traceable to a person. Rotating the shared password, changing the port, or limiting where connections come from leaves the traffic unencrypted or the password shared.",
+   "d": 2
+  },
+  {
+   "id": 250,
+   "t": "endpoint-threat-vectors",
+   "x": "An EDR alert shows PowerShell running a Base64-encoded command that downloads a script from an unfamiliar domain and runs it in memory. No new executable files were written to disk. Which technique does this describe?",
+   "o": [
+    "A logic bomb in a scheduled task",
+    "Living off the land with built-in tools",
+    "A macro virus in an Office attachment",
+    "A rootkit in the boot sector"
+   ],
+   "a": 1,
+   "e": "Living off the land uses tools that already exist on the endpoint, such as PowerShell, so the attack leaves few new files for antivirus to find. A logic bomb, a macro virus, and a boot sector rootkit all depend on malicious code stored on the system, which this alert does not show.",
+   "d": 2
+  },
+  {
+   "id": 251,
+   "t": "endpoint-threat-vectors",
+   "x": "A laptop registered as a trusted device in the company's identity platform is stolen. Sign-ins from trusted devices skip the MFA prompt. What should the security team do first after the theft is reported?",
+   "o": [
+    "Reimage the laptop as soon as it is recovered",
+    "Reset the passwords of every employee in the company right away",
+    "Turn off MFA until the investigation is complete",
+    "Remove the laptop from the trusted devices and revoke its sessions"
+   ],
+   "a": 3,
+   "e": "A trusted device is a way in without MFA, so the first step is to remove its trust and end any sessions it holds. Resetting every password is broader than needed, the laptop may never be recovered, and turning off MFA would weaken every other account.",
+   "d": 2
   }
  ],
  "pbqs": [

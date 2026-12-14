@@ -401,22 +401,22 @@ export const QOTD_POOL: QotdEntry[] = [
   "cert": "CompTIA",
   "vendor": "comptia",
   "kind": "mc",
-  "domain": "General Security Concepts",
-  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
-  "videoName": "Hashing and Digital Signatures",
+  "domain": "Threats, Vulnerabilities & Attacks",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/analyzing-vulnerabilities-sy0-801/",
+  "videoName": "Analyzing Vulnerabilities",
   "q": {
-   "id": 12,
-   "t": "hashing-and-digital-signatures",
-   "d": 1,
-   "x": "Two users chose the same password. An attacker who steals the password database finds that the stored hashes for the two accounts are different. What most likely explains the difference?",
+   "id": 14,
+   "t": "analyzing-vulnerabilities",
+   "d": 2,
+   "x": "A vulnerability report lists CVE-2026-1234 with a CVSS base score of 9.8. What does the 9.8 tell the security team?",
    "o": [
-    "The database used a different hash algorithm for each user",
-    "Each password was encrypted with the user's public key",
-    "Key escrow assigned each account its own recovery key",
-    "A unique salt was added to each password before hashing"
+    "The probability that the flaw is exploited this year",
+    "How many of the company's systems are affected by it",
+    "The severity of the vulnerability on a 0 to 10 scale",
+    "The year in which the flaw was first publicly reported"
    ],
-   "a": 3,
-   "e": "A salt is random data added to each password before it is hashed, so identical passwords produce different hashes and precomputed rainbow tables stop working. Passwords are hashed rather than encrypted with public keys, because the system only needs to compare hashes, never to recover the original password."
+   "a": 2,
+   "e": "The Common Vulnerability Scoring System rates a vulnerability's severity from 0 to 10, based on factors such as how it can be exploited and what it affects; 9.8 is critical. Neither the CVE identifier nor the base score says how many of your own systems are affected; you learn that from your inventory and scans."
   }
  },
  {
@@ -677,22 +677,22 @@ export const QOTD_POOL: QotdEntry[] = [
   "cert": "CompTIA",
   "vendor": "comptia",
   "kind": "mc",
-  "domain": "Threats, Vulnerabilities & Attacks",
-  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/threat-actors-sy0-801/",
-  "videoName": "Threat Actors",
+  "domain": "General Security Concepts",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/public-key-infrastructure-sy0-801/",
+  "videoName": "Public Key Infrastructure",
   "q": {
-   "id": 17,
-   "t": "threat-actors",
-   "d": 2,
-   "x": "Shortly before leaving for a job at a competitor, an employee copies the company's customer list to a personal cloud storage account. Which threat actor carried out this act?",
+   "id": 38,
+   "t": "public-key-infrastructure",
+   "d": 1,
+   "x": "A company must encrypt about 40 TB of backup data every night before it is copied to an offsite facility, and the job has to finish within a few hours. Which approach best fits this requirement?",
    "o": [
-    "Accidental threat actor",
-    "Hacktivist",
-    "Competitor",
-    "Insider"
+    "Symmetric encryption with AES",
+    "Asymmetric encryption with RSA",
+    "Asymmetric encryption with ECC",
+    "Diffie-Hellman key exchange"
    ],
-   "a": 3,
-   "e": "An insider is someone with legitimate access who misuses it, as this employee did with data they were trusted to handle. The competitor may benefit from the list, but the employee took it, and the copy was deliberate, so this is not an accidental threat actor."
+   "a": 0,
+   "e": "Symmetric algorithms such as AES are fast and suit bulk data, which is why they are used to encrypt large volumes such as nightly backups. Asymmetric encryption with RSA or ECC is far slower and is used for small items such as key exchange and digital signatures, not for terabytes of data."
   }
  },
  {
@@ -954,21 +954,21 @@ export const QOTD_POOL: QotdEntry[] = [
   "vendor": "comptia",
   "kind": "mc",
   "domain": "General Security Concepts",
-  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/encrypting-data-sy0-801/",
-  "videoName": "Encrypting Data",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
+  "videoName": "Hashing and Digital Signatures",
   "q": {
-   "id": 44,
-   "t": "encrypting-data",
+   "id": 46,
+   "t": "hashing-and-digital-signatures",
    "d": 1,
-   "x": "An audit of a site-to-site VPN finds that it encrypts traffic with AES using 256-bit keys and authenticates the two peers with RSA using 1024-bit keys. Which setting should the auditor flag as weak?",
+   "x": "A purchasing clerk receives a digitally signed email asking her to change a supplier's bank details. Her email client reports that the signature is not valid. What does this result indicate?",
    "o": [
-    "The 256-bit AES keys",
-    "Both, since each key should use 4096 bits",
-    "The 1024-bit RSA keys",
-    "Neither, since both keys exceed 128 bits"
+    "The message was encrypted with the wrong recipient's public key",
+    "The message was changed or not signed with the sender's private key",
+    "The clerk's private key has expired and must be renewed",
+    "The message was read by someone else while it was in transit"
    ],
-   "a": 2,
-   "e": "Asymmetric algorithms such as RSA need much longer keys than symmetric ones for similar strength, and 1024-bit RSA is now too short, with 2048 bits the usual minimum. The 256-bit AES keys are strong; comparing them with the RSA key by bit count alone is misleading, because the two algorithms work in different ways."
+   "a": 1,
+   "e": "Verification uses the sender's public key to check a hash that the sender's private key signed, so a failure means the content changed after signing or the claimed sender did not sign it. A signature provides integrity and proof of origin, not confidentiality, so it cannot reveal whether someone else read the message in transit."
   }
  },
  {
@@ -1229,22 +1229,22 @@ export const QOTD_POOL: QotdEntry[] = [
   "cert": "CompTIA",
   "vendor": "comptia",
   "kind": "mc",
-  "domain": "General Security Concepts",
-  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/",
-  "videoName": "Hashing and Digital Signatures",
+  "domain": "Security Operations",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/",
+  "videoName": "Monitoring Data",
   "q": {
-   "id": 46,
-   "t": "hashing-and-digital-signatures",
-   "d": 1,
-   "x": "A purchasing clerk receives a digitally signed email asking her to change a supplier's bank details. Her email client reports that the signature is not valid. What does this result indicate?",
+   "id": 151,
+   "t": "monitoring-data",
+   "d": 4,
+   "x": "A clinic wants to stop staff from copying files that contain patient record numbers to USB drives, while still letting them copy other files. Which solution meets this requirement?",
    "o": [
-    "The message was encrypted with the wrong recipient's public key",
-    "The message was changed or not signed with the sender's private key",
-    "The clerk's private key has expired and must be renewed",
-    "The message was read by someone else while it was in transit"
+    "Endpoint DLP on each workstation",
+    "Network DLP at the internet gateway",
+    "Blocking all USB storage devices",
+    "Full disk encryption on each workstation"
    ],
-   "a": 1,
-   "e": "Verification uses the sender's public key to check a hash that the sender's private key signed, so a failure means the content changed after signing or the claimed sender did not sign it. A signature provides integrity and proof of origin, not confidentiality, so it cannot reveal whether someone else read the message in transit."
+   "a": 0,
+   "e": "Endpoint DLP runs on the device, where it can inspect files as they are written to removable media and block only those that match sensitive patterns. Network DLP at the internet gateway sees data that crosses the network, so it never inspects a file copied straight to a USB drive."
   }
  },
  {
@@ -1506,21 +1506,21 @@ export const QOTD_POOL: QotdEntry[] = [
   "vendor": "comptia",
   "kind": "mc",
   "domain": "Security Operations",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/",
-  "videoName": "Monitoring Data",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/",
+  "videoName": "Vulnerability Remediation",
   "q": {
-   "id": 151,
-   "t": "monitoring-data",
+   "id": 168,
+   "t": "vulnerability-remediation",
    "d": 4,
-   "x": "A clinic wants to stop staff from copying files that contain patient record numbers to USB drives, while still letting them copy other files. Which solution meets this requirement?",
+   "x": "The security team prepares a monthly vulnerability report for senior leadership, who want to know whether the remediation program is keeping up. Which content best serves this audience?",
    "o": [
-    "Endpoint DLP on each workstation",
-    "Network DLP at the internet gateway",
-    "Blocking all USB storage devices",
-    "Full disk encryption on each workstation"
+    "The full raw output of every scan run during the month",
+    "Open findings by severity and how long each has been open",
+    "Proof-of-concept exploit code for each open vulnerability",
+    "The configuration files of every server that was scanned"
    ],
-   "a": 0,
-   "e": "Endpoint DLP runs on the device, where it can inspect files as they are written to removable media and block only those that match sensitive patterns. Network DLP at the internet gateway sees data that crosses the network, so it never inspects a file copied straight to a USB drive."
+   "a": 1,
+   "e": "Internal reporting for leadership summarizes the state of the program, and open findings grouped by severity and age show whether fixes keep pace with new discoveries. The full raw output of every scan is too detailed for leaders to act on; it suits the analysts and administrators who carry out the remediation."
   }
  },
  {
@@ -1781,22 +1781,22 @@ export const QOTD_POOL: QotdEntry[] = [
   "cert": "CompTIA",
   "vendor": "comptia",
   "kind": "mc",
-  "domain": "Security Operations",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/",
-  "videoName": "Vulnerability Remediation",
+  "domain": "Program Management & Oversight",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/",
+  "videoName": "Privacy",
   "q": {
-   "id": 168,
-   "t": "vulnerability-remediation",
-   "d": 4,
-   "x": "The security team prepares a monthly vulnerability report for senior leadership, who want to know whether the remediation program is keeping up. Which content best serves this audience?",
+   "id": 231,
+   "t": "privacy",
+   "d": 5,
+   "x": "A former customer of an online retailer based in the European Union writes to ask that the company erase her account and everything it stores about her. Which privacy right is she exercising?",
    "o": [
-    "The full raw output of every scan run during the month",
-    "Open findings by severity and how long each has been open",
-    "Proof-of-concept exploit code for each open vulnerability",
-    "The configuration files of every server that was scanned"
+    "Right to restrict processing",
+    "Right to opt out",
+    "Right to be forgotten",
+    "Right to data correction"
    ],
-   "a": 1,
-   "e": "Internal reporting for leadership summarizes the state of the program, and open findings grouped by severity and age show whether fixes keep pace with new discoveries. The full raw output of every scan is too detailed for leaders to act on; it suits the analysts and administrators who carry out the remediation."
+   "a": 2,
+   "e": "The right to be forgotten lets a data subject ask an organization to erase the personal data it holds about them, a right that the GDPR provides. Data correction fixes inaccurate personal data, but this customer wants her data removed, not updated."
   }
  },
  {
@@ -2058,21 +2058,21 @@ export const QOTD_POOL: QotdEntry[] = [
   "vendor": "comptia",
   "kind": "mc",
   "domain": "Program Management & Oversight",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/",
-  "videoName": "Risk Analysis",
+  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/",
+  "videoName": "Security Awareness",
   "q": {
-   "id": 217,
-   "t": "risk-analysis",
+   "id": 240,
+   "t": "security-awareness",
    "d": 5,
-   "x": "Each entry in a company's risk register names one manager who is accountable for deciding how that risk is treated and for reporting its status at every review. What is this manager's role?",
+   "x": "A company's security awareness program has run for a year, and leadership asks for evidence that it has changed how employees behave. Which measurement best answers that request?",
    "o": [
-    "Risk analyst",
-    "Risk owner",
-    "Change advisory board member",
-    "Data custodian"
+    "The number of security posters displayed in each office building",
+    "The total hours of classroom training the awareness team delivered",
+    "The number of training modules published in the learning portal",
+    "Phishing simulation click rates and report rates compared over time"
    ],
-   "a": 1,
-   "e": "A risk owner is the person accountable for a specific risk, including choosing its treatment and keeping its status current in the risk register. A risk analyst rates likelihood and impact and may recommend treatments, but the decision and the accountability for it belong to the owner."
+   "a": 3,
+   "e": "Click and report rates measure what employees do when they meet a realistic lure, so a falling click rate and a rising report rate show that the training is changing behavior. Hours of classroom training delivered measure the program's activity, not whether anyone acts differently afterward."
   }
  },
  {
@@ -2333,22 +2333,22 @@ export const QOTD_POOL: QotdEntry[] = [
   "cert": "CompTIA",
   "vendor": "comptia",
   "kind": "mc",
-  "domain": "Program Management & Oversight",
-  "videoUrl": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/",
-  "videoName": "Penetration Tests",
+  "domain": "Threats, Vulnerabilities & Attacks",
+  "videoUrl": "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/network-threat-vectors-sy0-801/",
+  "videoName": "Network Threat Vectors",
   "q": {
-   "id": 235,
-   "t": "penetration-tests",
-   "d": 5,
-   "x": "A client asks its penetration testers which of their reconnaissance activities might appear in the client's firewall and intrusion detection logs. Which activity is most likely to be recorded there?",
+   "id": 247,
+   "t": "network-threat-vectors",
+   "d": 2,
+   "x": "An attacker compromises a company's load balancer, which terminates TLS for its web servers, and copies the TLS session keys from the device's memory. What can the attacker do with those keys?",
    "o": [
-    "Reviewing old copies of the company website on an archive service",
-    "Reading the company's job postings on a recruiting website",
-    "Scanning the public servers to fingerprint their operating systems",
-    "Reading employee profiles on a professional networking site"
+    "Sign new certificates for the company's domain names",
+    "Reset user passwords in the company's directory",
+    "Disable the host firewalls on the web servers",
+    "Decrypt the traffic of those sessions and read users' data"
    ],
-   "a": 2,
-   "e": "Fingerprinting sends packets directly to the client's systems, which makes it active reconnaissance that firewalls and intrusion detection systems can log. Reading employee profiles, job postings, and archived web pages is passive reconnaissance, which gathers information from third-party sources without touching the client's network."
+   "a": 3,
+   "e": "Session keys encrypt the traffic of the sessions they belong to, so anyone holding them can decrypt that traffic, which makes TLS-terminating devices valuable targets on the network. Signing certificates needs a CA's private key, and the keys give no control over the directory or the web servers' firewalls."
   }
  },
  {
