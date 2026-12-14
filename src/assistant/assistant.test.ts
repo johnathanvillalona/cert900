@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { renderMarkdown } from "./markdown"
 import { assistantHiddenOn, examForPath } from "./context"
 import { conversationForRequest } from "./panel"
+import { MAX_USER_CHARS, missedQuestionPrompt } from "./questions"
 import { takeEvents } from "./stream"
 import { GUIDE_PATHS } from "@/data/routes"
 
@@ -100,5 +101,48 @@ describe("answer stream events", () => {
     expect(first).toEqual({ texts: ["A **VL"], rest: 'data: "AN** sp' })
     const second = takeEvents(`${first.rest}lits\\n- one"\n\n: comment\n\ndata: {"x":1}\n\n`)
     expect(second).toEqual({ texts: ["AN** splits\n- one"], rest: "" })
+  })
+})
+
+describe("ask about a missed question", () => {
+  const base = {
+    exam: "CompTIA Security+ (SY0-701)",
+    question: "Which control best prevents tailgating into a server room?",
+    chosen: "CCTV cameras",
+    correct: "An access control vestibule",
+  }
+
+  it("names the exam and carries the question, the learner's answer and the correct one", () => {
+    expect(missedQuestionPrompt(base)).toBe(
+      [
+        "I missed this CompTIA Security+ (SY0-701) practice question.",
+        "",
+        "Question: Which control best prevents tailgating into a server room?",
+        "My answer: CCTV cameras",
+        "Correct answer: An access control vestibule",
+        "",
+        "Explain why the correct answer is right and why mine is wrong.",
+      ].join("\n"),
+    )
+  })
+
+  it("says so when the question was left unanswered", () => {
+    const out = missedQuestionPrompt({ ...base, chosen: null })
+    expect(out).toContain("My answer: none (I didn't answer it)")
+    expect(out).toMatch(/Explain why the correct answer is right\.$/)
+    expect(out).not.toContain("why mine is wrong")
+  })
+
+  it("always fits the panel's limit, clipping answers before the question", () => {
+    const out = missedQuestionPrompt({ ...base, question: `Q ${"word ".repeat(400)}end`, chosen: "x".repeat(900), correct: "y".repeat(900) })
+    expect(out.length).toBeLessThanOrEqual(MAX_USER_CHARS)
+    expect(out).toMatch(/My answer: x{199}…\n/)
+    expect(out).toMatch(/Correct answer: y{199}…\n/)
+    expect(out).toMatch(/Question: Q word .*…\n/)
+    expect(out.split("\n").at(-1)).toBe("Explain why the correct answer is right and why mine is wrong.")
+  })
+
+  it("flattens line breaks inside the question", () => {
+    expect(missedQuestionPrompt({ ...base, question: "Line one\n\n  line two" })).toContain("Question: Line one line two\n")
   })
 })

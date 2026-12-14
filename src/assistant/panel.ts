@@ -1,5 +1,6 @@
 import { examForPath } from "./context"
 import { renderMarkdown } from "./markdown"
+import { MAX_USER_CHARS } from "./questions"
 import { takeEvents } from "./stream"
 
 /**
@@ -15,7 +16,6 @@ type Msg = { role: "user" | "assistant"; content: string }
 
 const STORE_KEY = "cert900:assistant:v1"
 const MAX_TURNS = 10
-const MAX_USER_CHARS = 800
 const MAX_ASSISTANT_CHARS = 4000
 const MAX_TOTAL_CHARS = 12_000
 
@@ -43,6 +43,7 @@ let open = false
 let busy = false
 let messages: Msg[] = []
 let launcherRef: HTMLElement | null = null
+let returnRef: HTMLElement | null = null
 let toggleCb: ((open: boolean) => void) | null = null
 
 function load(): Msg[] {
@@ -295,8 +296,16 @@ async function ask(raw: string): Promise<void> {
   }
 }
 
-export function openPanel(opts: { launcher: HTMLElement; onToggle: (open: boolean) => void }): void {
+type PanelOptions = {
+  launcher: HTMLElement
+  onToggle: (open: boolean) => void
+  /** Where focus goes on close when a button other than the launcher opened the panel. */
+  returnFocus?: HTMLElement
+}
+
+export function openPanel(opts: PanelOptions): void {
   launcherRef = opts.launcher
+  returnRef = opts.returnFocus ?? null
   toggleCb = opts.onToggle
   if (!root) {
     messages = load()
@@ -315,10 +324,25 @@ export function closePanel(): void {
   root.hidden = true
   open = false
   toggleCb?.(false)
-  launcherRef?.focus()
+  const target = returnRef?.isConnected ? returnRef : launcherRef
+  returnRef = null
+  target?.focus()
 }
 
-export function togglePanel(opts: { launcher: HTMLElement; onToggle: (open: boolean) => void }): void {
+export function togglePanel(opts: PanelOptions): void {
   if (open) closePanel()
   else openPanel(opts)
+}
+
+/** Sends a question built elsewhere; while an answer is still streaming it waits in the input instead. */
+export function askQuestion(text: string): void {
+  if (!root) return
+  if (busy) {
+    const box = input()
+    box.value = text.slice(0, MAX_USER_CHARS)
+    box.dispatchEvent(new Event("input"))
+    box.focus()
+    return
+  }
+  void ask(text)
 }

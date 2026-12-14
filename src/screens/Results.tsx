@@ -4,7 +4,7 @@ import { VENDOR_FORMATS } from "@/data/vendors"
 import type { QuizOutcome } from "@/lib/quiz-session"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Heart } from "lucide-react"
+import { Heart, MessageCircleQuestion } from "lucide-react"
 import { VideoLink } from "@/components/VideoLink"
 import { ReportButton } from "@/components/ReportButton"
 import { StudyGuideLink } from "@/components/StudyGuideLink"
@@ -13,6 +13,8 @@ import { ShareResult } from "@/components/ShareResult"
 import { DONATE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { StudyLinks } from "@/components/StudyLinks"
+import { askAssistant } from "@/assistant/launcher"
+import { missedQuestionPrompt } from "@/assistant/questions"
 
 /**
  * Everything below the score: one paid study recommendation (secondary to the
@@ -79,6 +81,32 @@ function fmtSelection(q: Question, sel: number | number[] | undefined): string {
 
 function fmtCorrect(q: Question): string {
   return q.as ? q.as.map((i) => q.o[i]).join(" · ") : q.o[q.a]
+}
+
+/** Opens the study assistant with this missed question, the learner's answer and the correct one. */
+function AskAboutQuestion({ exam, q, sel }: { exam: ExamDef; q: Question; sel: number | number[] | undefined }) {
+  const answered = sel !== undefined && !(Array.isArray(sel) && sel.length === 0)
+  return (
+    <button
+      type="button"
+      data-testid="ask-assistant"
+      onClick={(e) =>
+        void askAssistant(
+          missedQuestionPrompt({
+            exam: `${exam.cert} ${exam.name} (${exam.code})`,
+            question: q.x,
+            chosen: answered ? fmtSelection(q, sel) : null,
+            correct: fmtCorrect(q),
+          }),
+          e.currentTarget,
+        )
+      }
+      className="pressable inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors duration-200 hover:border-primary hover:bg-accent"
+    >
+      <MessageCircleQuestion className="text-brand size-4" strokeWidth={2.25} aria-hidden />
+      Ask about this question
+    </button>
+  )
 }
 
 export function Results({ exam, outcome, onRetake, onDrillAgain, onProgress, onHome, onReview }: {
@@ -203,7 +231,7 @@ export function Results({ exam, outcome, onRetake, onDrillAgain, onProgress, onH
 
       <Card className="mt-4 p-6">
         <h2 className="text-lg font-semibold">Review: {misses.length} to study</h2>
-        <p className="text-muted-foreground text-sm">Each one links to the video that covers it.</p>
+        <p className="text-muted-foreground text-sm">Each question links to the video that covers it. Ask the study assistant for a fuller explanation.</p>
         {misses.length === 0 && <p className="mt-3">A clean sweep. Nothing to review.</p>}
         <div className="mt-3 flex flex-col gap-3">
           {misses.map((r, i) =>
@@ -218,7 +246,10 @@ export function Results({ exam, outcome, onRetake, onDrillAgain, onProgress, onH
                 </p>
                 <p className="text-muted-foreground mt-2 text-sm">{r.q.e}</p>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                  <VideoLink exam={exam} topic={r.q.t} />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <VideoLink exam={exam} topic={r.q.t} />
+                    <AskAboutQuestion exam={exam} q={r.q} sel={r.sel} />
+                  </div>
                   <ReportButton examId={exam.id} refId={`q:${r.q.id}`} />
                 </div>
               </div>

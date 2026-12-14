@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest"
 import type { Env } from "./auth"
 import { CHAT_INPUT, CHAT_LIMIT, answerStream, extractDelta, extractFullText, handleChat, systemPrompt, tidy, validateChat } from "./chat"
+import { MAX_USER_CHARS } from "../src/assistant/questions"
 
 const q = (content: string) => ({ role: "user" as const, content })
 const a = (content: string) => ({ role: "assistant" as const, content })
 
 describe("chat payload guard", () => {
+  it("accepts the longest message the site's assistant panel sends", () => {
+    expect(MAX_USER_CHARS).toBe(CHAT_INPUT.maxUserChars)
+  })
+
   it("accepts a plain question and a short conversation", () => {
     expect(validateChat({ messages: [q("What is a VLAN?")] })).toEqual({ messages: [q("What is a VLAN?")], examId: undefined })
     const ok = validateChat({ messages: [q("Hi"), a("Hello"), q("Explain NAT")], examId: "n10-009" })

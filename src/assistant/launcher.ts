@@ -37,11 +37,86 @@ const MASCOT_SVG = `<svg class="mascot-svg assistant-mascot" viewBox="0 0 40 44"
 
 type PanelModule = typeof import("./panel")
 
-let mounted = false
+/** Set once the hint has shown or the robot was used, so the hint never repeats. Covered by the privacy policy's "settings" in local storage. */
+export const HINT_KEY = "cert900:assistant-hint:v1"
+const HINT_DELAY_MS = 2500
+const HINT_VISIBLE_MS = 8000
+
+let launcher: HTMLButtonElement | null = null
+let panel: PanelModule | null = null
+let loading: Promise<PanelModule> | null = null
+let hint: HTMLElement | null = null
+let hintTimer = 0
+
+async function loadPanel(): Promise<PanelModule | null> {
+  loading ??= import("./panel")
+  try {
+    panel ??= await loading
+    return panel
+  } catch {
+    loading = null
+    return null
+  }
+}
+
+const setExpanded = (open: boolean) => launcher?.setAttribute("aria-expanded", String(open))
+
+function hintSeen(): boolean {
+  try {
+    return localStorage.getItem(HINT_KEY) !== null
+  } catch {
+    // Storage blocked: skip the hint rather than show it on every page.
+    return true
+  }
+}
+
+function markHintSeen(): void {
+  try {
+    localStorage.setItem(HINT_KEY, "1")
+  } catch {
+    // Storage blocked: nothing to remember.
+  }
+}
+
+function hideHint(): void {
+  window.clearTimeout(hintTimer)
+  hint?.remove()
+  hint = null
+}
+
+/**
+ * A one-time speech bubble by the robot, so first-time visitors learn it is a
+ * chat. Never takes focus, never returns once shown, and stays away from quiz
+ * screens and an open panel.
+ */
+function showHint(): void {
+  if (!launcher || launcher.hidden || launcher.getAttribute("aria-expanded") === "true" || hintSeen()) return
+  markHintSeen()
+  const bubble = document.createElement("div")
+  bubble.className = "assistant-hint"
+  bubble.dataset.testid = "assistant-hint"
+  bubble.setAttribute("role", "status")
+  const text = document.createElement("button")
+  text.type = "button"
+  text.className = "assistant-hint-text"
+  text.dataset.testid = "assistant-hint-open"
+  text.textContent = "Have a question about an exam topic? Ask the study assistant."
+  text.addEventListener("click", () => launcher?.click())
+  const close = document.createElement("button")
+  close.type = "button"
+  close.className = "assistant-hint-close"
+  close.dataset.testid = "assistant-hint-close"
+  close.setAttribute("aria-label", "Dismiss")
+  close.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+  close.addEventListener("click", hideHint)
+  bubble.append(text, close)
+  document.body.appendChild(bubble)
+  hint = bubble
+  hintTimer = window.setTimeout(hideHint, HINT_VISIBLE_MS)
+}
 
 export function mountAssistant(): void {
-  if (mounted || typeof document === "undefined") return
-  mounted = true
+  if (launcher || typeof document === "undefined") return
 
   const button = document.createElement("button")
   button.type = "button"
@@ -52,9 +127,7 @@ export function mountAssistant(): void {
   button.setAttribute("aria-controls", "assistant-panel")
   button.innerHTML = MASCOT_SVG
   document.body.appendChild(button)
-
-  let panel: PanelModule | null = null
-  let loading: Promise<PanelModule> | null = null
+  launcher = button
 
   const hop = () => {
     const svg = button.querySelector("svg")
@@ -65,26 +138,40 @@ export function mountAssistant(): void {
     svg.classList.add("mascot-hop")
   }
 
-  const setExpanded = (open: boolean) => button.setAttribute("aria-expanded", String(open))
-
   button.addEventListener("click", async () => {
+    markHintSeen()
+    hideHint()
     hop()
-    loading ??= import("./panel")
-    try {
-      panel ??= await loading
-    } catch {
-      loading = null
-      return
-    }
-    panel.togglePanel({ launcher: button, onToggle: setExpanded })
+    const p = await loadPanel()
+    p?.togglePanel({ launcher: button, onToggle: setExpanded })
   })
 
   const sync = () => {
     const hidden = assistantHiddenOn(location.pathname)
     button.hidden = hidden
-    if (hidden) panel?.closePanel()
+    if (hidden) {
+      hideHint()
+      panel?.closePanel()
+    }
   }
   sync()
   window.addEventListener("popstate", sync)
   window.addEventListener(ROUTE_EVENT, sync)
+  if (!hintSeen()) hintTimer = window.setTimeout(showHint, HINT_DELAY_MS)
+}
+
+/**
+ * Opens the panel and asks `question`, for buttons elsewhere on the page such
+ * as "Ask about this question" on exam results. Focus returns to `from` when
+ * the panel closes.
+ */
+export async function askAssistant(question: string, from?: HTMLElement): Promise<void> {
+  mountAssistant()
+  if (!launcher || launcher.hidden) return
+  markHintSeen()
+  hideHint()
+  const p = await loadPanel()
+  if (!p) return
+  p.openPanel({ launcher, onToggle: setExpanded, returnFocus: from })
+  p.askQuestion(question)
 }

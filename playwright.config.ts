@@ -13,6 +13,11 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: `http://127.0.0.1:${port}`,
+    // The study assistant's one-time hint bubble (src/assistant/launcher.ts) would land in
+    // screenshots and local-storage comparisons, so every test starts with it already seen.
+    // assistant.spec.ts clears this to test the hint itself.
+    storageState: { cookies: [], origins: [{ origin: `http://127.0.0.1:${port}`,
+      localStorage: [{ name: 'cert900:assistant-hint:v1', value: '1' }] }] },
     channel: 'chrome',
     viewport: { width: 1440, height: 1000 },
     reducedMotion: 'reduce',

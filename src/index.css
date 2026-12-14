@@ -723,10 +723,89 @@ html.spa iframe[src*="grow.me"] {
     font-size: 0.75rem;
     line-height: 1.4;
 }
+/* One-time speech bubble above the launcher (launcher.ts showHint). The tail
+   sits over the launcher's centre: 30px in from the bubble's right edge. */
+.assistant-hint {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 74px);
+    z-index: 40;
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    max-width: min(290px, calc(100vw - 32px));
+    padding: 10px 4px 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: 0 8px 24px oklch(0.208 0.042 265.8 / 0.14);
+    animation: assistant-hint-in 200ms var(--ease-out-strong) both;
+}
+.assistant-hint::after {
+    content: "";
+    position: absolute;
+    right: 24px;
+    bottom: -7px;
+    width: 12px;
+    height: 12px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    transform: rotate(45deg);
+}
+.assistant-hint-text {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+}
+.assistant-hint-text:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.assistant-hint-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-top: -6px;
+    border-radius: 8px;
+    color: var(--muted-foreground);
+    cursor: pointer;
+}
+.assistant-hint-close:hover {
+    background: var(--muted);
+    color: var(--foreground);
+}
+.assistant-hint-close svg {
+    width: 16px;
+    height: 16px;
+}
+.assistant-hint-text:focus-visible,
+.assistant-hint-close:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+@keyframes assistant-hint-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
 @media (max-width: 639px) {
     .assistant-launcher {
         width: 54px;
         height: 54px;
+    }
+    .assistant-hint {
+        bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px);
+    }
+    .assistant-hint::after {
+        right: 21px;
     }
     .assistant-panel {
         left: 8px;
@@ -739,6 +818,7 @@ html.spa iframe[src*="grow.me"] {
 @media (prefers-reduced-motion: reduce) {
     .assistant-launcher,
     .assistant-launcher:active { transition: none; transform: none; }
+    .assistant-hint { animation: none; }
     .assistant-launcher:hover .mascot-body { transform: none; }
 }
 

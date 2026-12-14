@@ -284,6 +284,13 @@ beginners with short explanations, useful visuals and optional technical depth.
   query excludes `__auth` and `__chat`). Answers are rendered from escaped
   Markdown with no links. The privacy policy's Third parties section and the
   terms disclose it; keep both in step if the model or provider changes.
+  Discoverability (2026-12-14): a one-time speech bubble by the robot (local
+  storage `cert900:assistant-hint:v1`, set once it shows or the robot is used;
+  Playwright pre-seeds it in `playwright.config.ts` so it never lands in other
+  tests or baselines), and "Ask about this question" on each missed
+  multiple-choice item in exam results, which calls `askAssistant()` with a
+  message from `src/assistant/questions.ts` (always within the 800-character
+  limit that `worker/chat.ts` enforces).
 - **Copy voice** follows the CompTIA and AWS certification pages: sentence-case
   headings; full credential name first, short form after; exam facts as label
   and value ("Duration: 90 minutes"); present-tense statements and imperative
