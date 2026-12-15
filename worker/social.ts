@@ -95,8 +95,7 @@ export function composePost(q: FeedEntry, link: string, linkLen: number, limit: 
 // succeed, the whole path is gone; `git show ef1e7ea:worker/social.ts` has it
 // intact if a paid plan ever makes it worth restoring.
 //
-// The X_* secrets are still set on the Worker and are now unused. Remove them
-// with `npx wrangler secret delete X_API_KEY` (and the other three).
+// The four X_* secrets were deleted from the Worker on 2026-12-14.
 
 // ---------- Bluesky (app password session + link facet) ----------
 

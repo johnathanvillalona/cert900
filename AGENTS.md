@@ -449,10 +449,11 @@ beginners with short explanations, useful visuals and optional technical depth.
   day instead of breaking Resend's 100/day. The email is built at send time
   from synced progress with the same `buildPlan` as the plan screen, which is
   why `src/lib/progress-model.ts` (types + day math, no DOM) exists.
-- **`X_*` posting is dead**: the API returns `402 credits depleted` (free tier
-  can no longer post). Bluesky works. `allSettled` hid this.
+- **X posting was removed** (2026-08): the API returned `402 credits depleted`
+  (free tier can no longer post) and `allSettled` hid it. The four `X_*`
+  secrets were deleted from the Worker on 2026-12-14. Bluesky works.
 - **Do not run `/__scheduled` locally** unless you mean it: `.dev.vars` carries
-  the real BSKY/X secrets, so the cron posts to the live accounts.
+  the real Bluesky secrets, so the cron posts to the live account.
 
 ## Next tasks
 - **Done 2026-07-28 (tester feedback + email auth + SEO depth), 8 commits:**
@@ -478,7 +479,6 @@ beginners with short explanations, useful visuals and optional technical depth.
   `domains`/`examSplit`/`videos`. Wait until phase 1 is indexed. 783 topic keys
   exist but are too thin at that granularity.
 - Marketing user steps: remote D1 migration for `leads` (schema.sql command),
-  X dev account -> 4 secrets (X_API_KEY/SECRET, X_ACCESS_TOKEN/SECRET),
   Bluesky app password -> BSKY_IDENTIFIER + BSKY_APP_PASSWORD, Reddit script
   app -> REDDIT_CLIENT_ID/SECRET (all via `wrangler secret put`; crons skip
   gracefully until set). Google Search Console verify + submit sitemap.

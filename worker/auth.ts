@@ -68,8 +68,7 @@ export interface Env {
   //
   // The X_* secrets are gone from here because the posting path is gone: X
   // answered every request with `402 credits depleted` (the free tier can no
-  // longer write). They still exist on the deployed Worker and can be dropped
-  // with `npx wrangler secret delete X_API_KEY` and friends.
+  // longer write). The four secrets were deleted from the Worker on 2026-12-14.
   BSKY_IDENTIFIER?: string
   BSKY_APP_PASSWORD?: string
   REDDIT_CLIENT_ID?: string
