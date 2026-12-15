@@ -1,7 +1,8 @@
 import type { ReactNode } from "react"
 import { BookOpen, CalendarDays, ChartLine, ExternalLink, FileText, FlaskConical, Play, Plus, Target, Timer } from "lucide-react"
 import { EXAM_META } from "@/data/meta"
-import { examPath } from "@/data/routes"
+import { domainPagePath, examPath } from "@/data/routes"
+import { DOMAIN_PAGES } from "@/data/domain-pages"
 import { VENDOR_FORMATS } from "@/data/vendors"
 import { primaryGuideForExam, relatedGuidesForExam, resolveStudyResource, studyHubForExam, studyResourcesForExam } from "@/data/study-resources"
 import { StaticContentShell } from "@/components/StaticContentShell"
@@ -88,6 +89,11 @@ export function StudyHub({ examId }: { examId: string }) {
                 <span className="min-w-0 flex-1"><span className="block text-base font-semibold">{label}</span><span className="mt-1 block text-sm text-muted-foreground">{topics.length} topic links · {Math.round((exam.examSplit[Number(key)] ?? 0) * 100)}% practice allocation</span></span>
                 <Plus className="size-4 shrink-0 text-brand transition-transform group-open:rotate-45" aria-hidden="true" />
               </summary>
+              {domainPagePath(examId, Number(key)) && <div className="border-t p-4">
+                <a data-testid="hub-domain-page" href={domainPagePath(examId, Number(key))!} className={`${linkStyle} w-fit border hover:bg-accent`}>
+                  <BookOpen className="size-4 shrink-0 text-brand" aria-hidden="true" />Study {DOMAIN_PAGES[examId][Number(key)].name}: key concepts and sample questions
+                </a>
+              </div>}
               {lessons.length > 0 && <div className="border-t p-4"><p className="text-sm font-semibold">Read on Cert900 first</p><ul className="mt-2 space-y-1">{lessons.filter(lesson => lesson.domains[0] === Number(key)).map(lesson => <li key={lesson.id}><a data-testid="hub-guide-lesson" href={`${guide.path}#${lesson.id}`} className={`${linkStyle} text-brand hover:bg-accent`}>{lesson.title}</a></li>)}</ul><p className="mt-3 text-sm leading-relaxed text-muted-foreground">The videos below are existing resources. Older chapters may use previous names and do not cover every current objective; see the lessons' official references.</p></div>}
               <ul className="grid gap-2 border-t p-3 sm:grid-cols-2 sm:p-4">{topics.map(([topic, video]) => <li key={topic} className="min-w-0">
                 <a href={video.u} data-testid="hub-video" target="_blank" rel="noopener noreferrer"

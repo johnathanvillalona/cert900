@@ -3,7 +3,7 @@
 // IndexNow ping. All platform credentials are optional secrets; anything
 // unconfigured is skipped with a log line so one platform never blocks another.
 import type { Env } from "./auth"
-import { GUIDE_PATHS } from "../src/data/routes"
+import { DOMAIN_PATHS, GUIDE_PATHS, STUDY_PATHS } from "../src/data/routes"
 
 interface FeedEntry {
   code: string
@@ -213,9 +213,9 @@ export async function weeklyIndexNow(): Promise<void> {
       host: "cert900.com",
       key: INDEXNOW_KEY,
       keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
-      // Home + every prerendered guide slug, from the shared route table so a
-      // new exam's guide is pinged without editing this list.
-      urlList: [`${SITE}/`, ...Object.values(GUIDE_PATHS).map((p) => `${SITE}${p}`)],
+      // Home + every prerendered guide, study hub and domain page, from the
+      // shared route table so a new page is pinged without editing this list.
+      urlList: [`${SITE}/`, ...[...Object.values(GUIDE_PATHS), ...STUDY_PATHS, ...DOMAIN_PATHS].map((p) => `${SITE}${p}`)],
     }),
   })
   console.log(`indexnow -> ${res.status}`)

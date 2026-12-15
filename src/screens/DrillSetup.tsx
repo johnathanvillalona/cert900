@@ -30,10 +30,19 @@ function Seg<T extends string | number>(props: {
   )
 }
 
+/**
+ * `?domain=N` preselects one domain, so "Practice this domain" on a domain study
+ * page lands here with that domain chosen. Anything missing or unknown means all.
+ */
+export function domainFromSearch(exam: Pick<ExamDef, "domains">, search: string): number {
+  const d = Number(new URLSearchParams(search).get("domain"))
+  return Number.isInteger(d) && d > 0 && exam.domains[d] ? d : 0
+}
+
 export function DrillSetup({ exam, onStart, onBack }: { exam: ExamDef; onStart: (cfg: QuizConfig) => void; onBack: () => void }) {
   const [n, setN] = useState(10)
   const [focus, setFocus] = useState<"all" | "weak">("all")
-  const [domain, setDomain] = useState(0)
+  const [domain, setDomain] = useState(() => domainFromSearch(exam, window.location.search))
 
   return (
     <main>

@@ -110,6 +110,40 @@ export const examPath = (examId: string, sub: (typeof EXAM_SUBPATHS)[number] = "
 export const studyPath = (examId: string) => `/study/${examId}`
 export const STUDY_PATHS: readonly string[] = EXAM_IDS.map(studyPath)
 
+/**
+ * Per-domain study pages under a study hub, one page per exam domain. Started as
+ * a pilot for A+ Core 1; add an exam here only with written content for every
+ * domain in src/data/domain-pages.ts (a test enforces the match). Plain string
+ * literals, like the rest of this module, so the Worker can recognize the URLs
+ * without importing exam data.
+ */
+export const DOMAIN_PAGE_SLUGS: Readonly<Record<string, Readonly<Record<number, string>>>> = {
+  "220-1201": {
+    1: "mobile-devices",
+    2: "networking",
+    3: "hardware",
+    4: "virtualization-and-cloud",
+    5: "hardware-and-network-troubleshooting",
+  },
+}
+
+export function domainPagePath(examId: string, domain: number): string | null {
+  const slug = DOMAIN_PAGE_SLUGS[examId]?.[domain]
+  return slug ? `${studyPath(examId)}/${slug}` : null
+}
+
+export const DOMAIN_PATHS: readonly string[] = Object.entries(DOMAIN_PAGE_SLUGS).flatMap(([examId, slugs]) =>
+  Object.values(slugs).map(slug => `${studyPath(examId)}/${slug}`),
+)
+
+/** `/study/:examId/:domainSlug` for a page that exists, else null. Tolerates one trailing slash. */
+export function parseDomainPath(pathname: string): { examId: string; domain: number } | null {
+  const match = /^\/study\/([^/]+)\/([a-z0-9-]+)\/?$/.exec(pathname)
+  if (!match) return null
+  const entry = Object.entries(DOMAIN_PAGE_SLUGS[match[1]] ?? {}).find(([, slug]) => slug === match[2])
+  return entry ? { examId: match[1], domain: Number(entry[0]) } : null
+}
+
 export function parseStudyPath(pathname: string): string | null {
   const match = /^\/study\/([^/]+)\/?$/.exec(pathname)
   return match && EXAM_IDS.includes(match[1]) ? match[1] : null
@@ -138,6 +172,7 @@ export const KNOWN_PATHS: readonly string[] = [
   "/",
   ...Object.values(GUIDE_PATHS),
   ...STUDY_PATHS,
+  ...DOMAIN_PATHS,
   ...LEGAL_PATHS,
   ...APP_PATHS,
   ADMIN_PATH,

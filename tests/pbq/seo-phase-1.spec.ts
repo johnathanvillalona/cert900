@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { GUIDE_EXAMS, GUIDE_META } from '../../src/data/guide-meta'
-import { GUIDE_KEYS, GUIDE_PATHS, STUDY_PATHS, LEGAL_PATHS } from '../../src/data/routes'
+import { DOMAIN_PATHS, GUIDE_KEYS, GUIDE_PATHS, STUDY_PATHS, LEGAL_PATHS } from '../../src/data/routes'
 import { LEGAL_EFFECTIVE_DATE } from '../../src/screens/Legal'
 import { settled } from './helpers'
 
@@ -62,17 +62,17 @@ test('sitemap preserves every URL and uses lastmod only for tracked legal dates;
       url: url.querySelector('loc')!.textContent!, lastmod: url.querySelector('lastmod')?.textContent ?? null,
     }))
   }, await sitemap.text())
-  const paths = ['/', ...Object.values(GUIDE_PATHS), ...STUDY_PATHS, ...LEGAL_PATHS]
+  const paths = ['/', ...Object.values(GUIDE_PATHS), ...STUDY_PATHS, ...DOMAIN_PATHS, ...LEGAL_PATHS]
   expect(entries.map(entry => entry.url).sort()).toEqual(paths.map(path => `https://cert900.com${path}`).sort())
-  expect(entries).toHaveLength(40)
-  expect(entries.filter(entry => entry.url.includes('/study/'))).toHaveLength(12)
+  expect(entries).toHaveLength(45)
+  expect(entries.filter(entry => entry.url.includes('/study/'))).toHaveLength(17)
   for (const entry of entries) {
     const path = new URL(entry.url).pathname
     expect(entry.lastmod, path).toBe(LEGAL_PATHS.includes(path as typeof LEGAL_PATHS[number]) ? LEGAL_EFFECTIVE_DATE : null)
     expect((await request.get(path)).status(), path).toBe(200)
   }
   const internal = new Set<string>()
-  for (const path of [...Object.values(GUIDE_PATHS), ...STUDY_PATHS]) {
+  for (const path of [...Object.values(GUIDE_PATHS), ...STUDY_PATHS, ...DOMAIN_PATHS]) {
     const response = await page.goto(path)
     expect(response!.status(), path).toBe(200)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://cert900.com${path}`)

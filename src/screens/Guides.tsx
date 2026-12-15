@@ -1,8 +1,9 @@
 import { EXAM_META } from "@/data/meta"
 import { GUIDE_EXAMS, GUIDE_META, guideExamsForPath, type GuideMeta } from "@/data/guide-meta"
 import { selectGuideSamples } from "@/lib/guide-sample-selection"
-import { GUIDE_PBQS, type GuidePbq } from "@/data/guide-samples"
-import { examPath, studyPath } from "@/data/routes"
+import { GUIDE_PBQS } from "@/data/guide-samples"
+import { PBQ_KIND_LABELS } from "@/lib/pbq-kinds"
+import { domainPagePath, examPath, studyPath } from "@/data/routes"
 import { AdSlot } from "@/components/AdSlot"
 import { DONATE_URL } from "@/lib/site"
 import { GuideResources } from "@/components/GuideResources"
@@ -87,7 +88,9 @@ function DomainTable({ examId }: { examId: string }) {
         <tbody>
           {keys.map((dk) => (
             <tr key={dk} className="border-b">
-              <td className="py-2 pr-4">{exam.domains[dk]}</td>
+              <td className="py-2 pr-4">{domainPagePath(examId, dk)
+                ? <a data-testid="guide-domain-page" href={domainPagePath(examId, dk)!} className="text-brand underline underline-offset-4">{exam.domains[dk]}</a>
+                : exam.domains[dk]}</td>
               <td className="py-2 tabular-nums">{Math.round((exam.examSplit[dk] ?? 0) * 100)}%</td>
             </tr>
           ))}
@@ -947,15 +950,6 @@ const PBQ_KINDS: [string, string][] = [
   ["Ordering", "Put troubleshooting or procedure steps into the correct sequence."],
 ]
 
-/** Display order and labels for the formats, matching PBQ_KINDS above. */
-const PBQ_KIND_LABELS: [GuidePbq["kind"], string][] = [
-  ["terminal", "Simulated terminal"],
-  ["config", "Configuration panels"],
-  ["hotspot", "Network diagram hotspots"],
-  ["dragconnect", "Drag-to-connect cabling"],
-  ["match", "Matching"],
-  ["order", "Ordering"],
-]
 
 /**
  * The exams whose PBQ Labs the guide lists, with the anchor each exam guide

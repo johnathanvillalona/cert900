@@ -16,7 +16,10 @@ import { EXAM_META } from "../src/data/meta"
 import { selectGuideSamples } from "../src/lib/guide-sample-selection"
 import { qotdPool } from "../src/lib/qotd"
 import { siteFaq, siteTagline, siteTitle } from "../src/lib/copy"
-import { GUIDE_PATHS, LEGAL_PATHS, STUDY_PATHS, type GuideKey } from "../src/data/routes"
+import { DOMAIN_PATHS, GUIDE_PATHS, LEGAL_PATHS, STUDY_PATHS, type GuideKey } from "../src/data/routes"
+import { allDomainPages, type DomainPageMeta } from "../src/lib/domain-page-meta"
+import { DOMAIN_SAMPLES } from "../src/data/domain-samples"
+import { DomainPage } from "../src/screens/DomainPage"
 import { GROW, SITE_URL } from "../src/lib/site"
 import { GUIDE_PLACEMENTS, placementForGuide } from "../src/lib/advertising-policy"
 import { DeleteAccount, LEGAL_EFFECTIVE_DATE, Privacy, Terms } from "../src/screens/Legal"
@@ -273,6 +276,59 @@ function studyJsonLd(meta: StaticPageMeta & { heading: string }): string {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`
 }
 
+/** Domain pages: the FAQ, the sample questions and the breadcrumb they render, nothing unseen. */
+function domainJsonLd(meta: DomainPageMeta): string {
+  const url = `${SITE_URL}${meta.path}`
+  const exam = EXAM_META[meta.examId]
+  const hub = `${SITE_URL}/study/${meta.examId}`
+  const samples = DOMAIN_SAMPLES[meta.examId]?.[meta.domain] ?? []
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "LearningResource",
+      "@id": `${url}#domain`,
+      name: meta.heading,
+      description: meta.description,
+      url,
+      learningResourceType: "Study guide",
+      isAccessibleForFree: true,
+      educationalAlignment: {
+        "@type": "AlignmentObject",
+        alignmentType: "educationalSubject",
+        targetName: `${exam.cert} ${exam.name} (${exam.code}) domain ${meta.domain}.0 ${meta.content.name}`,
+      },
+      isPartOf: { "@type": "WebSite", name: "Cert900", url: `${SITE_URL}/` },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: meta.content.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: `${exam.code} Study Hub`, item: hub },
+        { "@type": "ListItem", position: 3, name: meta.content.name, item: url },
+      ],
+    },
+  ]
+  if (samples.length > 0) graph.push({
+    "@type": "Quiz",
+    name: `${meta.heading} sample questions`,
+    url: `${url}#samples`,
+    about: { "@type": "Thing", name: `${exam.cert} ${exam.name} (${exam.code})` },
+    hasPart: samples.map(q => ({
+      "@type": "Question",
+      eduQuestionType: "Multiple choice",
+      learningResourceType: "Practice problem",
+      name: q.x,
+      text: q.x,
+      acceptedAnswer: { "@type": "Answer", text: q.o[q.a], explanation: q.e },
+      suggestedAnswer: q.o.filter((_, i) => i !== q.a).map(o => ({ "@type": "Answer", text: o })),
+    })),
+  })
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`
+}
+
 // No ad entry is emitted anywhere while policy is disabled. Never share this
 // bootstrap with the SPA, hubs, or generic content/analytics entry.
 function advertisingEntry(path: string): string {
@@ -369,6 +425,16 @@ for (const examId of EXAM_IDS) {
   console.log(`prerendered ${meta.path} -> dist/${out} (${(body.length / 1024).toFixed(1)} KB body)`)
 }
 
+// Per-domain study pages sit under their study hub (/study/:id/:slug). Same
+// static, unhydrated document as the hubs.
+for (const meta of allDomainPages()) {
+  mkdirSync(resolve(dist, "study", meta.examId), { recursive: true })
+  const body = renderToStaticMarkup(<DomainPage examId={meta.examId} domain={meta.domain} />)
+  const out = `${meta.path.slice(1)}.html`
+  writeFileSync(resolve(dist, out), page(meta, body, domainJsonLd(meta)))
+  console.log(`prerendered ${meta.path} -> dist/${out} (${(body.length / 1024).toFixed(1)} KB body)`)
+}
+
 // Public legal content is delivered even without JavaScript. Retain the existing
 // SPA entry so internal navigation, account controls and consent behavior do not
 // change. createRoot replaces this fallback; it does not append a second copy.
@@ -401,13 +467,17 @@ const sitemap = [
     (p) =>
       `<url><loc>${SITE_URL}${p}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
   ),
+  ...DOMAIN_PATHS.map(
+    (p) =>
+      `<url><loc>${SITE_URL}${p}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
+  ),
   ...LEGAL_PATHS.map(
     (p) => `<url><loc>${SITE_URL}${p}</loc><lastmod>${LEGAL_EFFECTIVE_DATE}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`,
   ),
   `</urlset>`,
 ].join("\n")
 writeFileSync(resolve(dist, "sitemap.xml"), sitemap + "\n")
-console.log(`sitemap.xml: ${Object.keys(GUIDE_PATHS).length + STUDY_PATHS.length + LEGAL_PATHS.length + 1} urls`)
+console.log(`sitemap.xml: ${Object.keys(GUIDE_PATHS).length + STUDY_PATHS.length + DOMAIN_PATHS.length + LEGAL_PATHS.length + 1} urls`)
 
 // QOTD feed for the worker's daily social post. No answers or explanations.
 //

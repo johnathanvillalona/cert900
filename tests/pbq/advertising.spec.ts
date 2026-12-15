@@ -9,7 +9,7 @@ import { ADVERTISING, ADVERTISING_GUIDE_PATH } from '../../src/lib/advertising-p
 import type { AdvertisingPolicy } from '../../src/lib/advertising-core'
 import { ADVERTISING_GUIDE_CSP, CSP, GUIDE_CSP, HOME_CSP } from '../../worker/csp'
 import { GUIDE_META } from '../../src/data/guide-meta'
-import { STUDY_PATHS } from '../../src/data/routes'
+import { DOMAIN_PATHS, STUDY_PATHS } from '../../src/data/routes'
 import { settled } from './helpers'
 
 const policy = { ...ADVERTISING, enabled: true, siteApproved: true, cmpVerified: true,
@@ -133,7 +133,7 @@ test('production HTML for all static content contains no inventory or advertisin
     visit(root)
     expect(seen.has('src/advertising-client.ts')).toBe(false)
   }
-  for (const path of ['/', '/privacy', '/terms', ...Object.values(GUIDE_META).map(g => g.path), ...STUDY_PATHS]) {
+  for (const path of ['/', '/privacy', '/terms', ...Object.values(GUIDE_META).map(g => g.path), ...STUDY_PATHS, ...DOMAIN_PATHS]) {
     const response = await request.get(path)
     expect(response.ok(), path).toBe(true)
     const html = await response.text()

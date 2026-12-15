@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { LEGAL_PATHS, GUIDE_PATHS, STUDY_PATHS } from '../../src/data/routes'
+import { DOMAIN_PATHS, LEGAL_PATHS, GUIDE_PATHS, STUDY_PATHS } from '../../src/data/routes'
 import { LEGAL_METADATA, metadataForPath } from '../../src/lib/page-metadata'
 import { LEGAL_EFFECTIVE_DATE, LEGAL_EFFECTIVE_LABEL } from '../../src/screens/Legal'
 
@@ -23,15 +23,15 @@ function head(html?: string) {
   }
 }
 
-test('all 40 sitemap URLs have unique, self-canonical, coherent initial and rendered metadata', async ({ page, request }) => {
+test('all 45 sitemap URLs have unique, self-canonical, coherent initial and rendered metadata', async ({ page, request }) => {
   await page.goto('/')
   const xml = await (await request.get('/sitemap.xml')).text()
   const entries = await page.evaluate(xml => [...new DOMParser().parseFromString(xml, 'application/xml').querySelectorAll('url')].map(e => ({
     path: new URL(e.querySelector('loc')!.textContent!).pathname,
     lastmod: e.querySelector('lastmod')?.textContent ?? null,
   })), xml)
-  expect(entries).toHaveLength(40)
-  expect(entries.filter(e => e.path.startsWith('/study/'))).toHaveLength(12)
+  expect(entries).toHaveLength(45)
+  expect(entries.filter(e => e.path.startsWith('/study/'))).toHaveLength(17)
   const titles = new Set<string>()
   for (const { path, lastmod } of entries) {
     const response = await page.goto(path)
@@ -128,7 +128,7 @@ test('SPA footer, home, refresh and Back/Forward replace metadata once without c
 })
 
 test('redirects, robots.txt and all educational links retain canonical destinations', async ({ page, request }) => {
-  for (const path of [...LEGAL_PATHS, ...STUDY_PATHS, ...Object.values(GUIDE_PATHS)]) {
+  for (const path of [...LEGAL_PATHS, ...STUDY_PATHS, ...DOMAIN_PATHS, ...Object.values(GUIDE_PATHS)]) {
     // Canonical-host redirects are tested without network in worker/assets.test.ts.
     const slash = await request.get(`${path}/`)
     expect(slash.status(), path).toBe(200)
