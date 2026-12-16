@@ -396,8 +396,9 @@ beginners with short explanations, useful visuals and optional technical depth.
   comptia/azure (only the Microsoft note may say "official"), Tutorials Dojo
   for aws; `practiceOffer(vendor, examId)` outranks the book on Results and
   only one renders there. CCNA gets the Cisco Press Official Cert Guide via
-  Pearson/Rakuten (`AFFILIATE.pearson`, left empty until InformIT's gateway
-  stops looping; the link is in the site.ts comment). Every link is
+  Pearson/Rakuten (`AFFILIATE.pearson`; InformIT's gateway looped from
+  2026-12-10 until Pearson fixed it, and the link was switched on 2026-12-16).
+  It shows on CCNA Results and in the CCNA guide's paid resources. Every link is
   `rel=sponsored` with an inline disclosure; the privacy policy's Third
   parties section discloses affiliate cookies.
   **CompTIA has no affiliate program and its voucher terms forbid resale** — do
@@ -409,7 +410,7 @@ beginners with short explanations, useful visuals and optional technical depth.
   via `GuideShell`, and the SPA no longer renders them at all — `openPath`
   falls back to `location.assign` for known-but-not-SPA paths. CLS went 0.35→0.
   `GuideResources` (affiliate block, inline FTC disclosure, `rel=sponsored`)
-  renders on exam guides only — never pbq/hub/scores/order/ccna (tests pin it).
+  renders on exam guides only — never pbq/hub/scores/order (tests pin it).
   `npm run dev` cannot serve guide routes; use `npm run build && npx vite preview`.
 - **Journey by Mediavine on-ramp (decided 2026-08-01)**: `GROW.siteId` in
   site.ts (empty = inert) injects the Grow script via prerender into guide

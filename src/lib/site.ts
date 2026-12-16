@@ -72,12 +72,14 @@ export const AFFILIATE = {
    * Pearson Education (InformIT) through Rakuten Advertising (approved
    * 2026-12-10, 8%, 60-day cookie): Cisco Press and Pearson IT Certification
    * Official Cert Guides, as a book recommendation. Deep links come from
-   * Rakuten > Links > Deep Links. Empty on purpose until the link resolves:
-   * on 2026-12-10 every InformIT deep link looped at
-   * memberservices.informit.com/Partner/. The CCNA link to set once it works:
-   * https://click.linksynergy.com/deeplink?id=/fN2bKtwIAc&mid=24808&murl=https%3A%2F%2Fwww.informit.com%2Fstore%2Fccna-200-301-official-cert-guide-library-9780138221393
+   * Rakuten > Links > Deep Links. From 2026-12-10 every InformIT deep link
+   * looped at memberservices.informit.com/Partner/; Pearson fixed its gateway
+   * and the CCNA link reached the product page again on 2026-12-16. Retest a
+   * link here before adding it, since a loop sends readers to an error page.
    */
-  pearson: {} as Record<string, string>,
+  pearson: {
+    "ccna-200-301": "https://click.linksynergy.com/deeplink?id=/fN2bKtwIAc&mid=24808&murl=https%3A%2F%2Fwww.informit.com%2Fstore%2Fccna-200-301-official-cert-guide-library-9780138221393",
+  } as Record<string, string>,
 }
 
 /**

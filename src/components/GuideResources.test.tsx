@@ -45,9 +45,14 @@ describe("guide resources block", () => {
     vi.doUnmock("@/lib/site")
     const fresh = await import("@/components/GuideResources")
     const render = (path: string) => renderToStaticMarkup(<fresh.GuideResources path={path} />)
-    for (const key of ["pbq", "hub", "scores", "order", "ccna"] as const) {
+    for (const key of ["pbq", "hub", "scores", "order"] as const) {
       expect(render(GUIDE_PATHS[key]), key).toBe("")
     }
+    // CCNA has no practice-test partner, so it shows the Cisco Press book through Rakuten.
+    const ccna = render(GUIDE_PATHS.ccna)
+    expect(ccna).toMatch(/href="https:\/\/click\.linksynergy\.com\/deeplink\?id=\/fN2bKtwIAc&amp;mid=24808&amp;murl=https%3A%2F%2Fwww\.informit\.com%2Fstore%2F[^"]+"[^>]*rel="noopener noreferrer sponsored"/)
+    expect(ccna).toContain("Affiliate link: cert900 earns a commission")
+    expect(ccna).not.toContain("As an Amazon Associate")
     for (const key of ["aplus", "nplus", "secplus", "az900"] as const) {
       expect(render(GUIDE_PATHS[key]), key).toMatch(/href="https:\/\/www\.measureup\.com\/[^"]+#u276"/)
     }
